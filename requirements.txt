@@ -1,0 +1,7 @@
+trl==1.19.0
+transformers==5.24.1
+peft==0.22.0
+datasets==5.0.1
+accelerate
+pillow
+torchvision

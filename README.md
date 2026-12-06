@@ -3,6 +3,11 @@
 Synthetic plate drawings with exactly known answers; GRPO (verifiable reward) and DPO (preference pairs) compared
 with the untrained model on 500 unseen drawings in the training style (`test`) and 500 in an unseen style (`hard`).
 
+![Sample drawings: training style vs unseen hard style](docs/samples.png)
+
+The `hard` style uses limit tolerances (`DIA 13.2 / 12.8` instead of `±`), smaller text, distractor notes and 3–6 holes.
+Regenerate with `python make_samples.py`.
+
 ## Results (one seed, NVIDIA L40S, Dec 2026)
 
 Qwen3-VL-2B-Instruct, LoRA r=16 on the language model's attention. 500 drawings per split, greedy decoding, 256 new tokens.

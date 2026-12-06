@@ -53,6 +53,40 @@ What this does and does not show:
   (74.4% vs 74.6%, p = 1); on `hard` it is ahead (58.4% vs 51.0%, p = 3e-4). DPO pairs come from base-model samples, so DPO cannot learn what the base model never produced.
 - One seed only, synthetic plates, no GD&T. Not a claim about real engineering drawings.
 
+## Serving the GRPO model (vLLM 0.34, one L40S, Dec 2026)
+
+The adapter is merged into the base weights and served with vLLM behind an OpenAI-style API on localhost. Full numbers are in
+[`results_serving/summary.md`](results_serving/summary.md). Reproduce with `bash serve/run_serving.sh`; it stops the server when done.
+
+**Same accuracy through the server.** All 1,000 evaluation drawings were sent through the endpoint: 80.0% on `test` and 66.8% on `hard`,
+against 79.8% / 66.2% offline. Each item was scored correct or wrong the same way in 98.6% / 95.8% of cases, and the remaining
+flips go both ways (McNemar p = 1.0 / 0.66). Only about 35% of outputs are word-for-word identical: vLLM's kernels round differently
+from the offline transformers code, so greedy decoding drifts in wording but reaches the same answer. Parity has to be checked on the
+answers, not the text.
+
+**Throughput and latency** (fresh drawings at every level, about 352 prompt tokens and 104 output tokens per request):
+
+| Concurrent requests | Drawings/s | Drawings/hour | p50 latency | p95 latency | GPU cost per 1,000 drawings at $1/h |
+|---|---|---|---|---|---|
+| 1 | 1.8 | 6,455 | 0.53 s | 0.97 s | $0.155 |
+| 16 | 16.1 | 57,889 | 0.83 s | 1.39 s | $0.017 |
+| 64 | 33.5 | 120,536 | 1.68 s | 3.37 s | $0.008 |
+| 128 | 37.4 | 134,559 | 2.89 s | 6.01 s | $0.007 |
+
+- Batching gives 21× the single-stream throughput. Past 64 concurrent requests it adds 12% throughput but nearly doubles p95 latency,
+  so 16 (p95 under 2 s) or 64 (p95 under 5 s) are the sensible operating points.
+- Time to first token is 47 ms for a single request; nearly all the latency is generating about 100 tokens of reasoning.
+- Accuracy in the load test falls from 75% to 69% at high concurrency, but those levels happened to draw more `edge` and `pitch`
+  questions (33% against 22%). Using the offline accuracy for each question type and split, observed accuracy is within 1 standard error of the
+  expected value at every level except concurrency 32 (−2.3). There is no clear sign that load changes answers, though a 1–2 point effect is not ruled out.
+- `$1/h` is a placeholder GPU price, so scale the cost column linearly. The 41.5 GB of GPU memory is vLLM's pre-allocated cache, not what
+  the 2B model needs. The client ran on the same machine, so there is no network time.
+- These drawings are small (640×480). Real drawing scans are much larger and will make the image-encoding step a far bigger share of latency.
+
+Every request is logged to a `requests` table (Postgres or SQLite; see [`serve/reqlog.py`](serve/reqlog.py) and
+[`serve/queries.sql`](serve/queries.sql)) with the output, parsed answer, correctness, latency and token counts, so
+unanswered outputs, slow requests and failures by question type can be queried after the fact.
+
     python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
     bash run_l40.sh baseline
     bash run_l40.sh grpo

@@ -1,0 +1,38 @@
+[
+ {
+  "split": "test",
+  "n": 500,
+  "accuracy": 0.8,
+  "ci95": [
+   0.763,
+   0.833
+  ],
+  "answered": 1.0,
+  "errors": 0,
+  "wall_s": 18.3,
+  "offline_accuracy": 0.798,
+  "same_correctness": 0.986,
+  "same_text": 0.358,
+  "only_offline_right": 3,
+  "only_served_right": 4,
+  "mcnemar_p": 1.0
+ },
+ {
+  "split": "hard",
+  "n": 500,
+  "accuracy": 0.668,
+  "ci95": [
+   0.626,
+   0.708
+  ],
+  "answered": 0.98,
+  "errors": 0,
+  "wall_s": 19.7,
+  "offline_accuracy": 0.662,
+  "same_correctness": 0.958,
+  "same_text": 0.338,
+  "only_offline_right": 9,
+  "only_served_right": 12,
+  "mcnemar_p": 0.6636
+ }
+]

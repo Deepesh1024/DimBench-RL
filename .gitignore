@@ -2,3 +2,6 @@
 out/
 __pycache__/
 .DS_Store
+.venv-serve/
+results_serving/requests.sqlite
+results_serving/server.log

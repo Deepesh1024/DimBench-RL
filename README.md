@@ -191,3 +191,36 @@ Results are appended to `results.jsonl` with 95% intervals; every model answer i
 Limits: these are synthetic plates, not real engineering drawings. v1 has no GD&T; v2 has only a position frame and datums.
 One seed is not enough for a claim; repeat with `--seed`.
 Training is not RLHF: GRPO here uses a checkable reward, and DPO pairs come from that same check, not from people.
+
+## DimBench-3D: drawings, isometric views and STEP files from real CAD solids (in progress, no results yet)
+
+![DimBench-3D samples: plate, L-bracket and the held-out stepped block (top); the match task (bottom)](docs/samples_3d.png)
+
+v1 and v2 draw 2D plates directly. DimBench-3D builds every part as a B-rep solid with CadQuery (OpenCascade)
+and derives everything from that solid, so the 2D drawing, the 3D views and the STEP file always agree:
+
+- **Parts**: rectangular plates with through or blind hole grids and an optional pocket, and L-brackets with holes
+  in the base and the flange (`train`/`test`); a stepped block with counterbored holes is held out for `hard`.
+  Each solid's volume from the CAD kernel is checked against its closed-form volume, so a generator bug fails loudly.
+- **Views**: front, top and right views in third-angle projection, and isometric views, all from OpenCascade's
+  hidden-line removal (hidden edges dashed). Dimensions and hole callouts (`THRU`, `x 8 DEEP`, `CBORE`) are drawn
+  from the part's parameters.
+- **STEP**: each mismatch item's part is exported to STEP, read back, and summarised face by face (cylinders with axis,
+  centre, diameter and extent; planar faces with normal and extent). The summary uses only the STEP file.
+
+| Task | Input | Needs |
+|---|---|---|
+| `count` | drawing | every hole in every view, including flange holes seen only in the front view |
+| `volume` | drawing | every size and callout, cm³ to 0.1 |
+| `derived` | drawing | a size that is never printed, e.g. material left under a blind hole |
+| `match` | drawing + four isometric views | 2D-to-3D: rule out mirrored, moved and re-counted hole layouts |
+| `mismatch` | drawing + STEP summary | give the printed value that disagrees with the CAD model, or 0 if none does (half the items are consistent) |
+
+```bash
+python3 -m venv .venv-cad && .venv-cad/bin/pip install cadquery matplotlib pillow numpy
+.venv-cad/bin/python make_3d.py --split test --n 500 --out out3d
+```
+
+Each item is one PNG plus a JSONL record (`question`, `answer`, `kind`, `tol`, `family`, and the STEP path for
+mismatch items). Answers are numbers, so `scoring.py` applies; `volume` items carry `tol` 0.051 for rounding.
+Still synthetic: prismatic parts only, no threads, sections, fillets or GD&T yet, and isometric views are line drawings.

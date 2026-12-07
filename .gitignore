@@ -5,3 +5,5 @@ __pycache__/
 .venv-serve/
 results_serving/requests.sqlite
 results_serving/server.log
+.venv-cad/
+out3d/

@@ -8,7 +8,7 @@ a.add_argument("--model", default=MODEL); a.add_argument("--out", default="out/g
 a.add_argument("--n", type=int, default=4000); a.add_argument("--steps", type=int, default=400)
 a.add_argument("--prompts", type=int, default=8); a.add_argument("--gens", type=int, default=8)
 a.add_argument("--max-new", type=int, default=256); a.add_argument("--seed", type=int, default=0)
-a.add_argument("--gen", default="v1", choices=["v1", "v2"])
+a.add_argument("--gen", default="v1", choices=["v1", "v2", "3d"])
 a.add_argument("--vllm", action="store_true", help="UNTESTED: generate rollouts with vLLM inside the trainer (colocate); all reported runs used transformers generate")
 a.add_argument("--save-steps", type=int, default=100)
 c = a.parse_args()

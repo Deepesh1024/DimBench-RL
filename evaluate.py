@@ -6,7 +6,7 @@ a = argparse.ArgumentParser()
 a.add_argument("--model", default=MODEL); a.add_argument("--adapter"); a.add_argument("--name", required=True)
 a.add_argument("--n", type=int, default=500); a.add_argument("--batch", type=int, default=32)
 a.add_argument("--max-new", type=int, default=256); a.add_argument("--out", default="results.jsonl")
-a.add_argument("--gen", default="v1", choices=["v1", "v2"])
+a.add_argument("--gen", default="v1", choices=["v1", "v2", "3d"])
 c = a.parse_args()
 make = maker(c.gen)
 m, p = load(c.model, c.adapter)
@@ -15,7 +15,7 @@ for split in ("test", "hard"):
     texts = []
     for s in range(0, c.n, c.batch):
         texts += generate(m, p, items[s:s + c.batch], c.max_new)
-    ok = [correct(t, e["answer"]) for t, e in zip(texts, items)]
+    ok = [correct(t, e["answer"], e.get("tol", 0.0051)) for t, e in zip(texts, items)]
     by = collections.defaultdict(list)
     for e, o in zip(items, ok):
         by[e["kind"]].append(o)

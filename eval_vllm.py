@@ -15,7 +15,7 @@ from scoring import correct, parse, wilson
 a = argparse.ArgumentParser()
 a.add_argument("--model", required=True)
 a.add_argument("--name", required=True)
-a.add_argument("--gen", default="v2", choices=["v1", "v2"])
+a.add_argument("--gen", default="v2", choices=["v1", "v2", "3d"])
 a.add_argument("--splits", default="test,hard")
 a.add_argument("--n", type=int, default=500)
 a.add_argument("--max-new", default="1024", help="one or more token budgets, e.g. 256,1024")
@@ -28,6 +28,9 @@ from vllm import LLM, SamplingParams  # noqa: E402
 if c.gen == "v1":
     from drawings import make
     group = lambda e: e["kind"]
+elif c.gen == "3d":
+    from dimbench3d.disk import make
+    group = lambda e: e["group"]
 else:
     from drawings2 import make
     group = lambda e: e["group"]
@@ -57,7 +60,7 @@ for mx, split in [(m, s) for m in budgets for s in c.splits.split(",")]:
     rows = []
     for e, o in zip(items, outs):
         g = o.outputs[0]
-        rows.append(dict(kind=e["kind"], group=group(e), answer=e["answer"], ok=correct(g.text, e["answer"]),
+        rows.append(dict(kind=e["kind"], group=group(e), answer=e["answer"], ok=correct(g.text, e["answer"], e.get("tol", 0.0051)),
                          text=g.text, tokens=len(g.token_ids), finish=g.finish_reason))
     with open(os.path.join(c.dir, f"outputs_{name}_{split}.jsonl"), "w") as f:
         for r in rows:

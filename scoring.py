@@ -26,8 +26,9 @@ def text_of(c):
     return c if isinstance(c, str) else c[-1]["content"]
 
 
-def reward_correct(completions, answer, **_):
-    return [float(correct(text_of(c), a)) for c, a in zip(completions, answer)]
+def reward_correct(completions, answer, tol=None, **_):
+    tol = tol or [0.0051] * len(answer)
+    return [float(correct(text_of(c), a, t)) for c, a, t in zip(completions, answer, tol)]
 
 
 def reward_format(completions, **_):

@@ -256,3 +256,72 @@ def iso(solid, size_px=(360, 300), label=None):
     plt.close(fig)
     buf.seek(0)
     return Image.open(buf).convert("RGB")
+
+
+def shaded(solid, size_px=(520, 420), label=None, ss=2):
+    """Shaded isometric render: a small z-buffer rasteriser plus the HLR visible edges on top."""
+    import numpy as np
+    from PIL import ImageDraw
+
+    n = np.array(VIEWS["iso"][0], float)
+    n /= np.linalg.norm(n)
+    vx = np.array(VIEWS["iso"][1], float)
+    vx /= np.linalg.norm(vx)
+    vy = np.cross(n, vx)
+    verts, tris = solid.val().tessellate(0.05, 0.2)
+    V = np.array([[p.x, p.y, p.z] for p in verts])
+    T = np.array(tris)
+    P = np.stack([V @ vx, V @ vy, V @ n], 1)
+
+    W, H = size_px[0] * ss, size_px[1] * ss
+    top = 40 * ss if label else 10 * ss
+    u0, v0, u1, v1 = P[:, 0].min(), P[:, 1].min(), P[:, 0].max(), P[:, 1].max()
+    k = min((W - 20 * ss) / (u1 - u0), (H - top - 10 * ss) / (v1 - v0))
+    ou = (W - k * (u1 - u0)) / 2 - k * u0
+    ovv = top + (H - top - k * (v1 - v0)) / 2 + k * v1
+    X, Y = ou + k * P[:, 0], ovv - k * P[:, 1]
+
+    img = np.full((H, W, 3), 255.0)
+    zb = np.full((H, W), -np.inf)
+    light = np.array([0.35, -0.55, 0.9])
+    light /= np.linalg.norm(light)
+    base = np.array([150.0, 165.0, 185.0])
+    for a, b, c in T:
+        nn = np.cross(V[b] - V[a], V[c] - V[a])
+        ln = np.linalg.norm(nn)
+        if ln < 1e-12:
+            continue
+        nn /= ln
+        col = base * (0.45 + 0.55 * abs(nn @ light)) + 25
+        xs, ys = X[[a, b, c]], Y[[a, b, c]]
+        x0, x1 = int(max(0, np.floor(xs.min()))), int(min(W - 1, np.ceil(xs.max())))
+        y0, y1 = int(max(0, np.floor(ys.min()))), int(min(H - 1, np.ceil(ys.max())))
+        if x1 < x0 or y1 < y0:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+        d = (ys[1] - ys[2]) * (xs[0] - xs[2]) + (xs[2] - xs[1]) * (ys[0] - ys[2])
+        if abs(d) < 1e-9:
+            continue
+        w0 = ((ys[1] - ys[2]) * (gx - xs[2]) + (xs[2] - xs[1]) * (gy - ys[2])) / d
+        w1 = ((ys[2] - ys[0]) * (gx - xs[2]) + (xs[0] - xs[2]) * (gy - ys[2])) / d
+        w2 = 1 - w0 - w1
+        inside = (w0 >= -1e-6) & (w1 >= -1e-6) & (w2 >= -1e-6)
+        if not inside.any():
+            continue
+        z = w0 * P[a, 2] + w1 * P[b, 2] + w2 * P[c, 2]
+        sub = zb[y0:y1 + 1, x0:x1 + 1]
+        upd = inside & (z > sub)
+        sub[upd] = z[upd]
+        img[y0:y1 + 1, x0:x1 + 1][upd] = col
+
+    im = Image.fromarray(img.clip(0, 255).astype("uint8"))
+    dr = ImageDraw.Draw(im)
+    for ln in project(solid, "iso")["visible"]:
+        pts = [(ou + k * x, ovv - k * y) for x, y in ln]
+        dr.line(pts, fill=(31, 41, 55), width=max(1, ss))
+    if label:
+        from PIL import ImageFont
+        from matplotlib import font_manager
+        f = ImageFont.truetype(font_manager.findfont("DejaVu Sans:bold"), 15 * ss)
+        dr.text((W / 2, 8 * ss), label, fill="black", font=f, anchor="mt")
+    return im.resize(size_px, Image.LANCZOS)

@@ -18,6 +18,9 @@ def maker(gen="v1"):
     if gen == "v2":
         from drawings2 import make as m2
         return m2
+    if gen == "3d":
+        from dimbench3d.disk import make as m3
+        return m3
     return make
 
 
@@ -27,6 +30,7 @@ def dataset(split, n, gen="v1"):
     return Dataset.from_dict({"prompt": [[{"role": "user", "content": e["question"]}] for e in ex],
                               "images": [[e["image"]] for e in ex],
                               "answer": [e["answer"] for e in ex],
+                              "tol": [e.get("tol", 0.0051) for e in ex],
                               "kind": [e["kind"] for e in ex]}).cast_column("images", List(Image()))
 
 

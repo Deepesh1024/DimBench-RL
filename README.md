@@ -216,11 +216,18 @@ and derives everything from that solid, so the 2D drawing, the 3D views and the 
 | `match` | drawing + four isometric views | 2D-to-3D: rule out mirrored, moved and re-counted hole layouts |
 | `mismatch` | drawing + STEP summary | give the printed value that disagrees with the CAD model, or 0 if none does (half the items are consistent) |
 
+![Shaded renders of one part per family](docs/parts_3d.png)
+
 ```bash
-python3 -m venv .venv-cad && .venv-cad/bin/pip install cadquery matplotlib pillow numpy
-.venv-cad/bin/python make_3d.py --split test --n 500 --out out3d
+bash run_3d.sh data        # CadQuery venv, then 4000 train / 500 test / 500 hard items in out3d/
+bash run_3d.sh smoke       # 20 items through vLLM and 2 GRPO steps: checks the pipeline end to end
+bash run_3d.sh baselines   # untrained Qwen3-VL 2B / 4B / 8B, 1024 tokens -> results_3d/summary.md
+MODEL=Qwen/Qwen3-VL-4B-Instruct NAME=grpo4b_3d bash run_3d.sh grpo
 ```
+
+The GPU machine only needs the generated `out3d/` folder: `dimbench3d/disk.py` loads items from it, so the
+training and vLLM venvs do not need CadQuery. `--gen 3d` works in `eval_vllm.py`, `evaluate.py` and `grpo.py`.
 
 Each item is one PNG plus a JSONL record (`question`, `answer`, `kind`, `tol`, `family`, and the STEP path for
 mismatch items). Answers are numbers, so `scoring.py` applies; `volume` items carry `tol` 0.051 for rounding.
-Still synthetic: prismatic parts only, no threads, sections, fillets or GD&T yet, and isometric views are line drawings.
+Still synthetic: prismatic parts only, no threads, sections, fillets or GD&T yet, and the isometric views in the match task are line drawings (`views.shaded` renders shaded ones).

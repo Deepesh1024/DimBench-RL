@@ -1,8 +1,11 @@
 """Render docs/samples.png: the same question types in the `test` and `hard` styles, side by side.
+With --v2, render docs/samples_v2.png: two generator-v2 drawings per style (top: test, bottom: hard).
 
   python make_samples.py
+  python make_samples.py --v2
 """
 import os
+import sys
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -50,5 +53,17 @@ def main():
     sheet.save("docs/samples.png", optimize=True)
 
 
+def v2():
+    from drawings2 import make as make2
+    imgs = [make2(split, i)["image"] for split in ("test", "hard") for i in (0, 1)]
+    w, h = imgs[0].size
+    gap = 12
+    sheet = Image.new("RGB", (2 * w + gap, 2 * h + gap), (150, 150, 150))
+    for n, im in enumerate(imgs):
+        sheet.paste(im, ((n % 2) * (w + gap), (n // 2) * (h + gap)))
+    os.makedirs("docs", exist_ok=True)
+    sheet.save("docs/samples_v2.png", optimize=True)
+
+
 if __name__ == "__main__":
-    main()
+    v2() if "--v2" in sys.argv else main()

@@ -14,8 +14,16 @@ def user_turn(q):
     return [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": q}]}]
 
 
-def dataset(split, n):
-    ex = [make(split, i) for i in range(n)]
+def maker(gen="v1"):
+    if gen == "v2":
+        from drawings2 import make as m2
+        return m2
+    return make
+
+
+def dataset(split, n, gen="v1"):
+    mk = maker(gen)
+    ex = [mk(split, i) for i in range(n)]
     return Dataset.from_dict({"prompt": [[{"role": "user", "content": e["question"]}] for e in ex],
                               "images": [[e["image"]] for e in ex],
                               "answer": [e["answer"] for e in ex],

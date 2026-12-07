@@ -53,6 +53,96 @@ What this does and does not show:
   (74.4% vs 74.6%, p = 1); on `hard` it is ahead (58.4% vs 51.0%, p = 3e-4). DPO pairs come from base-model samples, so DPO cannot learn what the base model never produced.
 - One seed only, synthetic plates, no GD&T. Not a claim about real engineering drawings.
 
+## v2: harder drawings, Qwen3-VL 4B and 8B (one L40S, Dec 2026)
+
+![Generator v2 samples: training style (top) and unseen hard style (bottom)](docs/samples_v2.png)
+
+Generator v2 ([`drawings2.py`](drawings2.py); regenerate the sheet with `python make_samples.py --v2`) adds a side view, a 1–3 row
+hole grid placed off-centre, an optional large bore, fillets, a GD&T position frame with datums, and a title block with a
+general-tolerance table. There are 12 question types in four groups:
+- read: width, height, position tolerance
+- count: number of holes
+- tolerance: hole max / min, thickness max from the side view, and width max from the general-tolerance table
+- geometry: span, edge to hole, right margin, and a diagonal by Pythagoras
+
+`hard` (bottom row) uses conventions never seen in training: ordinate dimensions, limit tolerances (`Ø10.25 / 9.75`), up to 3×6 holes,
+a revision table, more notes, and a scanned look (slight rotation, blur, noise, JPEG, tinted paper).
+
+The GRPO setup is the same as v1, applied to Qwen3-VL-4B-Instruct (LoRA r=16, correctness + format reward): 350 steps × 8 prompts × 8 samples
+with 512 new tokens, taking 7 h 34 m on one L40S. Evaluation uses vLLM ([`eval_vllm.py`](eval_vllm.py)) with greedy decoding on 500 drawings per split.
+Full tables are in [`results_v2/summary.md`](results_v2/summary.md) and every output is in `results_v2/outputs_*.jsonl`.
+
+| Model | Token budget | `test` (training style) | `hard` (unseen style) |
+|---|---|---|---|
+| Qwen3-VL-2B, untrained | 1024 | 47.8% [43.5, 52.2] | 20.0% [16.7, 23.7] |
+| 2B GRPO from v1 (above) | 256 | 50.4% [46.0, 54.8] | 26.8% [23.1, 30.8] |
+| Qwen3-VL-4B, untrained | 1024 | 70.0% [65.8, 73.9] | 46.6% [42.3, 51.0] |
+| Qwen3-VL-8B, untrained | 1024 | 71.4% [67.3, 75.2] | **60.8%** [56.5, 65.0] |
+| **4B GRPO on v2** | 512 | **81.6%** [78.0, 84.8] | 51.6% [47.2, 56.0] |
+| 4B GRPO on v2 | 1024 | 82.4% [78.8, 85.5] | 52.0% [47.6, 56.3] |
+
+Paired exact McNemar tests on the same 500 items. Each cell gives items only the first model got right vs items only the second got right, and the p-value.
+
+| Comparison | `test` | `hard` |
+|---|---|---|
+| 4B GRPO (512) vs 4B untrained (1024) | 82 vs 24, p = 1e-8 | 66 vs 41, p = 0.02 |
+| 4B GRPO (512) vs 8B untrained (1024) | 81 vs 30, p = 1e-6 | 56 vs 102, p = 3e-4 (8B better) |
+| 8B vs 4B, both untrained (1024) | 67 vs 60, p = 0.59 | 130 vs 59, p = 3e-7 |
+| 4B GRPO, 1024 vs 512 tokens | 4 vs 0, p = 0.13 | 37 vs 35, p = 0.91 |
+
+Per question type, `test` / `hard`, all at 1024 tokens:
+
+| Question | 4B untrained | 8B untrained | 4B GRPO |
+|---|---|---|---|
+| width, height, thickness max, hole min/max (`test`) | 98–100% | 80–100% | 98–100% |
+| position tolerance (GD&T frame) | 34% / 17% | 45% / **83%** | **83%** / 59% |
+| edge to nearest hole point | 38% / 15% | 70% / **58%** | **83%** / 33% |
+| span (first to last hole) | 49% / 40% | 40% / **71%** | **65%** / 52% |
+| right margin | 51% / 56% | 57% / **64%** | **71%** / 51% |
+| width max (general-tolerance table) | 31% / 7% | 41% / 14% | **47%** / 19% |
+| diagonal (Pythagoras) | 6% / 9% | 6% / 15% | 23% / 0% |
+| hole max on `hard` (limit tolerance) | 45% | 43% | 30% |
+| count on `hard` | 50% | 22% | 55% |
+
+The 4B GRPO model was trained only on v2 and never saw v1, so v1 is a check of whether it transfers to a different layout
+(`results_v1_bigger/`, 1024 tokens):
+
+| Model | v1 `test` | v1 `hard` |
+|---|---|---|
+| 4B untrained | 80.4% | 68.4% |
+| 8B untrained | 89.4% | 76.2% |
+| 4B GRPO on v2 | 86.4% | 74.2% |
+
+On v1, 4B GRPO vs untrained 4B is 47 vs 17 (p = 2e-4) on `test` and 44 vs 15 (p = 2e-4) on `hard`. Against 8B it is 28 vs 43 (p = 0.10)
+and 33 vs 43 (p = 0.30), not a significant difference.
+
+What this does and does not show:
+- **In the training style, RL beats twice the parameters.** The trained 4B is 10 points ahead of the untrained 8B (p = 1e-6) while
+  generating fewer tokens (174 vs 283 on average). Scale alone buys nothing there: untrained 8B and 4B tie on `test` (p = 0.59).
+- **GRPO amplifies what the base model can already sometimes do.** `edge` goes from 38% to 83% because the untrained 4B was right often
+  enough to produce reward signal. In v1 the untrained 2B got `edge` right 2% of the time at the 256-token budget it trained with, and
+  GRPO ended at 0%. `diag` (6% for the untrained 4B) only reaches 23%.
+- **What it learned transfers to a different generator.** On v1, which it never trained on, the 4B GRPO model is 6 points above its base
+  on both splits and statistically tied with the 8B.
+- **Scale wins on the unseen style.** On `hard` the untrained 8B leads the trained 4B by 9 points (p = 3e-4), and the RL gain over the
+  4B base shrinks from +12 to +5. Two failure modes stand out:
+  - Limit tolerances: the trained model reads `Ø11.1 / 10.9` as a nominal 11.1, adds ±0.1 from the general-tolerance table, and
+    answers 11.2. Hole max on `hard` falls below the base model (45% → 30%).
+  - Ordinate dimensions: it takes a coordinate as a distance, so `diag` on `hard` drops to 0%.
+- **The `hard` gap is not truncation.** With 1024 instead of 512 tokens the trained model changes 37 answers to right and 35 to wrong (p = 0.91).
+- **Benchmark weakness.** `hard` questions name holes by nominal size ("the 12 mm holes") while the drawing shows only limits
+  (`Ø12.25 / 11.75`). Most of the 8B's `count` failures on `hard` are answers of 0, meaning no 12 mm hole is printed. Matching nominal to limits is a
+  fair step, but this wording costs the 8B more than the others. It should be fixed and re-evaluated.
+- Next steps this points to:
+  - Randomise drawing conventions (± vs limit tolerances, chain vs ordinate dimensions) during training, and hold out a third style for testing.
+  - Run GRPO on the 8B, which needs smaller micro-batches: the 4B run peaked at 35 GB of 48 GB.
+- One seed and one training run. Synthetic rectangular plates only, with no sections or threads.
+
+Reproduce:
+
+    SIZES="2B 4B 8B" bash run_v2.sh baselines
+    MODEL=Qwen/Qwen3-VL-4B-Instruct NAME=grpo4b_v2 STEPS=350 MAXNEW=512 bash run_v2.sh grpo
+
 ## Serving the GRPO model (vLLM 0.34, one L40S, Dec 2026)
 
 The adapter is merged into the base weights and served with vLLM behind an OpenAI-style API on localhost. Full numbers are in
@@ -94,5 +184,6 @@ unanswered outputs, slow requests and failures by question type can be queried a
 
 Results are appended to `results.jsonl` with 95% intervals; every model answer is kept in `outputs_*.jsonl`.
 
-Limits: these are simple synthetic plates, not real engineering drawings, and include no GD&T. One seed is not enough for a claim; repeat with `--seed`.
+Limits: these are synthetic plates, not real engineering drawings. v1 has no GD&T; v2 has only a position frame and datums.
+One seed is not enough for a claim; repeat with `--seed`.
 Training is not RLHF: GRPO here uses a checkable reward, and DPO pairs come from that same check, not from people.

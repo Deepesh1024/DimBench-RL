@@ -60,7 +60,7 @@ for mx, split in [(m, s) for m in budgets for s in c.splits.split(",")]:
     rows = []
     for e, o in zip(items, outs):
         g = o.outputs[0]
-        rows.append(dict(kind=e["kind"], group=group(e), answer=e["answer"], ok=correct(g.text, e["answer"], e.get("tol", 0.0051)),
+        rows.append(dict(kind=e["kind"], group=group(e), answer=e["answer"], tol=e.get("tol", 0.0051), ok=correct(g.text, e["answer"], e.get("tol", 0.0051)),
                          text=g.text, tokens=len(g.token_ids), finish=g.finish_reason))
     with open(os.path.join(c.dir, f"outputs_{name}_{split}.jsonl"), "w") as f:
         for r in rows:

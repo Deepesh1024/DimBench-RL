@@ -65,8 +65,8 @@ def main():
         P("|---|---|---|---|---|---|")
         S = {}
         for n, r in R.items():
-            st = [ok(parse(e["text"]), e["answer"]) for e in r]
-            le = [ok(lenient(e["text"]), e["answer"]) for e in r]
+            st = [ok(parse(e["text"]), e["answer"], e.get("tol", 0.0051)) for e in r]
+            le = [ok(lenient(e["text"]), e["answer"], e.get("tol", 0.0051)) for e in r]
             an = [parse(e["text"]) is not None for e in r]
             una = sorted(len(e["text"]) for e, x in zip(r, an) if not x)
             med = una[len(una) // 2] if una else "-"
@@ -82,8 +82,8 @@ def main():
             idx = [i for i, e in enumerate(first) if e["kind"] == k]
             cells = []
             for n, r in R.items():
-                s = sum(ok(parse(r[i]["text"]), r[i]["answer"]) for i in idx) / len(idx)
-                l = sum(ok(lenient(r[i]["text"]), r[i]["answer"]) for i in idx) / len(idx)
+                s = sum(ok(parse(r[i]["text"]), r[i]["answer"], r[i].get("tol", 0.0051)) for i in idx) / len(idx)
+                l = sum(ok(lenient(r[i]["text"]), r[i]["answer"], r[i].get("tol", 0.0051)) for i in idx) / len(idx)
                 cells.append(f"{s:.2f} ({l:.2f})")
             P(f"| {k} | {len(idx)} | " + " | ".join(cells) + " |")
         P("\npaired exact McNemar (strict):\n")

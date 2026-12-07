@@ -49,7 +49,7 @@ case "${1:-}" in
     STEPS=${STEPS:-400}; MAXNEW=${MAXNEW:-512}; PROMPTS=${PROMPTS:-8}; GENS=${GENS:-8}
     mkdir -p out
     $TRAIN_PY grpo.py --model "$MODEL" --gen 3d --n "$NTRAIN" --out "out/$NAME" --steps "$STEPS" --max-new "$MAXNEW" \
-      --prompts "$PROMPTS" --gens "$GENS" 2>&1 | tee "out/$NAME.train.log"
+      --prompts "$PROMPTS" --gens "$GENS" ${EXTRA:-} 2>&1 | tee "out/$NAME.train.log"
     $PY serve/merge_lora.py --model "$MODEL" --adapter "out/$NAME/final" --out "out/${NAME}_merged"
     $PY eval_vllm.py --model "out/${NAME}_merged" --name "$NAME" --gen 3d --n "$NEVAL" --max-new "$MAXNEW" --dir results_3d
     $PY summarize.py --dir results_3d

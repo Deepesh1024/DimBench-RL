@@ -10,6 +10,9 @@ a.add_argument("--prompts", type=int, default=8); a.add_argument("--gens", type=
 a.add_argument("--max-new", type=int, default=256); a.add_argument("--seed", type=int, default=0)
 a.add_argument("--gen", default="v1", choices=["v1", "v2", "3d"])
 a.add_argument("--vllm", action="store_true", help="UNTESTED: generate rollouts with vLLM inside the trainer (colocate); all reported runs used transformers generate")
+a.add_argument("--vllm-max-len", type=int, default=8192)
+a.add_argument("--vllm-sleep", action="store_true")
+a.add_argument("--vllm-gpu-util", type=float, default=0.35)
 a.add_argument("--save-steps", type=int, default=100)
 c = a.parse_args()
 m, p = load(c.model)
@@ -18,7 +21,8 @@ args = GRPOConfig(output_dir=c.out, max_steps=c.steps, per_device_train_batch_si
                   max_completion_length=c.max_new, learning_rate=1e-5, beta=0.0, temperature=1.0,
                   bf16=DEVICE == "cuda", use_cpu=DEVICE == "cpu", gradient_checkpointing=DEVICE == "cuda",
                   logging_steps=1, save_steps=c.save_steps, save_total_limit=2, report_to="none", seed=c.seed,
-                  **(dict(use_vllm=True, vllm_mode="colocate", vllm_gpu_memory_utilization=0.35) if c.vllm else {}))
+                  **(dict(use_vllm=True, vllm_mode="colocate", vllm_gpu_memory_utilization=c.vllm_gpu_util,
+                          vllm_max_model_length=c.vllm_max_len, vllm_enable_sleep_mode=c.vllm_sleep) if c.vllm else {}))
 t = GRPOTrainer(model=m, processing_class=p, reward_funcs=[reward_correct, reward_format], args=args,
                 train_dataset=dataset("train", c.n, c.gen), peft_config=lora())
 t.train()

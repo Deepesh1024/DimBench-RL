@@ -74,35 +74,35 @@ Full tables are in [`results_v2/summary.md`](results_v2/summary.md) and every ou
 
 | Model | Token budget | `test` (training style) | `hard` (unseen style) |
 |---|---|---|---|
-| Qwen3-VL-2B, untrained | 1024 | 47.8% [43.5, 52.2] | 20.0% [16.7, 23.7] |
-| 2B GRPO from v1 (above) | 256 | 50.4% [46.0, 54.8] | 26.8% [23.1, 30.8] |
-| Qwen3-VL-4B, untrained | 1024 | 70.0% [65.8, 73.9] | 46.6% [42.3, 51.0] |
-| Qwen3-VL-8B, untrained | 1024 | 71.4% [67.3, 75.2] | **60.8%** [56.5, 65.0] |
+| Qwen3-VL-2B, untrained | 1024 | 47.8% [43.5, 52.2] | 23.0% [19.5, 26.9] |
+| 2B GRPO from v1 (above) | 256 | 50.4% [46.0, 54.8] | 27.0% [23.3, 31.1] |
+| Qwen3-VL-4B, untrained | 1024 | 70.0% [65.8, 73.9] | 45.2% [40.9, 49.6] |
+| Qwen3-VL-8B, untrained | 1024 | 71.4% [67.3, 75.2] | **59.0%** [54.6, 63.2] |
 | **4B GRPO on v2** | 512 | **81.6%** [78.0, 84.8] | 51.6% [47.2, 56.0] |
-| 4B GRPO on v2 | 1024 | 82.4% [78.8, 85.5] | 52.0% [47.6, 56.3] |
+| 4B GRPO on v2 | 1024 | 82.4% [78.8, 85.5] | 51.6% [47.2, 56.0] |
 
 Paired exact McNemar tests on the same 500 items. Each cell gives items only the first model got right vs items only the second got right, and the p-value.
 
 | Comparison | `test` | `hard` |
 |---|---|---|
-| 4B GRPO (512) vs 4B untrained (1024) | 82 vs 24, p = 1e-8 | 66 vs 41, p = 0.02 |
-| 4B GRPO (512) vs 8B untrained (1024) | 81 vs 30, p = 1e-6 | 56 vs 102, p = 3e-4 (8B better) |
-| 8B vs 4B, both untrained (1024) | 67 vs 60, p = 0.59 | 130 vs 59, p = 3e-7 |
-| 4B GRPO, 1024 vs 512 tokens | 4 vs 0, p = 0.13 | 37 vs 35, p = 0.91 |
+| 4B GRPO (512) vs 4B untrained (1024) | 82 vs 24, p = 1e-8 | 59 vs 27, p = 7e-4 |
+| 4B GRPO (512) vs 8B untrained (1024) | 81 vs 30, p = 1e-6 | 49 vs 86, p = 0.002 (8B better) |
+| 8B vs 4B, both untrained (1024) | 67 vs 60, p = 0.59 | 107 vs 38, p = 9e-9 |
+| 4B GRPO, 1024 vs 512 tokens | 4 vs 0, p = 0.13 | 20 vs 20, p = 1 |
 
 Per question type, `test` / `hard`, all at 1024 tokens:
 
 | Question | 4B untrained | 8B untrained | 4B GRPO |
 |---|---|---|---|
 | width, height, thickness max, hole min/max (`test`) | 98–100% | 80–100% | 98–100% |
-| position tolerance (GD&T frame) | 34% / 17% | 45% / **83%** | **83%** / 59% |
-| edge to nearest hole point | 38% / 15% | 70% / **58%** | **83%** / 33% |
-| span (first to last hole) | 49% / 40% | 40% / **71%** | **65%** / 52% |
-| right margin | 51% / 56% | 57% / **64%** | **71%** / 51% |
-| width max (general-tolerance table) | 31% / 7% | 41% / 14% | **47%** / 19% |
-| diagonal (Pythagoras) | 6% / 9% | 6% / 15% | 23% / 0% |
-| hole max on `hard` (limit tolerance) | 45% | 43% | 30% |
-| count on `hard` | 50% | 22% | 55% |
+| position tolerance (GD&T frame) | 34% / 15% | 45% / **100%** | **83%** / 46% |
+| edge to nearest hole point | 38% / 0% | 70% / 2% | **83%** / 0% |
+| span (first to last hole) | 49% / 33% | 40% / **67%** | **65%** / 55% |
+| right margin | 51% / 67% | 57% / 67% | **71%** / **78%** |
+| width max (general-tolerance table) | 31% / 5% | 41% / 14% | **47%** / **26%** |
+| diagonal (Pythagoras) | 6% / 3% | 6% / 9% | 23% / 9% |
+| hole max / min on `hard` (limit tolerance) | 43% / 49% | **52%** / **60%** | 34% / 45% |
+| count on `hard` | **68%** | 62% | 62% |
 
 The 4B GRPO model was trained only on v2 and never saw v1, so v1 is a check of whether it transfers to a different layout
 (`results_v1_bigger/`, 1024 tokens):
@@ -124,15 +124,19 @@ What this does and does not show:
   GRPO ended at 0%. `diag` (6% for the untrained 4B) only reaches 23%.
 - **What it learned transfers to a different generator.** On v1, which it never trained on, the 4B GRPO model is 6 points above its base
   on both splits and statistically tied with the 8B.
-- **Scale wins on the unseen style.** On `hard` the untrained 8B leads the trained 4B by 9 points (p = 3e-4), and the RL gain over the
-  4B base shrinks from +12 to +5. Two failure modes stand out:
+- **Scale wins on the unseen style.** On `hard` the untrained 8B leads the trained 4B by 7 points (p = 0.002), and the RL gain over the
+  4B base shrinks from +12 to +6 (p = 7e-4). Three failure modes stand out:
   - Limit tolerances: the trained model reads `Ø11.1 / 10.9` as a nominal 11.1, adds ±0.1 from the general-tolerance table, and
-    answers 11.2. Hole max on `hard` falls below the base model (45% → 30%).
-  - Ordinate dimensions: it takes a coordinate as a distance, so `diag` on `hard` drops to 0%.
-- **The `hard` gap is not truncation.** With 1024 instead of 512 tokens the trained model changes 37 answers to right and 35 to wrong (p = 0.91).
-- **Benchmark weakness.** `hard` questions name holes by nominal size ("the 12 mm holes") while the drawing shows only limits
-  (`Ø12.25 / 11.75`). Most of the 8B's `count` failures on `hard` are answers of 0, meaning no 12 mm hole is printed. Matching nominal to limits is a
-  fair step, but this wording costs the 8B more than the others. It should be fixed and re-evaluated.
+    answers 11.2. Hole max on `hard` falls below the base model (43% → 34%).
+  - Ordinate dimensions: it takes a coordinate as a distance, so `diag` on `hard` is 0% at 512 tokens and 9% at 1024.
+  - No nominal size on the sheet: `edge` needs the hole radius, and `hard` prints only limits (`Ø13.25 / 12.75`), so the nominal
+    13 has to be taken as their midpoint. No model does this (0–2% for all three); they use 13.25, ignore the radius, or misread the limits.
+- **The `hard` gap is not truncation.** With 1024 instead of 512 tokens the trained model changes 20 answers to right and 20 to wrong (p = 1).
+- **`hard` was fixed after the first release** (old numbers are in commit `bf71bf1`). Its questions named holes by nominal size
+  ("the 12 mm holes") while the sheet prints only limits. That cut both ways: the 8B often answered 0 to "how many 12 mm holes" (22% on
+  `count`), and `edge` questions handed every model the diameter (8B 58%). Questions now say "pattern holes", and the scan noise is
+  now seeded so `hard` images are identical on every run. Answers, `train` and `test` are unchanged. All `hard` numbers above are from
+  the fixed split: `count` for the 8B rose to 62%, `edge` fell to 0–2% for every model, and the overall ranking did not change.
 - Next steps this points to:
   - Randomise drawing conventions (± vs limit tolerances, chain vs ordinate dimensions) during training, and hold out a third style for testing.
   - Run GRPO on the 8B, which needs smaller micro-batches: the 4B run peaked at 35 GB of 48 GB.

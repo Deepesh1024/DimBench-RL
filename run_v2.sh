@@ -6,6 +6,7 @@
 #                                         # on v2 test + hard at 256 and 1024 tokens; also 4B / 8B on v1. ~30-60 min
 #   SIZES="2B 4B" bash run_v2.sh baselines   # only some sizes (the v1-trained 2B model runs when 2B is included)
 #   MODEL=Qwen/Qwen3-VL-4B-Instruct NAME=grpo4b_v2 bash run_v2.sh grpo    # GRPO on v2 train, merge, evaluate
+#   bash run_v2.sh rehard                 # re-evaluate all models on v2 hard only (after the hard-split fix)
 #
 # Env for grpo: MODEL, NAME, STEPS (400), MAXNEW (512), PROMPTS (8), GENS (8), VLLM (0/1: rollouts with vLLM)
 set -euo pipefail
@@ -39,5 +40,20 @@ case "${1:-}" in
     $PY eval_vllm.py --model "out/${NAME}_merged" --name "$NAME" --gen v2 --max-new "$MAXNEW"
     $PY summarize.py --dir results_v2
     ;;
-  *) echo "usage: bash run_v2.sh baselines | grpo"; exit 1 ;;
+  rehard)
+    # Re-evaluate every model on v2 `hard` only, after the hard-split fix (pattern-hole wording, seeded scan noise).
+    # Train/test items are unchanged, so their results stand. Overwrites the hard rows and outputs in results_v2.
+    if [ ! -f out/grpo_merged/config.json ]; then
+      $PY serve/merge_lora.py --model Qwen/Qwen3-VL-2B-Instruct --adapter out/grpo/final --out out/grpo_merged
+    fi
+    [ -f out/grpo4b_v2_merged/config.json ] || { echo "missing out/grpo4b_v2_merged"; exit 1; }
+    for size in ${SIZES:-2B 4B 8B}; do
+      $PY eval_vllm.py --model "Qwen/Qwen3-VL-$size-Instruct" --name "base$(echo "$size" | tr 'B' 'b')" --gen v2 \
+        --splits hard --max-new 256,1024
+    done
+    $PY eval_vllm.py --model out/grpo_merged --name grpo2b_v1 --gen v2 --splits hard --max-new 256,1024
+    $PY eval_vllm.py --model out/grpo4b_v2_merged --name grpo4b_v2 --gen v2 --splits hard --max-new 512,1024
+    $PY summarize.py --dir results_v2
+    ;;
+  *) echo "usage: bash run_v2.sh baselines | grpo | rehard"; exit 1 ;;
 esac

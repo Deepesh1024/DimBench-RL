@@ -1,5 +1,5 @@
 import torch
-from datasets import Dataset, Features, Image, List, Value
+from datasets import Dataset, Image, List
 from peft import LoraConfig
 from transformers import AutoModelForImageTextToText, AutoProcessor
 

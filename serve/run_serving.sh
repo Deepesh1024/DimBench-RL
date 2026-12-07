@@ -43,7 +43,7 @@ fi
 { echo "date: $(date -u +%FT%TZ)"
   echo "gpu: $(nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader | head -1)"
   echo "vllm: $($PY -c 'import vllm; print(vllm.__version__)')  torch: $($PY -c 'import torch; print(torch.__version__)')"
-  echo "model: Qwen/Qwen3-VL-2B-Instruct + $ADAPTER (merged), bf16, gpu_memory_utilization=$GPU_UTIL"
+  echo "model: $($PY -c 'import json,sys; print(json.load(open(sys.argv[1]))["base_model_name_or_path"])' "$ADAPTER/adapter_config.json") + $ADAPTER (merged), bf16, gpu_memory_utilization=$GPU_UTIL"
 } > results_serving/env.txt
 cat results_serving/env.txt
 

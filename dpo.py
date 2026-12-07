@@ -1,8 +1,7 @@
 import argparse, json
 from datasets import Dataset, Image, List
 from trl import DPOConfig, DPOTrainer
-from common import DEVICE, MODEL, load, lora
-from drawings import make
+from common import DEVICE, MODEL, load, lora, maker
 
 a = argparse.ArgumentParser()
 a.add_argument("--model", default=MODEL); a.add_argument("--pairs", default="pairs.jsonl")
@@ -11,7 +10,7 @@ a.add_argument("--batch", type=int, default=4); a.add_argument("--max-steps", ty
 a.add_argument("--seed", type=int, default=0)
 c = a.parse_args()
 rows = [json.loads(x) for x in open(c.pairs)]
-ex = [make("train", r["i"]) for r in rows]
+ex = [maker(r.get("gen", "v1"))("train", r["i"]) for r in rows]  # pairs made before "gen" was recorded are v1
 turn = lambda role, s: [{"role": role, "content": s}]
 ds = Dataset.from_dict({"prompt": [turn("user", e["question"]) for e in ex],
                         "chosen": [turn("assistant", r["chosen"]) for r in rows],

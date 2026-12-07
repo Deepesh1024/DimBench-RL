@@ -5,3 +5,4 @@ datasets==5.0.1
 accelerate
 pillow
 torchvision
+numpy

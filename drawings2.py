@@ -18,6 +18,7 @@ import io
 import math
 import random
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 PROMPT = ("This is an engineering drawing of a plate with a front view and a side view. "
@@ -156,22 +157,30 @@ def make(split, i):
     while kind == "diag" and rows < 2:
         kind = r.choice(KINDS)
     n = rows * cols
+    if hard:
+        # The hard sheet prints only limits (D+up / D-lo), never the nominal D, so name the holes by the pattern
+        # instead of by a size that is not on the drawing. The single large bore is never part of the pattern.
+        many, one = "pattern holes", "pattern hole"
+        count_q = "How many holes are in the hole pattern?"
+    else:
+        many, one = f"{fmt(D)} mm holes", f"{fmt(D)} mm hole"
+        count_q = f"How many holes of nominal diameter {fmt(D)} mm does the plate have?"
     q, a = {
         "width": ("What is the overall width of the plate?", W),
         "height": ("What is the overall height of the plate?", H),
         "thickness_max": ("What is the maximum permitted plate thickness?", T + ttol),
-        "count": (f"How many holes of nominal diameter {fmt(D)} mm does the plate have?", n),
-        "hole_max": (f"What is the maximum permitted diameter of the {fmt(D)} mm holes?", D + up),
-        "hole_min": (f"What is the minimum permitted diameter of the {fmt(D)} mm holes?", D - lo),
-        "position": (f"What is the position tolerance of the {fmt(D)} mm holes?", ptol),
+        "count": (count_q, n),
+        "hole_max": (f"What is the maximum permitted diameter of the {many}?", D + up),
+        "hole_min": (f"What is the minimum permitted diameter of the {many}?", D - lo),
+        "position": (f"What is the position tolerance of the {many}?", ptol),
         "width_max": ("What is the maximum permitted overall width of the plate?", W + gen[decimals(W)]),
-        "span": (f"What is the centre distance between the bottom-left and bottom-right {fmt(D)} mm holes?",
+        "span": (f"What is the centre distance between the bottom-left and bottom-right {many}?",
                  (cols - 1) * px),
         "edge": (f"What is the distance from the left edge of the plate to the nearest point on the bottom-left "
-                 f"{fmt(D)} mm hole?", ex - D / 2),
-        "right_margin": (f"What is the distance from the centre of the bottom-right {fmt(D)} mm hole to the right "
+                 f"{one}?", ex - D / 2),
+        "right_margin": (f"What is the distance from the centre of the bottom-right {one} to the right "
                          f"edge of the plate?", W - ex - (cols - 1) * px),
-        "diag": (f"What is the centre distance between the bottom-left and top-right {fmt(D)} mm holes? "
+        "diag": (f"What is the centre distance between the bottom-left and top-right {many}? "
                  f"Round to 2 decimal places.", round(math.hypot((cols - 1) * px, (rows - 1) * py), 2)),
     }[kind]
 
@@ -357,7 +366,11 @@ def _title(s, r, gen, hard):
 def _scan(img, r):
     img = img.convert("L").rotate(r.uniform(-1.5, 1.5), resample=Image.BICUBIC, fillcolor=255)
     img = img.filter(ImageFilter.GaussianBlur(r.uniform(0.3, 0.7)))
-    noise = Image.effect_noise(img.size, r.uniform(8, 16))
+    # Gaussian noise from the item's own seed (Image.effect_noise uses an unseeded C generator, so the same item
+    # got different noise on every call)
+    sigma = r.uniform(8, 16)
+    rng = np.random.default_rng(r.getrandbits(32))
+    noise = Image.fromarray(np.clip(rng.normal(128, sigma, (img.size[1], img.size[0])), 0, 255).astype(np.uint8), "L")
     img = Image.blend(img, noise, 0.08)
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=r.randint(55, 80))

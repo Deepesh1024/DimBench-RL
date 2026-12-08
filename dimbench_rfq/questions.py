@@ -6,7 +6,8 @@ TAIL = " Give only the JSON inside <answer></answer>."
 Q = {
     "read_title": ('Read the title block and the notes of this drawing. JSON: {"title": str, "drawing_no": str, '
                    '"revision": str, "material": str, "finish": str, "general_tolerance": str, "scale": str, '
-                   '"mass": str, "roughness": str, "projection": "first" or "third"}.'),
+                   '"mass": str, "roughness": str, "projection": "first" or "third"}. '
+                   'Use null for any field that is not on the drawing.'),
     "read_dims": ("List every value printed on a dimension line of this drawing, exactly as printed, including Ø, "
                   "tolerances and fits. Leave out hole and thread callouts, notes and the title block. A value "
                   "printed twice is listed twice. JSON: a list of strings."),

@@ -182,20 +182,24 @@ class Sheet:
         else:       # end view on the left, on the side it is seen from
             circles(x), cone(x + 17 * k)
 
-    def title_block(self, f, projection, show_projection_text):
+    def title_block(self, f, projection, show_projection_text, r=None):
         x0, y0 = A3[0] - 8 - TB[0], 8
         ax = self.ax
+        r = r or random.Random(0)
         ax.add_patch(plt.Rectangle((x0, y0), TB[0], TB[1], fill=False, lw=1.0))
         din = self.style == "din"
         L = (lambda de, en: f"{de} / {en}") if din else (lambda de, en: en)
+        date_str = f"{r.randint(2020, 2026)}-{r.randint(1, 12):02d}-{r.randint(1, 28):02d}"
+        initials = f"{chr(r.randint(65, 90))}.{chr(r.randint(65, 90))}."
         rows = [  # (y from top, cells [(x offset, width, label, value, value size)])
-            (0, [(0, 150, L("Benennung", "Title"), f["title"], 10)]),
-            (12, [(0, 100, L("Zeichnungsnr.", "Drawing no."), f["drawing_no"], 8), (100, 50, L("Index", "Rev."), f["revision"], 8)]),
-            (22, [(0, 150, L("Werkstoff", "Material"), f["material"], 8)]),
+            (0, [(0, 108, L("Benennung", "Title"), f["title"], 10), (108, 42, L("Format", "Size"), "A3", 7.5)]),
+            (12, [(0, 108, L("Zeichnungsnr.", "Drawing no."), f["drawing_no"], 8),
+                  (108, 22, L("Index", "Rev."), f["revision"], 8), (130, 20, L("Blatt", "Sheet"), "1/1", 7.5)]),
+            (22, [(0, 108, L("Werkstoff", "Material"), f["material"], 8), (108, 42, L("Gezeichnet", "Drawn"), initials, 7.5)]),
             (32, [(0, 150, L("Oberfläche", "Finish"), f["finish"], 7.5)]),
             (42, [(0, 62, L("Allgemeintol.", "General tol."), f["general_tolerance"], 7.5),
                   (62, 30, L("Maßstab", "Scale"), f["scale"], 7.5), (92, 30, L("Masse", "Mass"), f["mass"], 7.5),
-                  (122, 28, "", "", 7)]),
+                  (122, 28, L("Datum", "Date"), date_str, 5.2)]),
         ]
         top = y0 + TB[1]
         heights = {0: 12, 12: 10, 22: 10, 32: 10, 42: 16}
@@ -206,11 +210,14 @@ class Sheet:
                 if xo:
                     ax.plot([x0 + xo, x0 + xo], [yt, yt - h], "k-", lw=0.5)
                 if lab:
-                    ax.text(x0 + xo + 1.2, yt - 1.0, lab, fontsize=4.6, va="top", family=self.font, color="#333")
+                    ax.text(x0 + xo + 1.2, yt - 1.0, lab, fontsize=4.2 if (yo == 42 and xo == 122) else 4.6,
+                            va="top", family=self.font, color="#333")
                 if val:
-                    ax.text(x0 + xo + 1.5, yt - h + 1.6, val, fontsize=size, va="bottom", family=self.font,
-                            weight="bold" if yo == 0 else "normal")
-        self.projection_symbol(x0 + 129, y0 + 8, projection == "first")
+                    vy = y0 + 9.8 if (yo == 42 and xo == 122) else yt - h + 1.6
+                    ax.text(x0 + xo + 1.5, vy, val, fontsize=size, va="bottom", family=self.font,
+                            weight="bold" if (yo == 0 and xo == 0) else "normal")
+        ax.plot([x0 + 122, x0 + 150], [y0 + 9.2, y0 + 9.2], "k-", lw=0.4)
+        self.projection_symbol(x0 + 129, y0 + 4.6, projection == "first")
         if show_projection_text:
             ax.text(x0 + 1.5, y0 - 0.2 + TB[1] + 1.5, f"{projection.upper()} ANGLE PROJECTION    UNITS: mm",
                     fontsize=5.5, family=self.font, va="bottom")
@@ -483,8 +490,12 @@ def drawing(part, solid, title, projection, style="std", r=None, show_projection
     r = r or random.Random(0)
     sh, s = DRAW[part.family](part, solid, title, projection, style, r, show_projection_text)
     title = dict(title, scale=_scale_label(s))
-    sh.title_block(title, projection, show_projection_text and style != "din")
-    sh.notes(["NOTES:", "1. ALL DIMENSIONS IN mm.", "2. BREAK ALL SHARP EDGES 0.2 MAX.",
-              f"3. SURFACE ROUGHNESS {title['roughness']} UNLESS STATED.",
-              "4. TOLERANCES PER " + title["general_tolerance"] + " UNLESS STATED."])
+    sh.title_block(title, projection, show_projection_text and style != "din", r=r)
+    raw_notes = ["ALL DIMENSIONS IN mm.", "BREAK ALL SHARP EDGES 0.2 MAX."]
+    if title.get("roughness"):
+        raw_notes.append(f"SURFACE ROUGHNESS {title['roughness']} UNLESS STATED.")
+    if title.get("general_tolerance"):
+        raw_notes.append(f"TOLERANCES PER {title['general_tolerance']} UNLESS STATED.")
+    raw_notes.append(r.choice(("REMOVE BURRS.", "PART MARKING IN THIS REGION.", "DO NOT SCALE DRAWING.")))
+    sh.notes(["NOTES:"] + [f"{idx}. {line}" for idx, line in enumerate(raw_notes, 1)])
     return sh.image(noise), list(sh.dims), list(sh.callouts), title

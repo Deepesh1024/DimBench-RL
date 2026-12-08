@@ -83,3 +83,16 @@ kind where `grpo4b_rfq` scores more than 2 points below `base4b` is reported as 
 - If H2 fails, the error analysis decides the targeted data for a second run (for example more scanned sheets with
   `Ø` callouts, or more turned parts with bolt holes), and this file gets a dated addendum before that run.
 - Either way, the synthetic scores are reported next to the real-drawing test set once it exists.
+
+## Addendum, 9 Dec 2026: run 2
+
+- **Change:** Two generator changes and one question change (`dimbench_rfq/`):
+  1. Optional title-block fields (`drawing_no`, `revision`, `finish`, `general_tolerance`, `mass`, `roughness` with p = 0.3; `material` with p = 0.1; `title` and `scale` always filled) set to `None`/`null` in the answer key, leaving the cell label printed and value blank, omitting corresponding `notes` lines and renumbering the rest, plus decoy text (`Date / Datum`, `Sheet 1/1`, `Size A3`, `Drawn` initials, and extra decoy notes).
+  2. In `questions.py`, `read_title` appends `" Use null for any field that is not on the drawing."` (no other question changes).
+  3. In `parts.py`, milled blocks add a single large through bore (`Ø16–40 mm`, `H7` fit with p = 0.5, `≥ 6 mm` wall on all sides) with p = 0.3, while flanges remain excluded from `train` and `test`.
+  Train from `Qwen/Qwen3-VL-4B-Instruct` with run 1's exact settings (400 steps, 4 prompts × 8 generations, 512 tokens), so run 1 and run 2 differ only in the training data and that one `read_title` question line.
+- **Data:** New splits are generated in `outrfq2/` (`4000` train, `500` test, `500` hard). The old `outrfq/` test and hard sets stay unchanged for direct comparison with run 1.
+- **R1 (main):** On the 35 real questions (`real/oshw`), all asked with the new question (`results_real2/`), `grpo4b_rfq2` beats `base4b` (paired two-sided sign-flip `p < 0.05`). Report invented title values (non-null predicted values where the answer key is `null` on scored fields): run 1 had `32`.
+- **R2:** On the old `outrfq` `hard` split, `grpo4b_rfq2`'s flange `extract_holes` score is at least `68%`, against `56%` in run 1.
+- **R3 (guard):** On the old `outrfq` `test` split, `grpo4b_rfq2` is no more than `2` points below run 1's `89.8%` (i.e. `≥ 87.8%`).
+- **Control:** Because adding `"Use null for any field that is not on the drawing."` to `read_title` alone may reduce invented values, `base4b`, `base8b`, and `grpo4b_rfq` are all re-run on the real set with the new question (`results_real2/`), and run 2's training effect is judged only against those re-runs.

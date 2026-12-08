@@ -50,12 +50,17 @@ def _title(part, solid, r):
     mat, rho = r.choice(pool)
     finish = "PER CUSTOMER SPECIFICATION" if r.random() < 0.1 else r.choice(FINISH[group])
     kg = solid.val().Volume() * rho / 1e6
+    def _opt(p, val):
+        return None if r.random() < p else val
+
     return {"title": r.choice(TITLES[fam]),
-            "drawing_no": f"{r.choice(['DB', 'RFQ', 'MC', 'PRT'])}-{r.randint(1000, 9999)}-{r.randint(1, 99):02d}",
-            "revision": r.choice("ABCDE"), "material": mat, "finish": finish,
-            "general_tolerance": r.choice(["ISO 2768-mK", "ISO 2768-fH", "ISO 2768-mH", "ISO 2768-m", "ISO 2768-f"]),
-            "mass": f"{kg:.2f} kg" if kg >= 0.1 else f"{kg:.3f} kg",
-            "roughness": r.choice(["Ra 3.2", "Ra 1.6", "Ra 6.3", "Ra 0.8"])}
+            "drawing_no": _opt(0.3, f"{r.choice(['DB', 'RFQ', 'MC', 'PRT'])}-{r.randint(1000, 9999)}-{r.randint(1, 99):02d}"),
+            "revision": _opt(0.3, r.choice("ABCDE")),
+            "material": _opt(0.1, mat),
+            "finish": _opt(0.3, finish),
+            "general_tolerance": _opt(0.3, r.choice(["ISO 2768-mK", "ISO 2768-fH", "ISO 2768-mH", "ISO 2768-m", "ISO 2768-f"])),
+            "mass": _opt(0.3, f"{kg:.2f} kg" if kg >= 0.1 else f"{kg:.3f} kg"),
+            "roughness": _opt(0.3, r.choice(["Ra 3.2", "Ra 1.6", "Ra 6.3", "Ra 0.8"]))}
 
 
 def make(split, i):

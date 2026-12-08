@@ -118,7 +118,13 @@ def sample(family, r: random.Random):
             ch = r.choice((None, None, 1, 2, 3))
             nz = r.choice((1, 2, 2, 3)) if L >= 100 else r.choice((1, 2))
             zones = [L * k / nz for k in range(nz + 1)]
-            kinds = r.sample(["plain", "tapped", "cbore", "csink", "pocket"], nz)
+            want_bore = r.random() < 0.3
+            if want_bore:
+                other = r.sample(["plain", "tapped", "cbore", "csink", "pocket"], nz - 1)
+                bi = r.randrange(nz)
+                kinds = other[:bi] + ["bore"] + other[bi:]
+            else:
+                kinds = r.sample(["plain", "tapped", "cbore", "csink", "pocket"], nz)
             holes, pocket, ok = [], None, True
             for k, kind in enumerate(kinds):
                 x0, x1 = zones[k] + (ch or 0), zones[k + 1] - (ch or 0)
@@ -132,6 +138,17 @@ def sample(family, r: random.Random):
                     px = round(r.uniform(x0 + 6, x1 - 6 - pl) * 2) / 2
                     py = round(r.uniform(6, W - 6 - pw) * 2) / 2
                     pocket = (px, py, pl, pw, pd)
+                elif kind == "bore":
+                    cands = [v for v in (16, 18, 20, 22, 24, 25, 28, 30, 32, 35, 40) if v <= min(x1 - x0, W) - 12]
+                    if not cands:
+                        ok = False
+                        break
+                    bd = r.choice(cands)
+                    clr = bd / 2 + 6
+                    cx = round(r.uniform(x0 + clr, x1 - clr) * 2) / 2
+                    cy = round(r.uniform(clr, W - clr) * 2) / 2
+                    fit = "H7" if r.random() < 0.5 else None
+                    holes.append(Holes("plain", [(cx, cy)], bd, None, fit=fit))
                 else:
                     g = _hole_group(r, kind, x0, x1, 0, W, H)
                     if not g:

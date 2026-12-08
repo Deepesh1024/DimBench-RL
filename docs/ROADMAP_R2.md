@@ -77,5 +77,7 @@ Each stage starts from the previous stage's merged weights. Capacity grows in th
 
 - [x] Stage 1-2 generator: milled blocks and turned shafts (train/test), flanges and DIN-style sheets (hard)
 - [x] Partial-credit scorers and `--gen rfq` in `eval_vllm.py`, `evaluate.py` and `grpo.py`; `run_rfq.sh`
-- [ ] Baselines (Qwen3-VL 2B / 4B / 8B), pre-registration, stage 1-2 training
-- [ ] Real-drawing test set
+- [x] Baselines (Qwen3-VL 2B / 4B / 8B), pre-registration, first stage 1-2 GRPO run ([`RESULTS_RFQ.md`](../RESULTS_RFQ.md)): beats the 8B on `test`, ties it on `hard`
+- [ ] Second run with large single bores in the training hole tables; stage 1-2 gate
+- [x] First real-drawing test set: 10 open-hardware drawings, 35 questions ([`RESULTS_REAL.md`](../RESULTS_REAL.md))
+- [ ] Train `null` for fields missing from the sheet; real drawing conventions in the generator; 150-200 real questions

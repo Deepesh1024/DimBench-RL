@@ -8,3 +8,8 @@ results_serving/server.log
 .venv-cad/
 out3d/
 outrfq/
+
+# real drawings: sheets stay out of git (licences and attribution in real/*/labels.json)
+real/*/pdf/
+real/*/png/
+real/*/review.html

@@ -1,0 +1,93 @@
+{
+  "_about": "DRAFT answer keys for real machining drawings from open-hardware projects. Every key must be checked against the sheet by a person before any score is reported. 'ignore' lists title-block fields the sheet does not settle (left out of scoring on both sides). Only tasks with an unambiguous answer are labelled: read_dims is left out (ordinate and stacked-tolerance formats have no single 'as printed' string), and hole tables only where every hole is called out with its count.",
+  "sources": {
+    "jub": {"project": "Jubilee toolchanger, machineagency/jubilee on GitHub", "licence": "CC BY 4.0", "author": "Joshua Vasquez / Machine Agency"},
+    "lz": {"project": "LulzBot AO-101, download.lulzbot.com", "licence": "CC BY-SA 3.0", "author": "Aleph Objects, Inc."}
+  },
+  "sheets": {
+    "jub_z_plate_p1": {
+      "read_title": {"answer": {"title": "Z Plate V4 with Countersink", "drawing_no": null, "revision": null, "material": null, "finish": null, "general_tolerance": null, "scale": "1:5", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["drawing_no", "material", "projection"]},
+      "read_callouts": {"answer": ["Ø 2.50 THRU ALL", "Ø 2.50 THRU ALL", "Ø 2.50 THRU ALL", "Ø 2.50 THRU ALL", "Ø 2.50 THRU ALL", "Ø 2.50 THRU ALL", "Ø 2.50 THRU ALL",
+                                   "M3x0.5 - 6H THRU ALL", "M3x0.5 - 6H THRU ALL", "M3x0.5 - 6H THRU ALL", "M3x0.5 - 6H THRU ALL", "M3x0.5 - 6H THRU ALL", "M3x0.5 - 6H THRU ALL", "M3x0.5 - 6H THRU ALL",
+                                   "3 x Ø 4.30 THRU ALL", "Ø 9.40 X 90.00°"]},
+      "extract_envelope": {"answer": {"type": "prismatic", "length": 340, "width": 305, "height": 6.35}},
+      "extract_holes": {"answer": [
+        {"kind": "tapped", "count": 7, "dia": null, "thread": "M3x0.5", "depth": "THRU", "cbore_dia": null, "cbore_depth": null, "csk_dia": null, "fit": null, "pcd": null},
+        {"kind": "csink", "count": 3, "dia": 4.3, "thread": null, "depth": "THRU", "cbore_dia": null, "cbore_depth": null, "csk_dia": 9.4, "fit": null, "pcd": null}]}
+    },
+    "jub_corner_plate_p1": {
+      "read_title": {"answer": {"title": "Machined Corner Pulley Plate", "drawing_no": null, "revision": null, "material": null, "finish": null, "general_tolerance": null, "scale": "1:1", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["drawing_no", "material", "roughness", "projection"]},
+      "read_callouts": {"answer": ["Ø5.3 THRU", "Ø 3.2 THRU ALL", "Ø 3.2 THRU ALL", "Ø 3.3 THRU ALL", "M4x0.7 - 6H THRU ALL"]},
+      "extract_envelope": {"answer": {"type": "prismatic", "length": 53, "width": 45, "height": 6}}
+    },
+    "jub_crossbar_p1": {
+      "read_title": {"answer": {"title": "041-CRS-02-xxx-xxx", "drawing_no": null, "revision": null, "material": null, "finish": null, "general_tolerance": null, "scale": "1:2", "mass": 171.89, "roughness": null, "projection": null},
+                     "ignore": ["drawing_no", "material", "roughness", "projection"]},
+      "read_callouts": {"answer": ["Ø3.2 THRU", "Ø3.2 THRU", "Ø 3.3 THRU ALL", "Ø 3.3 THRU ALL", "M4x0.7 - 6H THRU ALL", "M4x0.7 - 6H THRU ALL",
+                                   "Ø3.4 THRU", "Ø3.4 THRU", "Ø3.4 THRU", "Ø3.4 THRU"]},
+      "extract_envelope": {"answer": {"type": "prismatic", "length": 472, "width": 65, "height": 9}}
+    },
+    "jub_motor_plate_p1": {
+      "read_title": {"answer": {"title": "Left Motor Plate", "drawing_no": null, "revision": null, "material": null, "finish": null, "general_tolerance": null, "scale": "1:1", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["drawing_no", "material", "roughness", "projection"]},
+      "read_callouts": {"answer": ["Ø 3.20 THRU ALL", "Ø 3.20 THRU ALL", "Ø 3.30 THRU ALL", "Ø 3.30 THRU ALL", "M4x0.7 - 6H THRU ALL", "M4x0.7 - 6H THRU ALL",
+                                   "Ø5.20 THRU", "Ø10.00 ↧ 1.50"]},
+      "extract_envelope": {"answer": {"type": "prismatic", "length": 92, "width": 70, "height": 6}}
+    },
+    "jub_motor_plate_p2": {
+      "read_title": {"answer": {"title": "Right Motor Plate", "drawing_no": null, "revision": null, "material": null, "finish": null, "general_tolerance": null, "scale": "1:1", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["drawing_no", "material", "roughness", "projection"]},
+      "read_callouts": {"answer": ["Ø 3.20 THRU ALL", "Ø 3.20 THRU ALL", "Ø 3.30 THRU ALL", "Ø 3.30 THRU ALL", "M4x0.7 - 6H THRU ALL", "M4x0.7 - 6H THRU ALL",
+                                   "Ø5.20 THRU", "Ø10.00 ↧ 1.50"]},
+      "extract_envelope": {"answer": {"type": "prismatic", "length": 92, "width": 70, "height": 6}}
+    },
+    "jub_rel_hub_p1": {
+      "read_title": {"answer": {"title": "Fixed Pulley Hub", "drawing_no": null, "revision": "1.0", "material": "6061-T651 Aluminum", "finish": null, "general_tolerance": "±0.1mm", "scale": "2:1", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["roughness", "projection"]},
+      "read_callouts": {"answer": ["4 x Ø 2.5 THRU ALL", "M3x0.5 - 6H THRU ALL", "Ø 6.0 H7/g6 THRU ALL", "Ø 2.5 ↧ 10.00", "M3x0.5 - 6H ↧ 10.00"]},
+      "extract_envelope": {"answer": {"type": "turned", "length": 5, "max_dia": 19}},
+      "extract_holes": {"answer": [
+        {"kind": "tapped", "count": 4, "dia": null, "thread": "M3x0.5", "depth": "THRU", "cbore_dia": null, "cbore_depth": null, "csk_dia": null, "fit": null, "pcd": null},
+        {"kind": "plain", "count": 1, "dia": 6, "thread": null, "depth": "THRU", "cbore_dia": null, "cbore_depth": null, "csk_dia": null, "fit": "H7/g6", "pcd": null},
+        {"kind": "tapped", "count": 1, "dia": null, "thread": "M3x0.5", "depth": 10, "cbore_dia": null, "cbore_depth": null, "csk_dia": null, "fit": null, "pcd": null}]}
+    },
+    "jub_tool_ball_p1": {
+      "read_title": {"answer": {"title": "M3, 8mm Threaded Ball", "drawing_no": null, "revision": "1.1", "material": "304 Stainless Steel", "finish": null, "general_tolerance": null, "scale": "5:1", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["projection"]},
+      "read_callouts": {"answer": ["Ø 2.50 ↧ 6.00 max.", "M3x0.5 - 6H ↧ 5.00 min."]},
+      "extract_envelope": {"answer": {"type": "turned", "length": 7.5, "max_dia": 8}},
+      "extract_holes": {"answer": [
+        {"kind": "tapped", "count": 1, "dia": null, "thread": "M3x0.5", "depth": 5, "cbore_dia": null, "cbore_depth": null, "csk_dia": null, "fit": null, "pcd": null}]}
+    },
+    "jub_tool_lock_p1": {
+      "read_title": {"answer": {"title": "Twist Lock", "drawing_no": null, "revision": null, "material": "316 Stainless Steel", "finish": null, "general_tolerance": null, "scale": "2:1", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["projection"]},
+      "read_callouts": {"answer": ["E9", "Ø3.00 m6 THRU", "Ø 2.50 ↧ 4.00", "M3x0.5 - 6H ↧ 4.00", "Tap per spec"]},
+      "extract_envelope": {"answer": {"type": "turned", "length": 62.34, "max_dia": 5}}
+    },
+    "jub_tool_plate_p1": {
+      "read_title": {"answer": {"title": "Tool Plate", "drawing_no": null, "revision": null, "material": "6061 Aluminum", "finish": null, "general_tolerance": null, "scale": "1:1", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["projection"]},
+      "read_callouts": {"answer": ["3 x Ø 2.50 THRU ALL", "M3x0.5 - 6H THRU ALL", "8 x Ø 3.20 THRU ALL", "3 x Ø 3.20 THRU ALL"]}
+    },
+    "jub_side_panel_p1": {
+      "read_title": {"answer": {"title": "PSU Side Side Panel", "drawing_no": null, "revision": null, "material": null, "finish": null, "general_tolerance": null, "scale": "1:5", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["drawing_no", "material", "projection"]}
+    },
+    "jub_side_panel_p2": {
+      "read_title": {"answer": {"title": "Ethernet Side Side Panel", "drawing_no": null, "revision": null, "material": null, "finish": null, "general_tolerance": null, "scale": "1:5", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["drawing_no", "material", "projection"]}
+    },
+    "lz_bed_plate_p1": {
+      "read_title": {"answer": {"title": "Bed Plate", "drawing_no": null, "revision": "C", "material": "5052 H-32 Aluminum", "finish": null, "general_tolerance": null, "scale": "1:3", "mass": null, "roughness": null, "projection": null},
+                     "ignore": ["general_tolerance", "roughness", "projection"]},
+      "read_callouts": {"answer": ["4X M3 X .5 THRU", "[.22]", "4X Ø5.5 THRU"]},
+      "extract_envelope": {"answer": {"type": "prismatic", "length": 220, "width": 220, "height": 3.175}},
+      "extract_holes": {"answer": [
+        {"kind": "tapped", "count": 4, "dia": null, "thread": "M3x0.5", "depth": "THRU", "cbore_dia": null, "cbore_depth": null, "csk_dia": null, "fit": null, "pcd": null},
+        {"kind": "plain", "count": 4, "dia": 5.5, "thread": null, "depth": "THRU", "cbore_dia": null, "cbore_depth": null, "csk_dia": null, "fit": null, "pcd": null}]}
+    }
+  }
+}

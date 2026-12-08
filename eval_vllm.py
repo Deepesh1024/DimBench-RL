@@ -15,7 +15,7 @@ from scoring import answered, item_score, wilson
 a = argparse.ArgumentParser()
 a.add_argument("--model", required=True)
 a.add_argument("--name", required=True)
-a.add_argument("--gen", default="v2", choices=["v1", "v2", "3d", "rfq"])
+a.add_argument("--gen", default="v2", choices=["v1", "v2", "3d", "rfq", "real"])
 a.add_argument("--splits", default="test,hard")
 a.add_argument("--n", type=int, default=500)
 a.add_argument("--max-new", default="1024", help="one or more token budgets, e.g. 256,1024")
@@ -33,6 +33,9 @@ elif c.gen == "3d":
     group = lambda e: e["group"]
 elif c.gen == "rfq":
     from dimbench_rfq.disk import make
+    group = lambda e: e["group"]
+elif c.gen == "real":  # real drawings; --splits names the set(s) under real/, e.g. oshw
+    from dimbench_rfq.real import count, make
     group = lambda e: e["group"]
 else:
     from drawings2 import make
@@ -54,7 +57,7 @@ def url(img):
 for mx, split in [(m, s) for m in budgets for s in c.splits.split(",")]:
     sp = SamplingParams(temperature=0.0, max_tokens=mx, repetition_penalty=d.repetition_penalty, seed=0)
     name = f"{c.name}_tok{mx}"
-    items = [make(split, i) for i in range(c.n)]
+    items = [make(split, i) for i in range(min(c.n, count(split)) if c.gen == "real" else c.n)]
     convs = [[{"role": "user", "content": [{"type": "image_url", "image_url": {"url": url(e["image"])}},
                                            {"type": "text", "text": e["question"]}]}] for e in items]
     t0 = time.time()
@@ -64,7 +67,7 @@ for mx, split in [(m, s) for m in budgets for s in c.splits.split(",")]:
     for e, o in zip(items, outs):
         g = o.outputs[0]
         sc = item_score(g.text, e)
-        rows.append(dict(kind=e["kind"], group=group(e), answer=e["answer"], tol=e.get("tol", 0.0051), scorer=e.get("scorer"),
+        rows.append(dict(kind=e["kind"], group=group(e), answer=e["answer"], tol=e.get("tol", 0.0051), scorer=e.get("scorer"), ignore=e.get("ignore"), sheet=e.get("sheet"),
                          score=round(sc, 4), ok=sc >= 0.999, answered=answered(g.text, e),
                          text=g.text, tokens=len(g.token_ids), finish=g.finish_reason))
     with open(os.path.join(c.dir, f"outputs_{name}_{split}.jsonl"), "w") as f:

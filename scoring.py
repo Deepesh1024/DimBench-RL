@@ -54,7 +54,7 @@ def parse_json(text):
 def norm(s):
     """Printed strings compare after case folding and removing spaces, with common spellings unified."""
     s = str(s).upper()
-    for a, b in (("⌀", "Ø"), ("DIA", "Ø"), ("×", "X"), ("+/-", "±"), ("+-", "±"), ("Μ", "µ"), ("THROUGH", "THRU"),
+    for a, b in (("⌀", "Ø"), ("∅", "Ø"), ("Φ", "Ø"), ("φ", "Ø"),("⌵", ""), ("⌴", ""), ("↧", ""), ("▼", ""), ("▽", ""), ("⊥", ""), ("▷", ""), ("⏷", ""), ("DIA", "Ø"), ("×", "X"), ("+/-", "±"), ("+-", "±"), ("Μ", "µ"), ("THROUGH", "THRU"),
                  ("−", "-"), ("–", "-"), (",", ".")):
         s = s.replace(a, b)
     return re.sub(r"\s+", "", s)
@@ -64,6 +64,7 @@ _WRAP = [(re.compile(p), r) for p, r in (
     (r"^(SURFACEROUGHNESS|GENERALTOLERANCES?|TOLERANCES?PER|PER)", ""),  # note wording copied around the value
     (r"(UNLESS(OTHERWISE)?STATED|UNLESS(OTHERWISE)?SPECIFIED)\.?$", ""),
     (r"^(RA\d+(\.\d+)?)(µM|UM)$", r"\1"),                                  # Ra is in µm by definition
+    (r"^(M\d+(\.\d+)?)X\.(\d)", r"\1X0.\3"),                                # M3 X .5 is M3x0.5
     (r"^(M\d+(\.\d+)?(X\d+(\.\d+)?)?)-\d[GH]$", r"\1"),                    # thread size with or without its class
 )]
 
@@ -149,20 +150,33 @@ def score_multiset(pred, gt):
     return 2 * common / (sum(a.values()) + sum(b.values())) if a or b else 0.0
 
 
-SCORERS = {"fields": score_fields, "records": score_records, "multiset": score_multiset}
+def score_envelope(pred, gt):
+    """Stock envelope with length and width in either order: a real drawing does not say which side is 'length'."""
+    if not isinstance(gt, dict) or "width" not in gt:
+        return score_fields(pred, gt)
+    return max(score_fields(pred, gt), score_fields(pred, dict(gt, length=gt["width"], width=gt["length"])))
 
 
-def score(text, answer, scorer):
+SCORERS = {"fields": score_fields, "records": score_records, "multiset": score_multiset, "envelope": score_envelope}
+
+
+def score(text, answer, scorer, ignore=()):
+    """ignore: top-level keys left out of scoring on both sides (a field a real sheet does not settle)."""
     pred = parse_json(text)
     if pred is None:
         return 0.0
-    return SCORERS[scorer](pred, json.loads(answer) if isinstance(answer, str) else answer)
+    gt = json.loads(answer) if isinstance(answer, str) else answer
+    if ignore and isinstance(pred, dict) and isinstance(gt, dict):
+        drop = {str(k).strip().lower() for k in ignore}
+        pred = {k: v for k, v in pred.items() if str(k).strip().lower() not in drop}
+        gt = {k: v for k, v in gt.items() if k not in drop}
+    return SCORERS[scorer](pred, gt)
 
 
 def item_score(text, e):
     """Score in [0, 1] for any item: partial credit for JSON items, 0/1 for numeric ones."""
     if e.get("scorer"):
-        return score(text, e["answer"], e["scorer"])
+        return score(text, e["answer"], e["scorer"], e.get("ignore") or ())
     return float(correct(text, e["answer"], e.get("tol", 0.0051)))
 
 

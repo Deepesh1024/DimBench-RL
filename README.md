@@ -250,12 +250,25 @@ Each item is one PNG plus a JSONL record (`question`, `answer`, `kind`, `tol`, `
 mismatch items). Answers are numbers, so `scoring.py` applies; `volume` items carry `tol` 0.051 for rounding.
 Still synthetic: prismatic parts only, no threads, sections, fillets or GD&T yet, and the isometric views in the match task are line drawings (`views.shaded` renders shaded ones).
 
-## Round 2, DimBench-RFQ: reading a drawing the way a quotation engineer does (in progress, no results yet)
+## Round 2, DimBench-RFQ: reading a drawing the way a quotation engineer does (in progress)
 
 Round 1 rewarded only a final number, and the model learned shortcuts. Round 2 is a staged curriculum that follows
 the quoting workflow (read, extract, reason, check, plan, route), with partial credit for every field read
 correctly. The plan, including when the model is grown instead of replaced, is in
-[`docs/ROADMAP_R2.md`](docs/ROADMAP_R2.md). Stages 1 (read) and 2 (extract) are built.
+[`docs/ROADMAP_R2.md`](docs/ROADMAP_R2.md). Stages 1 (read) and 2 (extract) are built and trained once.
+
+**First result** ([`RESULTS_RFQ.md`](RESULTS_RFQ.md), pre-registered in [`PREREG_RFQ.md`](PREREG_RFQ.md)): GRPO on
+Qwen3-VL-4B raises its mean score from 79.6% to 89.8% on `test` and beats the untrained 8B there (82.0%,
+p = 1e-05). On `hard` it ties the 8B (71.7% vs. 71.8%, not shown). Split by part family, the 4B is ahead on blocks
+(+10 points), level on shafts and behind on the unseen flanges (−5), mostly because it leaves a flange's centre bore
+out of the hole table: the training parts never list a single large bore. The second run adds such bores to the
+training parts, with flanges still held out.
+
+**First real-drawing test** ([`RESULTS_REAL.md`](RESULTS_REAL.md)): 35 questions on 10 real machining drawings from
+open-hardware projects. The GRPO 4B scores 75.6%, the untrained 4B 74.5% and the untrained 8B 67.5%: the synthetic
+training gain mostly does not carry over yet. The main real-world failure is shared by all three models: they fill
+title-block fields that are empty on the sheet (finish, revision, tolerance) with nearby text instead of answering
+`null`, because every synthetic sheet had every field filled.
 
 ![DimBench-RFQ samples: milled block, turned shaft, and the hard split's unseen flange and scanned DIN sheet](docs/samples_rfq.png)
 

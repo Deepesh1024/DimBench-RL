@@ -21,17 +21,23 @@ def maker(gen="v1"):
     if gen == "3d":
         from dimbench3d.disk import make as m3
         return m3
+    if gen == "rfq":
+        from dimbench_rfq.disk import make as mr
+        return mr
     return make
 
 
 def dataset(split, n, gen="v1"):
     mk = maker(gen)
     ex = [mk(split, i) for i in range(n)]
-    return Dataset.from_dict({"prompt": [[{"role": "user", "content": e["question"]}] for e in ex],
-                              "images": [[e["image"]] for e in ex],
-                              "answer": [e["answer"] for e in ex],
-                              "tol": [e.get("tol", 0.0051) for e in ex],
-                              "kind": [e["kind"] for e in ex]}).cast_column("images", List(Image()))
+    cols = {"prompt": [[{"role": "user", "content": e["question"]}] for e in ex],
+            "images": [[e["image"]] for e in ex],
+            "answer": [e["answer"] for e in ex],
+            "tol": [e.get("tol", 0.0051) for e in ex],
+            "kind": [e["kind"] for e in ex]}
+    if any("scorer" in e for e in ex):  # JSON answers with partial credit (DimBench-RFQ)
+        cols["scorer"] = [e.get("scorer") for e in ex]
+    return Dataset.from_dict(cols).cast_column("images", List(Image()))
 
 
 def lora():

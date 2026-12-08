@@ -10,12 +10,12 @@ Writes one summary row per split to <dir>/results.jsonl and every output to <dir
 """
 import argparse, base64, collections, io, json, os, time
 
-from scoring import correct, parse, wilson
+from scoring import answered, item_score, wilson
 
 a = argparse.ArgumentParser()
 a.add_argument("--model", required=True)
 a.add_argument("--name", required=True)
-a.add_argument("--gen", default="v2", choices=["v1", "v2", "3d"])
+a.add_argument("--gen", default="v2", choices=["v1", "v2", "3d", "rfq"])
 a.add_argument("--splits", default="test,hard")
 a.add_argument("--n", type=int, default=500)
 a.add_argument("--max-new", default="1024", help="one or more token budgets, e.g. 256,1024")
@@ -31,12 +31,15 @@ if c.gen == "v1":
 elif c.gen == "3d":
     from dimbench3d.disk import make
     group = lambda e: e["group"]
+elif c.gen == "rfq":
+    from dimbench_rfq.disk import make
+    group = lambda e: e["group"]
 else:
     from drawings2 import make
     group = lambda e: e["group"]
 
 budgets = [int(x) for x in c.max_new.split(",")]
-llm = LLM(model=c.model, dtype="bfloat16", max_model_len=2048 + max(budgets), gpu_memory_utilization=c.gpu_util,
+llm = LLM(model=c.model, dtype="bfloat16", max_model_len=4096 + max(budgets), gpu_memory_utilization=c.gpu_util,
           limit_mm_per_prompt={"image": 1}, seed=0)
 d = llm.get_default_sampling_params()  # keeps the model's own repetition_penalty, as transformers' generate does
 os.makedirs(c.dir, exist_ok=True)
@@ -60,19 +63,22 @@ for mx, split in [(m, s) for m in budgets for s in c.splits.split(",")]:
     rows = []
     for e, o in zip(items, outs):
         g = o.outputs[0]
-        rows.append(dict(kind=e["kind"], group=group(e), answer=e["answer"], tol=e.get("tol", 0.0051), ok=correct(g.text, e["answer"], e.get("tol", 0.0051)),
+        sc = item_score(g.text, e)
+        rows.append(dict(kind=e["kind"], group=group(e), answer=e["answer"], tol=e.get("tol", 0.0051), scorer=e.get("scorer"),
+                         score=round(sc, 4), ok=sc >= 0.999, answered=answered(g.text, e),
                          text=g.text, tokens=len(g.token_ids), finish=g.finish_reason))
     with open(os.path.join(c.dir, f"outputs_{name}_{split}.jsonl"), "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     by_kind, by_group = collections.defaultdict(list), collections.defaultdict(list)
     for r in rows:
-        by_kind[r["kind"]].append(r["ok"])
-        by_group[r["group"]].append(r["ok"])
+        by_kind[r["kind"]].append(r["score"])
+        by_group[r["group"]].append(r["score"])
     k = sum(r["ok"] for r in rows)
     res = dict(name=name, model=c.model, gen=c.gen, split=split, n=len(rows), max_new=mx,
                accuracy=round(k / len(rows), 3), ci95=wilson(k, len(rows)),
-               answered=round(sum(parse(r["text"]) is not None for r in rows) / len(rows), 3),
+               mean_score=round(sum(r["score"] for r in rows) / len(rows), 3),
+               answered=round(sum(r["answered"] for r in rows) / len(rows), 3),
                truncated=round(sum(r["finish"] == "length" for r in rows) / len(rows), 3),
                mean_tokens=round(sum(r["tokens"] for r in rows) / len(rows), 1), wall_s=round(wall, 1),
                by_group={g: round(sum(v) / len(v), 3) for g, v in sorted(by_group.items())},

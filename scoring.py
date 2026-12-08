@@ -60,6 +60,23 @@ def norm(s):
     return re.sub(r"\s+", "", s)
 
 
+_WRAP = [(re.compile(p), r) for p, r in (
+    (r"^(SURFACEROUGHNESS|GENERALTOLERANCES?|TOLERANCES?PER|PER)", ""),  # note wording copied around the value
+    (r"(UNLESS(OTHERWISE)?STATED|UNLESS(OTHERWISE)?SPECIFIED)\.?$", ""),
+    (r"^(RA\d+(\.\d+)?)(µM|UM)$", r"\1"),                                  # Ra is in µm by definition
+    (r"^(M\d+(\.\d+)?(X\d+(\.\d+)?)?)-\d[GH]$", r"\1"),                    # thread size with or without its class
+)]
+
+
+def canon(s):
+    """norm() plus the wording a field value may carry on the sheet. Used for single fields only, never for the
+    read_* string lists, where the exact printed text is the task."""
+    s = norm(s)
+    for p, r in _WRAP:
+        s = p.sub(r, s)
+    return s
+
+
 def _is_null(p):
     return p is None or (isinstance(p, str) and p.strip().lower() in ("", "null", "n/a", "-", "none", "—"))
 
@@ -78,7 +95,7 @@ def match(p, g):
                 return False
             v = float(m[0])
         return abs(v - g) < 0.0051
-    return p is not None and not isinstance(p, (dict, list)) and norm(p) == norm(g)
+    return p is not None and not isinstance(p, (dict, list)) and canon(p) == canon(g)
 
 
 def flatten(o, pre=""):

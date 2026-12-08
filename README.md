@@ -205,6 +205,13 @@ Full evaluation results and analysis are in [`RESULTS_3D.md`](RESULTS_3D.md) (pr
 | grpo4b_3d_tok512 | 512 | 36.4% [0.323, 0.407] | 38.4% [0.342, 0.427] | 99% / 14% / 31% / 41% / 4% | 89% / 26% / 34% / 36% / 0% |
 | grpo4b_3d_tok1024 | 1024 | 36.4% [0.323, 0.407] | 40.0% [0.358, 0.444] | 97% / 12% / 29% / 47% / 4% | 90% / 21% / 32% / 50% / 0% |
 
+**Read the headline with care.** The untrained 8B is no better than always giving each task's most common answer
+(23.4% vs. 22.4% on `test`): it mostly runs out of tokens before answering. Of GRPO's +65 items over the 8B on `test`
+(+108 on `hard`), +45 (+57) come from `match` and `mismatch`, where the trained model is at chance (`match`) or below
+it (`mismatch`, where it learned that "0" is often right). The real reading gains are hole counting (+18 / +30 items)
+and derived dimensions on the unseen part family (5% → 25%). Matching 3D views and computing volume remain unsolved,
+and `mismatch` needs a scoring change so that answering "0" cannot win. Details in [`RESULTS_3D.md`](RESULTS_3D.md#where-the-gain-over-the-8b-comes-from).
+
 ![DimBench-3D samples: plate, L-bracket and the held-out stepped block (top); the match task (bottom)](docs/samples_3d.png)
 
 v1 and v2 draw 2D plates directly. DimBench-3D builds every part as a B-rep solid with CadQuery (OpenCascade)

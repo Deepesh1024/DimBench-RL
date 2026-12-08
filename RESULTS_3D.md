@@ -112,6 +112,31 @@ Computed CPU-only over the 500 ground-truth answers in each split:
 | `hard` | `grpo4b_3d_tok512` | 38/105 (36.2%) | 32/54 (59.3%) | 6/51 (11.8%) | 50/105 (47.6%) |
 | `hard` | `grpo4b_3d_tok1024` | 52/105 (49.5%) | 39/54 (72.2%) | 13/51 (25.5%) | 60/105 (57.1%) |
 
+## Where the Gain Over the 8B Comes From
+
+Items correct per kind (`grpo4b_3d` at 512 tokens, the pre-registered H1/H2 setting), next to the most-common-answer
+baseline. Computed from the `outputs_*.jsonl` files.
+
+| Kind | `test` n | chance | `base8b` | `grpo4b_3d` | gain | `hard` n | chance | `base8b` | `grpo4b_3d` | gain |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `count` | 101 | 33 | 82 | 100 | +18 | 104 | 41 | 63 | 93 | +30 |
+| `derived` | 110 | 9 | 12 | 15 | +3 | 102 | 10 | 5 | 26 | +21 |
+| `match` | 86 | 24 | 7 | 27 | +20 | 102 | 31 | 14 | 35 | +21 |
+| `mismatch` | 88 | 44 | 11 | 36 | +25 | 105 | 54 | 2 | 38 | +36 |
+| `volume` | 115 | 2 | 5 | 4 | −1 | 87 | 2 | 0 | 0 | 0 |
+| **total** | 500 | 112 | 117 | 182 | **+65** | 500 | 138 | 84 | 192 | **+108** |
+
+- The untrained 8B scores at the level of the most-common-answer baseline on `test` (117 vs. 112) and below it on
+  `hard` (84 vs. 138), mostly because it hits the token limit before answering.
+- 45 of the 65 `test` items and 57 of the 108 `hard` items gained over the 8B come from `match` and `mismatch`, where
+  `grpo4b_3d` is at chance (`match`) or below it (`mismatch`, by answering "0" often). That part of the margin is
+  learning to answer, not learning to read.
+- The gains that need the drawing are hole counting (+18 / +30) and derived dimensions on the unseen `stepped`
+  family (5 → 26 items, 5% → 25%).
+- Fix for the next round: score `mismatch` so that a constant "0" cannot beat chance (for example balanced accuracy
+  over consistent and altered items), and check why `match` stays at chance (the four isometric views are small in the
+  composite image).
+
 ## What the Results Show — and What They Don't
 
 - **All three pre-registered hypotheses hold decisively (`p <= 9.6e-11`):** `grpo4b_3d` beats untrained `base8b` on both `test` (`36.4%` vs `23.4%`) and held-out `hard` (`38.4%`–`40.0%` vs `16.8%`), and beats untrained `base4b` on both splits (`24.2%` `test`, `23.6%` `hard`).

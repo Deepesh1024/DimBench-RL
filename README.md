@@ -192,7 +192,18 @@ Limits: these are synthetic plates, not real engineering drawings. v1 has no GD&
 One seed is not enough for a claim; repeat with `--seed`.
 Training is not RLHF: GRPO here uses a checkable reward, and DPO pairs come from that same check, not from people.
 
-## DimBench-3D: drawings, isometric views and STEP files from real CAD solids (in progress, no results yet)
+## DimBench-3D: drawings, isometric views and STEP files from real CAD solids
+
+Full evaluation results and analysis are in [`RESULTS_3D.md`](RESULTS_3D.md) (pre-registration: [`PREREG_3D.md`](PREREG_3D.md)). All three pre-registered hypotheses **hold** (paired exact McNemar `p < 0.05` on 500 items per split): `grpo4b_3d` beats untrained `Qwen3-VL-8B` on `test` (**H1**, `p = 3.8e-10`) and held-out `hard` (**H2**, `p = 1.7e-21` / `2.7e-24`), and beats untrained `Qwen3-VL-4B` on both splits (**H3**, `p <= 9.6e-11`). Training used `PROMPTS=4 GENS=8` (reduced from `8×8` after step-7 OOM; see [`docs/grpo4b_3d_reward.png`](docs/grpo4b_3d_reward.png)).
+
+| model | tokens | test acc [95% CI] | hard acc [95% CI] | test (count / derived / match / mismatch / vol) | hard (count / derived / match / mismatch / vol) |
+|---|---|---|---|---|---|
+| chance (mode/kind) | — | 22.4% | 27.6% | 33% / 8% / 28% / 50% / 2% | 39% / 10% / 30% / 51% / 2% |
+| base2b_tok1024 | 1024 | 7.8% [0.058, 0.105] | 10.4% [0.08, 0.134] | 11% / 4% / 23% / 4% / 0% | 16% / 5% / 28% / 2% / 0% |
+| base4b_tok1024 | 1024 | 24.2% [0.207, 0.281] | 23.6% [0.201, 0.275] | 92% / 9% / 10% / 8% / 2% | 76% / 13% / 22% / 3% / 0% |
+| base8b_tok1024 | 1024 | 23.4% [0.199, 0.273] | 16.8% [0.138, 0.203] | 81% / 11% / 8% / 12% / 4% | 61% / 5% / 14% / 2% / 0% |
+| grpo4b_3d_tok512 | 512 | 36.4% [0.323, 0.407] | 38.4% [0.342, 0.427] | 99% / 14% / 31% / 41% / 4% | 89% / 26% / 34% / 36% / 0% |
+| grpo4b_3d_tok1024 | 1024 | 36.4% [0.323, 0.407] | 40.0% [0.358, 0.444] | 97% / 12% / 29% / 47% / 4% | 90% / 21% / 32% / 50% / 0% |
 
 ![DimBench-3D samples: plate, L-bracket and the held-out stepped block (top); the match task (bottom)](docs/samples_3d.png)
 

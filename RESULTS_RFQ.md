@@ -84,9 +84,51 @@ This is a data gap, not a reading failure, and it is fixable without showing the
 - The scorer was changed once after the baselines were seen and before training; `PREREG_RFQ.md` explains why. That
   change helped the 8B more than the 4B.
 
-## Next
+## Next (written after run 1)
 
 By the pre-registration, stages 1-2 do not pass their gate yet, because H2 is not shown. The second run adds hole
 tables with a single large bore to the training parts (bearing bores in blocks, bored bushings), keeps flanges out of
 training, and is registered as a dated addendum to `PREREG_RFQ.md` before it starts. If the flange bore is the
 whole story, the flange `extract_holes` score should return to at least the untrained 4B's 68%, and H2 should hold.
+
+## Run 2 (9 Dec 2026)
+
+Run 2 is registered in the [addendum to `PREREG_RFQ.md`](PREREG_RFQ.md#addendum-9-dec-2026-run-2). It uses the same
+model and settings as run 1, on new training data:
+
+- title blocks with empty cells (answer `null`) and decoy text;
+- one added sentence in the `read_title` question;
+- blocks with a single large bore (Ø16-40, 30% of blocks), with flanges still kept out of training.
+
+Its main aim, `null` on real drawings, is reported in [`RESULTS_REAL.md`](RESULTS_REAL.md#run-2-training-null-9-dec-2026):
+it holds there (+6.0 points over the untrained 4B, p = 0.0081). On the synthetic sets:
+
+| model | old `test` | old `hard` | new `test` | new `hard` |
+|---|---|---|---|---|
+| base4b | 79.6% | 64.7% | 78.5% | 62.0% |
+| base8b | 82.0% | 71.8% | 81.9% | 70.6% |
+| grpo4b_rfq (run 1) | 89.8% | 71.7% | 88.2% | 68.9% |
+| **grpo4b_rfq2 (run 2)** | **90.0%** | **72.3%** | **89.2%** | **69.7%** |
+
+"Old" means run 1's `outrfq` splits, unchanged. "New" means the `outrfq2` splits, which have empty title cells and
+large block bores. On the new sets every model gets the new `read_title` question.
+
+- **R3 (guard): holds.** Run 2 scores 90.0% on the old `test`, against 89.8% for run 1 (p = 0.59). Nothing run 1
+  learned was lost. On the new `test`, which has empty title cells, run 2 leads run 1 by 1.0 point (p = 0.023), all
+  of it on `read_title` (94% vs. 89%).
+- **R2 (flange bore): not met.** On the old `hard` split, run 2 scores 60.1% on flange hole tables, against 56.5%
+  for run 1 and the 68% target. The bore diameter appears in 15 of 47 run 2 hole tables and 12 of 47 for run 1.
+  For comparison, the untrained 4B lists it in 32 and the 8B in 47. (These counts accept the bore anywhere in
+  the list, so they differ slightly from the run 1 figures above.) On the new `hard` split the flange hole score is
+  51.8%. Large bores in blocks did not teach the model to list the bore of a turned part.
+- **H2 is still not shown.** On the old `hard`, run 2 vs. the 8B is +0.5 points (p = 0.62); on the new `hard` it is
+  −0.9 (p = 0.44).
+
+Training reward without the format bonus rose from 0.78 (steps 1-50) to 0.89 (steps 351-400) in 4 h 12 min.
+Answers stayed at 74-82 tokens, and none hit the limit after step 100.
+
+**What this means for the flange gap.** The bore fix was the cheapest guess, and it did not work. The model
+seems to have learned "a bore in a rectangular block", not "every hole on the part". The next things to try are
+round parts in training (bushings or bored discs, which would still keep the bolt-circle flange unseen) or a
+hole-table question that says outright to include the centre bore. Either needs its own addendum before it
+runs.

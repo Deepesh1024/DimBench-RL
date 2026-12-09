@@ -270,6 +270,14 @@ training gain mostly does not carry over yet. The main real-world failure is sha
 title-block fields that are empty on the sheet (finish, revision, tolerance) with nearby text instead of answering
 `null`, because every synthetic sheet had every field filled.
 
+**Run 2: training `null`** ([`RESULTS_REAL.md`](RESULTS_REAL.md#run-2-training-null-9-dec-2026)). Run 2 adds
+synthetic title blocks with empty cells and decoy text, and asks for `null` when a field is missing. With that
+question, the trained 4B scores 87.7% on the real set, against 81.7% for the untrained 4B (p = 0.0081) and 80.9% for
+the untrained 8B. It invents 4 of 53 missing title fields, against 32 before. Most of that drop comes from simply
+asking for `null`: the untrained models fall to 8-12 with the new question alone. Training takes it the rest of the
+way. Run 2 keeps run 1's synthetic score (90.0% on `test`). It does not fix the flange bore (60% vs. the 68%
+target), and the real set is the one the fix was designed on, so a fresh real set is the next test.
+
 ![DimBench-RFQ samples: milled block, turned shaft, and the hard split's unseen flange and scanned DIN sheet](docs/samples_rfq.png)
 
 - **Parts** (`dimbench_rfq/parts.py`): milled blocks with plain, tapped (`M8x1.25-6H`), counterbored and countersunk

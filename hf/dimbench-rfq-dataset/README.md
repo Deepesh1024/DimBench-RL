@@ -96,6 +96,13 @@ model_output = "<answer>...</answer>"    # your model's reply to row["question"]
 print(item_score(model_output, row))     # 0.0 to 1.0
 ```
 
+Or run the whole benchmark with [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval), where it is the
+`dimbench_rfq` task (the `rfq2` test and hard splits, with the same scorer):
+
+```bash
+python -m lmms_eval --model qwen3_vl --model_args pretrained=Qwen/Qwen3-VL-4B-Instruct --tasks dimbench_rfq --batch_size 1
+```
+
 The scorer accepts common spelling variants, such as `Ø40` vs. `40`, `through` vs. `THRU` and `105 mm`. Every
 extra field or item counts against the answer. Report the mean over a split, and the score for each `kind`.
 

@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-dimbench--rfq--qwen3--vl--4b--grpo-FF9D00?style=for-the-badge" alt="Model on Hugging Face: dimbench-rfq-qwen3-vl-4b-grpo"/></a>
   <a href="https://huggingface.co/datasets/deep1024/dimbench-rfq"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-dimbench--rfq-FFD21E?style=for-the-badge" alt="Dataset on Hugging Face: dimbench-rfq"/></a>
+  <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq"><img src="https://img.shields.io/badge/lmms--eval-dimbench__rfq-2563EB?style=for-the-badge" alt="Task in lmms-eval: dimbench_rfq"/></a>
 </p>
 
 <p align="center">
@@ -29,7 +30,10 @@ The best model so far, Qwen3-VL-4B after the second GRPO run, is on Hugging Face
 [`deep1024/dimbench-rfq-qwen3-vl-4b-grpo`](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo), with
 example code and its limitations. The drawings it was trained and tested on are a public benchmark,
 [`deep1024/dimbench-rfq`](https://huggingface.co/datasets/deep1024/dimbench-rfq): 5,000 drawings per version, with
-exact answer keys, a held-out `hard` split, and baselines.
+exact answer keys, a held-out `hard` split, and baselines. It is also a task in
+[lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq)
+([merged in #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810)), so any model it supports can be
+scored with one command.
 
 ## How it works
 
@@ -142,8 +146,20 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 | 🧊 | 3D | parts built as CAD solids, so the drawing, the 3D views and the STEP file always agree | [`RESULTS_3D.md`](RESULTS_3D.md), [`docs/ROUND1.md`](docs/ROUND1.md#dimbench-3d-drawings-isometric-views-and-step-files-from-real-cad-solids) |
 | 📋 | RFQ | quotation drawings (blocks, shafts, flanges), JSON answers with partial credit | [`RESULTS_RFQ.md`](RESULTS_RFQ.md), [`docs/DIMBENCH_RFQ.md`](docs/DIMBENCH_RFQ.md) |
 | 🏭 | real | 10 real open-hardware drawings, then a second run that trains `null` for blank fields | [`RESULTS_REAL.md`](RESULTS_REAL.md) |
+| 🧪 | upstream | DimBench-RFQ added to lmms-eval as the `dimbench_rfq` task | [lmms-eval #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810) |
 
 ## Running it
+
+**Score a model** with [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval), which has DimBench-RFQ built in
+(test and hard splits, same scorer as this repository):
+
+```bash
+python -m lmms_eval --model qwen3_vl --model_args pretrained=Qwen/Qwen3-VL-4B-Instruct \
+  --tasks dimbench_rfq --batch_size 1
+```
+
+Qwen3-VL-4B-Instruct scores 79.2 on test and 61.2 on hard there, within a point of the 78.5 and 62.0 in
+[`RESULTS_RFQ.md`](RESULTS_RFQ.md). The small gap comes from lmms-eval's default system prompt and image size.
 
 <details>
 <summary><b>Train and evaluate on quotation drawings</b></summary>

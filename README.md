@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-dimbench--rfq--qwen3--vl--4b--grpo-FF9D00?style=for-the-badge" alt="Model on Hugging Face: dimbench-rfq-qwen3-vl-4b-grpo"/></a>
+  <a href="https://huggingface.co/datasets/deep1024/dimbench-rfq"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-dimbench--rfq-FFD21E?style=for-the-badge" alt="Dataset on Hugging Face: dimbench-rfq"/></a>
 </p>
 
 <p align="center">
@@ -26,7 +27,9 @@ answers are known exactly, so every answer can be checked automatically.
 
 The best model so far, Qwen3-VL-4B after the second GRPO run, is on Hugging Face as
 [`deep1024/dimbench-rfq-qwen3-vl-4b-grpo`](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo), with
-example code and its limitations.
+example code and its limitations. The drawings it was trained and tested on are a public benchmark,
+[`deep1024/dimbench-rfq`](https://huggingface.co/datasets/deep1024/dimbench-rfq): 5,000 drawings per version, with
+exact answer keys, a held-out `hard` split, and baselines.
 
 ## How it works
 

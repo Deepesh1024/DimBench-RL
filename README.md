@@ -7,6 +7,10 @@
 </p>
 
 <p align="center">
+  <a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-dimbench--rfq--qwen3--vl--4b--grpo-FF9D00?style=for-the-badge" alt="Model on Hugging Face: dimbench-rfq-qwen3-vl-4b-grpo"/></a>
+</p>
+
+<p align="center">
   <a href="RESULTS_RFQ.md"><img src="https://img.shields.io/badge/Qwen3--VL-2B%20%C2%B7%204B%20%C2%B7%208B-7C3AED?style=for-the-badge" alt="Qwen3-VL 2B, 4B, 8B"/></a>
   <a href="docs/ROUND1.md"><img src="https://img.shields.io/badge/GRPO%20%2B%20DPO-TRL-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="GRPO and DPO with TRL"/></a>
   <a href="docs/ROUND1.md#serving-the-grpo-model-vllm-034-one-l40s-dec-2026"><img src="https://img.shields.io/badge/served%20with-vLLM-30A2FF?style=for-the-badge" alt="Served with vLLM"/></a>
@@ -19,6 +23,10 @@ Machine shops get requests for quotation as PDF drawings. Someone has to read ea
 hole, the tolerances, the material and the finish. This project asks whether a small open model (Qwen3-VL, 2B to
 8B parameters) can learn to do that reading through reinforcement learning. It trains on generated drawings whose
 answers are known exactly, so every answer can be checked automatically.
+
+The best model so far, Qwen3-VL-4B after the second GRPO run, is on Hugging Face as
+[`deep1024/dimbench-rfq-qwen3-vl-4b-grpo`](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo), with
+example code and its limitations.
 
 ## How it works
 

@@ -164,3 +164,9 @@ The charts above are drawn by `python make_charts.py docs/assets`.
 Everything was run on one NVIDIA L40S (48 GB). A 4B GRPO run of 400 steps takes about 4 hours. Every model answer
 is saved next to its score in `results_*/outputs_*.jsonl`, so any number here can be checked against what the
 model actually wrote.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The [dataset](https://huggingface.co/datasets/deep1024/dimbench-rfq) is
+CC BY 4.0, and the [model](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo) is Apache 2.0, like the
+Qwen3-VL model it is trained from.

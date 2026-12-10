@@ -13,3 +13,6 @@ outrfq/
 real/*/pdf/
 real/*/png/
 real/*/review.html
+
+# Source PDFs for the second real drawing set (rendered sheets are covered by real/*/png/ above).
+real/oshw2/pdf/

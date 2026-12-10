@@ -23,9 +23,11 @@ STAGE = {"read_title": 1, "read_dims": 1, "read_callouts": 1, "extract_holes": 2
 def _items(name):
     lab = json.load(open(os.path.join(ROOT, name, "labels.json")))
     out = []
+    question_notes = lab.get("question_notes", {})
     for sheet, kinds in lab["sheets"].items():
         for kind, v in kinds.items():
-            out.append({"sheet": sheet, "kind": kind, "answer": v["answer"], "ignore": v.get("ignore", [])})
+            out.append({"sheet": sheet, "kind": kind, "answer": v["answer"],
+                        "ignore": v.get("ignore", []), "question_note": question_notes.get(kind)})
     return out
 
 
@@ -39,7 +41,8 @@ def make(name, i):
     k = 1400 / max(img.size)
     if k < 1:
         img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
+    note = f" {x['question_note']}" if x.get("question_note") else ""
     return {"split": name, "id": i, "sheet": x["sheet"], "kind": x["kind"], "group": x["kind"],
             "stage": STAGE[x["kind"]], "scorer": SCORER[x["kind"]], "ignore": x["ignore"],
-            "question": f"{DRAW} {Q[x['kind']]}{TAIL}", "image": img,
+            "question": f"{DRAW} {Q[x['kind']]}{note}{TAIL}", "image": img,
             "answer": json.dumps(x["answer"], ensure_ascii=False)}

@@ -1,0 +1,1130 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>oshw2 label review</title><style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#17212b;--muted:#546372;--line:#d2d9df;--warn:#eef1f4;--warnink:#3d4a56;--code:#f1f4f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:26px 22px 60px}h1{margin:0 0 8px}.intro{max-width:1000px;color:var(--muted)}.counts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{padding:5px 10px;border:1px solid var(--line);background:white;border-radius:20px}.summary,.drop{background:white;border:1px solid var(--line);padding:16px;border-radius:10px;margin:16px 0}.summary ul{margin:6px 0}.sheet{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;margin:16px 0 22px}.sheet header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}.sheet h2{font-size:18px;margin:0}.row{display:grid;grid-template-columns:minmax(360px,1.2fr) minmax(360px,1fr);gap:16px}.row img{display:block;width:100%;height:auto;max-height:1050px;object-fit:contain;border:1px solid var(--line)}.task{border-top:1px solid var(--line);padding:8px 0}.task h4{margin:0 0 4px}.question{font-size:12px;color:var(--muted);margin:4px 0 8px}.task pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);padding:8px;border-radius:5px;font:12px/1.4 ui-monospace,monospace;margin:0}.ignore,.absent{color:var(--muted);font-size:12px}.check{background:var(--warn);color:var(--warnink);padding:9px 12px;border-radius:6px;margin-top:12px}@media(max-width:850px){.row{grid-template-columns:1fr}main{padding:16px 10px}}
+</style></head><body><main><h1>Real drawing set 2 — reviewed labels</h1><p class="intro">Only custom shop-machined single-part drawings are retained. Each page is shown beside its labels, which were checked by hand against the drawing. All numeric answers use mm; title-block and callout strings remain as printed. Grey notes record labelling decisions. No model was run.</p><span class="pill">read_title: 34</span><span class="pill">read_callouts: 34</span><span class="pill">extract_envelope: 27</span><span class="pill">extract_holes: 18</span><span class="pill">sheets: 34</span><span class="pill">question rows: 113</span><section class="summary"><h2>Project counts</h2><ul><li>Adaptable Three-pin Skull Clamp for Large Animal Research: 7 sheets (20.6%)</li><li>ArcBlue HMT Lite telescope mount and focuser: 7 sheets (20.6%)</li><li>Asimov v1 open-source humanoid robot: 7 sheets (20.6%)</li><li>OpenPocket v0 — CNC aluminium enclosure: 2 sheets (5.9%)</li><li>PolyVent educational ventilator platform: 7 sheets (20.6%)</li><li>ShapeOko v1 desktop CNC component drawings: 4 sheets (11.8%)</li></ul><p>Only tasks meeting the labelling rule are counted; incomplete hole inventories are omitted.</p></section><section class="drop"><h2>Dropped or de-duplicated</h2><ul><li><b>MSK01-02, MSK01-03</b> — MakerSlide stock extrusion profiles; cut-to-length catalogue stock, not custom machined parts.</li><li><b>SM-H01, SM-H02</b> — Nylon catalogue spacers, not parts to machine from the drawings; SM-H01 also has a title/dimension contradiction.</li><li><b>SM-H05</b> — Threaded rod stock; title length conflicts with the dimensioned view.</li><li><b>SM-H12</b> — Purchased flexible shaft coupler, a catalogue component.</li><li><b>SM-M05</b> — Flat mending bracket, purchased catalogue hardware.</li><li><b>SM-S01, SM-S02</b> — Sheet-metal parts; SM-S02 explicitly calls for laser cutting.</li><li><b>SM-TM1, SM-TM2</b> — Thin mounting sheets with 1–5 mm alternatives and no settled machining process.</li><li><b>MSK01-05A, MSK01-06A</b> — V-wheel and smooth-idler assemblies containing purchased bearings and washers, not single machined parts.</li><li><b>MSK01-09.PDF</b> — Supplier catalogue page for molded timing belt pulleys, not a custom machined drawing.</li><li><b>PolyVent blank_faceplate_Drawing_v3.pdf</b> — Machining process and material are not settled on this sheet.</li><li><b>ArcBlue base_mounting_plate_A, equatorial_mount_adapter_plate, ring_A</b> — Bent or flat 3 mm sheet-metal fabrication drawings; excluded from the machined-parts set.</li><li><b>SkullClamp drawings 21 and 22</b> — McMaster catalogue thumb screws (catalogue part numbers in the titles).</li><li><b>Asimov duplicate drawing IDs</b> — Identical PDF content was found under 100_05A/100_08A, 300_06B/400_06B, 300_12B/400_12B, 300_2A/400_2A, and 500_17B/500_18B; one copy per unique drawing retained.</li></ul></section><article class="sheet"><header><h2>oshw2_msk01_04_p1</h2><span>ShapeOko v1 desktop CNC component drawings</span><a href="https://raw.githubusercontent.com/shapeoko/ShapeOko/master/drawings_pdf/MSK01-04.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY-SA 3.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/MSK01-04.pdf"><img src="png/oshw2_msk01_04_p1.png" alt="oshw2_msk01_04_p1"></a><a href="pdf/MSK01-04.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Eccentric Spacer&quot;,
+  &quot;drawing_no&quot;: &quot;B18001-TAB&quot;,
+  &quot;revision&quot;: &quot;3&quot;,
+  &quot;material&quot;: null,
+  &quot;finish&quot;: &quot;None&quot;,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: material, scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Ø .197 +.003&quot;,
+  &quot;-.000&quot;,
+  &quot;Ø .280 +.000&quot;,
+  &quot;-.002&quot;,
+  &quot;(Centered on hex)&quot;
+]</pre></div><div class="task absent"><h4>extract_envelope</h4><p>Not labelled: the sheet does not settle this task.</p></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> The Ø.197 hole conflicts with the revision history (M5x0.8 tapped), so extract_holes is left out. The material table lists options, so material is null.</p></article><article class="sheet"><header><h2>oshw2_sm_s06_p1</h2><span>ShapeOko v1 desktop CNC component drawings</span><a href="https://raw.githubusercontent.com/shapeoko/ShapeOko/master/drawings_pdf/SM-S06.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY-SA 3.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/SM-S06.pdf"><img src="png/oshw2_sm_s06_p1.png" alt="oshw2_sm_s06_p1"></a><a href="pdf/SM-S06.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;z axis mount plate&quot;,
+  &quot;drawing_no&quot;: &quot;SM-S06&quot;,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: null,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: revision, scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Ø21.80&quot;,
+  &quot;Ø3.20&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 57.15,
+  &quot;width&quot;: 50.8,
+  &quot;height&quot;: 6.35
+}</pre></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> extract_holes is left out: the drawing has more holes and slots without callouts.</p></article><article class="sheet"><header><h2>oshw2_msk01_01_p1</h2><span>ShapeOko v1 desktop CNC component drawings</span><a href="https://raw.githubusercontent.com/shapeoko/ShapeOko/master/drawings_pdf/MSK01-01.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY-SA 3.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/MSK01-01.pdf"><img src="png/oshw2_msk01_01_p1.png" alt="oshw2_msk01_01_p1"></a><a href="pdf/MSK01-01.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Carraige Plate&quot;,
+  &quot;drawing_no&quot;: &quot;C14005-TAB&quot;,
+  &quot;revision&quot;: &quot;2&quot;,
+  &quot;material&quot;: &quot;6061 Aluminum&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: &quot;±0.25 mm unless otherwise noted&quot;,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: finish, scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Ø 5+0,2&quot;,
+  &quot;-0,0&quot;,
+  &quot;25 Places&quot;,
+  &quot;Ø 7,14+0,12&quot;,
+  &quot;-0,00&quot;,
+  &quot;6 Places&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 160,
+  &quot;width&quot;: 90,
+  &quot;height&quot;: 3.18
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 25,
+    &quot;dia&quot;: 5,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 6,
+    &quot;dia&quot;: 7.14,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> Tolerance strings keep their printed decimal commas. The hole counts 25 and 6 are printed on the sheet.</p></article><article class="sheet"><header><h2>oshw2_openpocket_lid_p1</h2><span>OpenPocket v0 — CNC aluminium enclosure</span><a href="https://raw.githubusercontent.com/TanskiSzymon/open-pocket/main/hardware/mechanical/drawings/lid-drawing.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-P v2</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/openpocket-lid.pdf"><img src="png/oshw2_openpocket_lid_p1.png" alt="oshw2_openpocket_lid_p1"></a><a href="pdf/openpocket-lid.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;OpenPocket v0 — LID&quot;,
+  &quot;drawing_no&quot;: &quot;OP0-MECH-011&quot;,
+  &quot;revision&quot;: &quot;B&quot;,
+  &quot;material&quot;: &quot;Aluminium 6061-T6 plate&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: &quot;±0.1 mm linear&quot;,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: &quot;Ra 1.6 µm or better on the top face&quot;,
+  &quot;projection&quot;: &quot;third&quot;
+}</pre><p class="ignore">Ignore: finish, scale</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;4x Ø2.3 THRU with 90° countersink Ø4.4 on the top face&quot;,
+  &quot;2x 7 holes Ø0.7 THRU (acoustic), pitch 0.95&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 78.2,
+  &quot;width&quot;: 46.2,
+  &quot;height&quot;: 2.0
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;csink&quot;,
+    &quot;count&quot;: 4,
+    &quot;dia&quot;: 2.3,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: 4.4,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 14,
+    &quot;dia&quot;: 0.7,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div></article><article class="sheet"><header><h2>oshw2_openpocket_shell_p1</h2><span>OpenPocket v0 — CNC aluminium enclosure</span><a href="https://raw.githubusercontent.com/TanskiSzymon/open-pocket/main/hardware/mechanical/drawings/shell-drawing.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-P v2</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/openpocket-shell.pdf"><img src="png/oshw2_openpocket_shell_p1.png" alt="oshw2_openpocket_shell_p1"></a><a href="pdf/openpocket-shell.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;OpenPocket v0 — SHELL (floor + walls)&quot;,
+  &quot;drawing_no&quot;: &quot;OP0-MECH-003&quot;,
+  &quot;revision&quot;: &quot;B&quot;,
+  &quot;material&quot;: &quot;Aluminium 6061-T6, from solid&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: &quot;±0.1 mm linear&quot;,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: &quot;Ra 1.6 µm or better on all outside faces&quot;,
+  &quot;projection&quot;: &quot;third&quot;
+}</pre><p class="ignore">Ignore: finish, scale</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;4x Ø10.3 +0.1/-0 POCKET ↓2.1 in the floor&quot;,
+  &quot;4x M2x0.4 blind, drill Ø1.6 x 6.5 deep, thread 5.0 min&quot;,
+  &quot;Ø5.0 THRU wall + spot face Ø7.0 ↓0.3, z 4.0 above floor&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 80.0,
+  &quot;width&quot;: 48.0,
+  &quot;height&quot;: 12.6
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 4,
+    &quot;dia&quot;: 10.3,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: 2.1,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 4,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M2x0.4&quot;,
+    &quot;depth&quot;: 5.0,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: 5.0,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: 7.0,
+    &quot;cbore_depth&quot;: 0.3,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div></article><article class="sheet"><header><h2>oshw2_sm_m08_p1</h2><span>ShapeOko v1 desktop CNC component drawings</span><a href="https://raw.githubusercontent.com/shapeoko/ShapeOko/master/drawings_pdf/SM-M08.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY-SA 3.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/SM-M08.pdf"><img src="png/oshw2_sm_m08_p1.png" alt="oshw2_sm_m08_p1"></a><a href="pdf/SM-M08.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Delrin Threaded nut&quot;,
+  &quot;drawing_no&quot;: &quot;SM-M08&quot;,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;Delrin&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: revision, scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;M5x0.8 - 6H&quot;,
+  &quot;M8x1.25 - 6H&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 35,
+  &quot;width&quot;: 20,
+  &quot;height&quot;: 13
+}</pre></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div></article><article class="sheet"><header><h2>oshw2_arcblue-clamping_block_p1</h2><span>ArcBlue HMT Lite telescope mount and focuser</span><a href="https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-clamping_block.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/arcblue-clamping_block.pdf"><img src="png/oshw2_arcblue-clamping_block_p1.png" alt="oshw2_arcblue-clamping_block_p1"></a><a href="pdf/arcblue-clamping_block.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;压块&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;6061-T6铝合金&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;2:1&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: &quot;6.3&quot;,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Ø 8.50 完全贯穿&quot;,
+  &quot;M10 完全贯穿&quot;,
+  &quot;⌵ Ø 10.05 X 90°, 近端&quot;,
+  &quot;2 x Ø 4.20 ↧ 19&quot;,
+  &quot;M5 - 6H ↧ 15&quot;,
+  &quot;⌵ Ø 5.05 X 90°, 近端&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 40,
+  &quot;width&quot;: 38,
+  &quot;height&quot;: 28
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M10&quot;,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: 10.05,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 2,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M5&quot;,
+    &quot;depth&quot;: 15,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: 5.05,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div></article><article class="sheet"><header><h2>oshw2_arcblue-focuser_mount_block_p1</h2><span>ArcBlue HMT Lite telescope mount and focuser</span><a href="https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-focuser_mount_block.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/arcblue-focuser_mount_block.pdf"><img src="png/oshw2_arcblue-focuser_mount_block_p1.png" alt="oshw2_arcblue-focuser_mount_block_p1"></a><a href="pdf/arcblue-focuser_mount_block.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;调焦固定块&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;6061-T6铝合金&quot;,
+  &quot;finish&quot;: &quot;黑色喷砂阳极氧化&quot;,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:2&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;8 x Ø 2.5 ↧ 7.5&quot;,
+  &quot;M3 - 6H ↧ 6&quot;,
+  &quot;24 x Ø 3.3 ↧ 11.5&quot;,
+  &quot;M4 - 6H ↧ 8&quot;,
+  &quot;8 x Ø 3.3 ↧ 10.1&quot;,
+  &quot;M4 - 6H ↧ 8&quot;,
+  &quot;4 x 2.6 X 10 ↧ 8&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 150.7,
+  &quot;width&quot;: 124.5,
+  &quot;height&quot;: 42.2
+}</pre></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> extract_holes is left out: not all holes can be grouped without guessing.</p></article><article class="sheet"><header><h2>oshw2_arcblue-focuser_drawtube_p1</h2><span>ArcBlue HMT Lite telescope mount and focuser</span><a href="https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-focuser_drawtube.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/arcblue-focuser_drawtube.pdf"><img src="png/oshw2_arcblue-focuser_drawtube_p1.png" alt="oshw2_arcblue-focuser_drawtube_p1"></a><a href="pdf/arcblue-focuser_drawtube.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;调焦筒&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;6061-T6铝合金&quot;,
+  &quot;finish&quot;: &quot;喷砂黑色哑光氧化&quot;,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:1&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;4- Ø6 贯穿&quot;,
+  &quot;4- Ø2.8&quot;,
+  &quot;Ø76.22&quot;,
+  &quot;M78*1.25 内螺纹&quot;,
+  &quot;12（有效≥10）&quot;,
+  &quot;M78*1.25 内螺纹&quot;,
+  &quot;12（有效≥10）&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 80,
+  &quot;max_dia&quot;: 83
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: 76.22,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 4,
+    &quot;dia&quot;: 6,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 4,
+    &quot;dia&quot;: 2.8,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 2,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M78x1.25&quot;,
+    &quot;depth&quot;: 10,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div></article><article class="sheet"><header><h2>oshw2_arcblue-m78_to_m56_adapter_ring_p1</h2><span>ArcBlue HMT Lite telescope mount and focuser</span><a href="https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-m78_to_m56_adapter_ring.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/arcblue-m78_to_m56_adapter_ring.pdf"><img src="png/oshw2_arcblue-m78_to_m56_adapter_ring_p1.png" alt="oshw2_arcblue-m78_to_m56_adapter_ring_p1"></a><a href="pdf/arcblue-m78_to_m56_adapter_ring.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;M78转56接环&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;6061-T6铝合金&quot;,
+  &quot;finish&quot;: &quot;黑色喷砂阳极氧化&quot;,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:1&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;3-M5 120°均分&quot;,
+  &quot;M78*1.25&quot;,
+  &quot;2退刀槽&quot;,
+  &quot;C1&quot;,
+  &quot;C1&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 30,
+  &quot;max_dia&quot;: 74
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: 56.02,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 3,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M5&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> The M78x1.25 callout is an external thread, not a hole; the 56.02 mm bore and three M5 holes are listed.</p></article><article class="sheet"><header><h2>oshw2_arcblue-mirror_cell_base_p1</h2><span>ArcBlue HMT Lite telescope mount and focuser</span><a href="https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-mirror_cell_base.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/arcblue-mirror_cell_base.pdf"><img src="png/oshw2_arcblue-mirror_cell_base_p1.png" alt="oshw2_arcblue-mirror_cell_base_p1"></a><a href="pdf/arcblue-mirror_cell_base.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;镜底座&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;6061-T6铝合金&quot;,
+  &quot;finish&quot;: &quot;喷砂黑色阳极氧化&quot;,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:3&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: &quot;6.3&quot;,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;6 x Ø 6.8 完全贯穿&quot;,
+  &quot;M8 - 6H 完全贯穿&quot;,
+  &quot;6 x Ø 9 ↧ 27.5&quot;,
+  &quot;⌵ Ø 17.92 X 90°&quot;,
+  &quot;Ø96 ↧14&quot;,
+  &quot;24 x Ø 6 完全贯穿&quot;,
+  &quot;⌴ Ø11 ↧5.4&quot;
+]</pre></div><div class="task absent"><h4>extract_envelope</h4><p>Not labelled: the sheet does not settle this task.</p></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> extract_holes is left out: some mounting holes have no complete callout. The Ø96 depth-14 pocket and the counterbores are in read_callouts.</p></article><article class="sheet"><header><h2>oshw2_arcblue-ptfe_pad_block_p1</h2><span>ArcBlue HMT Lite telescope mount and focuser</span><a href="https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-ptfe_pad_block.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/arcblue-ptfe_pad_block.pdf"><img src="png/oshw2_arcblue-ptfe_pad_block_p1.png" alt="oshw2_arcblue-ptfe_pad_block_p1"></a><a href="pdf/arcblue-ptfe_pad_block.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;PTFE垫块&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;PTFE(普通)&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;2:1&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;M5&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 27.8,
+  &quot;width&quot;: 18.8,
+  &quot;height&quot;: 16
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M5&quot;,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div></article><article class="sheet"><header><h2>oshw2_arcblue-spider_vane_support_block_p1</h2><span>ArcBlue HMT Lite telescope mount and focuser</span><a href="https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-spider_vane_support_block.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/arcblue-spider_vane_support_block.pdf"><img src="png/oshw2_arcblue-spider_vane_support_block_p1.png" alt="oshw2_arcblue-spider_vane_support_block_p1"></a><a href="pdf/arcblue-spider_vane_support_block.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;十字片支撑块&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;6061-t6铝合金&quot;,
+  &quot;finish&quot;: &quot;喷砂黑色哑光阳极氧化&quot;,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:1&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;6 x Ø 3.3 ↧ 10.1&quot;,
+  &quot;M4 - 6H ↧ 8&quot;,
+  &quot;6-M4贯穿&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 80,
+  &quot;width&quot;: 52,
+  &quot;height&quot;: 30
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 6,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M4&quot;,
+    &quot;depth&quot;: 8,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 6,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M4&quot;,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div></article><article class="sheet"><header><h2>oshw2_polyvent-control-module-baseplate_p1</h2><span>PolyVent educational ventilator platform</span><a href="https://zenodo.org/records/14425536" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S v2</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/polyvent-control-module-baseplate.pdf"><img src="png/oshw2_polyvent-control-module-baseplate_p1.png" alt="oshw2_polyvent-control-module-baseplate_p1"></a><a href="pdf/polyvent-control-module-baseplate.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;control module baseplate&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;1/8 inch aluminum&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;10x M4x0.7 6H&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 220,
+  &quot;width&quot;: 176,
+  &quot;height&quot;: 3.18
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 10,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M4x0.7&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div></article><article class="sheet"><header><h2>oshw2_polyvent-flow-conditioner-housing_p1</h2><span>PolyVent educational ventilator platform</span><a href="https://zenodo.org/records/14425536" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S v2</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/polyvent-flow-conditioner-housing.pdf"><img src="png/oshw2_polyvent-flow-conditioner-housing_p1.png" alt="oshw2_polyvent-flow-conditioner-housing_p1"></a><a href="pdf/polyvent-flow-conditioner-housing.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Flow stabilizer for core module&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: null,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 57.4,
+  &quot;width&quot;: 26.6,
+  &quot;height&quot;: 13.4
+}</pre></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div></article><article class="sheet"><header><h2>oshw2_polyvent-gas-drive-base-plate_p1</h2><span>PolyVent educational ventilator platform</span><a href="https://zenodo.org/records/14425536" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S v2</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/polyvent-gas-drive-base-plate.pdf"><img src="png/oshw2_polyvent-gas-drive-base-plate_p1.png" alt="oshw2_polyvent-gas-drive-base-plate_p1"></a><a href="pdf/polyvent-gas-drive-base-plate.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;gas drive module base&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;1/8 inch aluminum&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;4x M4x0.7 6H&quot;,
+  &quot;6x M4x0.7 6H&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 215.04,
+  &quot;width&quot;: 74.75,
+  &quot;height&quot;: 3.18
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 4,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M4x0.7&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 6,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M4x0.7&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div></article><article class="sheet"><header><h2>oshw2_polyvent-input-endplate-v2_p1</h2><span>PolyVent educational ventilator platform</span><a href="https://zenodo.org/records/14425536" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S v2</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/polyvent-input-endplate-v2.pdf"><img src="png/oshw2_polyvent-input-endplate-v2_p1.png" alt="oshw2_polyvent-input-endplate-v2_p1"></a><a href="pdf/polyvent-input-endplate-v2.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;input endplate V2&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;aluminum&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;3x M4x0.7 6H&quot;,
+  &quot;NPT 1/4&quot;,
+  &quot;NPT 1/4&quot;,
+  &quot;M6 through hole&quot;,
+  &quot;Ø6.6±.1&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 170.58,
+  &quot;width&quot;: 148,
+  &quot;height&quot;: 6.35
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 8,
+    &quot;dia&quot;: 6.6,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 3,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M4x0.7&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 2,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;NPT 1/4&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> The Ø6.6±.1 leader identifies the eight through holes. The M6 through-hole note refers to this clearance-hole pattern; there is no separate Ø6.0 hole group.</p></article><article class="sheet"><header><h2>oshw2_polyvent-manifold_p1</h2><span>PolyVent educational ventilator platform</span><a href="https://zenodo.org/records/14425536" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S v2</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/polyvent-manifold.pdf"><img src="png/oshw2_polyvent-manifold_p1.png" alt="oshw2_polyvent-manifold_p1"></a><a href="pdf/polyvent-manifold.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;core module flow manifold&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;aluminum&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;M5x0.8 6H&quot;,
+  &quot;M16x1 6H&quot;,
+  &quot;NPT 1/4 inch&quot;,
+  &quot;NPT 1/16 inch&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 49.5,
+  &quot;width&quot;: 40.33,
+  &quot;height&quot;: 34.93
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M16x1&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;NPT 1/4&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;NPT 1/16&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M5x0.8&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> The 49.5 mm length is the sum of two chained dimensions. Each of the four threaded ports is one feature.</p></article><article class="sheet"><header><h2>oshw2_polyvent-output--and-sensor-endplate-v2_p1</h2><span>PolyVent educational ventilator platform</span><a href="https://zenodo.org/records/14425536" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S v2</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/polyvent-output--and-sensor-endplate-v2.pdf"><img src="png/oshw2_polyvent-output--and-sensor-endplate-v2_p1.png" alt="oshw2_polyvent-output--and-sensor-endplate-v2_p1"></a><a href="pdf/polyvent-output--and-sensor-endplate-v2.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;output  and sensor endplate V2&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;aluminum&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;M4x0.7 6H&quot;,
+  &quot;NPT 1/4 thread&quot;,
+  &quot;NPT 1/4 thread&quot;,
+  &quot;NPT 1/16 thread&quot;,
+  &quot;Ø6.6±.1&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 170.58,
+  &quot;width&quot;: 148,
+  &quot;height&quot;: 6.35
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 8,
+    &quot;dia&quot;: 6.6,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 3,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;M4x0.7&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 2,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;NPT 1/4&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;NPT 1/16&quot;,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> The Ø6.6 leader covers all eight perimeter holes and the M4 leader the three lower holes; neither prints a count. Circular recesses are not counted as holes.</p></article><article class="sheet"><header><h2>oshw2_polyvent-piv-and-gas-drive-baseplate_p1</h2><span>PolyVent educational ventilator platform</span><a href="https://zenodo.org/records/14425536" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S v2</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/polyvent-piv-and-gas-drive-baseplate.pdf"><img src="png/oshw2_polyvent-piv-and-gas-drive-baseplate_p1.png" alt="oshw2_polyvent-piv-and-gas-drive-baseplate_p1"></a><a href="pdf/polyvent-piv-and-gas-drive-baseplate.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;PIV and gas drive baseplate&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;1/8 inch aluminum&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;M4 thread&quot;,
+  &quot;M4 thread&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 220,
+  &quot;width&quot;: 176,
+  &quot;height&quot;: 3.18
+}</pre></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div></article><article class="sheet"><header><h2>oshw2_skull-d10-base-collar_p1</h2><span>Adaptable Three-pin Skull Clamp for Large Animal Research</span><a href="https://data.mendeley.com/datasets/cvr77cr6ry/1" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY 4.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/skull-d10-base-collar.pdf"><img src="png/oshw2_skull-d10-base-collar_p1.png" alt="oshw2_skull-d10-base-collar_p1"></a><a href="pdf/skull-d10-base-collar.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Base,collar&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: &quot;1.0&quot;,
+  &quot;material&quot;: &quot;303 Stainless Steel&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;2:1&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;[0.525]&quot;,
+  &quot;Ø13.34&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 25.4,
+  &quot;max_dia&quot;: 38.1
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: 13.34,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> The Ø13.34 bore is counted once. The sheet does not give its depth, so depth is null.</p></article><article class="sheet"><header><h2>oshw2_skull-d12-base-horizontal-support_p1</h2><span>Adaptable Three-pin Skull Clamp for Large Animal Research</span><a href="https://data.mendeley.com/datasets/cvr77cr6ry/1" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY 4.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/skull-d12-base-horizontal-support.pdf"><img src="png/oshw2_skull-d12-base-horizontal-support_p1.png" alt="oshw2_skull-d12-base-horizontal-support_p1"></a><a href="pdf/skull-d12-base-horizontal-support.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Base,horizontal support&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: &quot;1.0&quot;,
+  &quot;material&quot;: &quot;303 Stainless Steel&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:2&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;[0.250]&quot;,
+  &quot;Ø6.35&quot;,
+  &quot;1/4-20 THRU&quot;,
+  &quot;[0.625]&quot;,
+  &quot;Ø15.88&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 200.77,
+  &quot;max_dia&quot;: 31.75
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;1/4-20&quot;,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: 15.88,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> The Ø15.88 cross hole is its own group. Callouts are split into their printed inch, metric and thread lines.</p></article><article class="sheet"><header><h2>oshw2_skull-d13-base-vertical-support_p1</h2><span>Adaptable Three-pin Skull Clamp for Large Animal Research</span><a href="https://data.mendeley.com/datasets/cvr77cr6ry/1" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY 4.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/skull-d13-base-vertical-support.pdf"><img src="png/oshw2_skull-d13-base-vertical-support_p1.png" alt="oshw2_skull-d13-base-vertical-support_p1"></a><a href="pdf/skull-d13-base-vertical-support.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Base,vertical support&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: &quot;1.0&quot;,
+  &quot;material&quot;: &quot;303 Stainless Steel&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:2&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;[0.250]&quot;,
+  &quot;Ø6.35&quot;,
+  &quot;1/4-20 THRU&quot;,
+  &quot;[0.500]&quot;,
+  &quot;Ø12.70&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 148.59,
+  &quot;max_dia&quot;: 31.75
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;1/4-20&quot;,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  },
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: 12.7,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: null,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> The Ø12.70 head hole is separate from the 1/4-20 tapped hole. The sheet does not give its depth, so depth is null.</p></article><article class="sheet"><header><h2>oshw2_skull-d16-base-cap-small-tightening-rod_p1</h2><span>Adaptable Three-pin Skull Clamp for Large Animal Research</span><a href="https://data.mendeley.com/datasets/cvr77cr6ry/1" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY 4.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/skull-d16-base-cap-small-tightening-rod.pdf"><img src="png/oshw2_skull-d16-base-cap-small-tightening-rod_p1.png" alt="oshw2_skull-d16-base-cap-small-tightening-rod_p1"></a><a href="pdf/skull-d16-base-cap-small-tightening-rod.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Base,cap small tightening rod&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: &quot;1.0&quot;,
+  &quot;material&quot;: &quot;303 Stainless Steel&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;5:1&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;[0.240]&quot;,
+  &quot;Ø6.10&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 7.62,
+  &quot;max_dia&quot;: 9.53
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;plain&quot;,
+    &quot;count&quot;: 1,
+    &quot;dia&quot;: 6.1,
+    &quot;thread&quot;: null,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> Inch and metric bore lines are kept as separate strings. Radius dimensions are not callouts.</p></article><article class="sheet"><header><h2>oshw2_skull-d17-clamp-horizontal-support_p1</h2><span>Adaptable Three-pin Skull Clamp for Large Animal Research</span><a href="https://data.mendeley.com/datasets/cvr77cr6ry/1" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY 4.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/skull-d17-clamp-horizontal-support.pdf"><img src="png/oshw2_skull-d17-clamp-horizontal-support_p1.png" alt="oshw2_skull-d17-clamp-horizontal-support_p1"></a><a href="pdf/skull-d17-clamp-horizontal-support.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Clamp,horizontal support&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: &quot;1.0&quot;,
+  &quot;material&quot;: &quot;303 Stainless Steel&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:1&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 196.85,
+  &quot;max_dia&quot;: 12.45
+}</pre></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div></article><article class="sheet"><header><h2>oshw2_skull-d18-clamp-vertical-support_p1</h2><span>Adaptable Three-pin Skull Clamp for Large Animal Research</span><a href="https://data.mendeley.com/datasets/cvr77cr6ry/1" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY 4.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/skull-d18-clamp-vertical-support.pdf"><img src="png/oshw2_skull-d18-clamp-vertical-support_p1.png" alt="oshw2_skull-d18-clamp-vertical-support_p1"></a><a href="pdf/skull-d18-clamp-vertical-support.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Clamp,vertical support&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: &quot;1.0&quot;,
+  &quot;material&quot;: &quot;303 Stainless Steel&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:2&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;[0.250]&quot;,
+  &quot;Ø6.35&quot;,
+  &quot;1/4-20 THRU&quot;,
+  &quot;[0.250]&quot;,
+  &quot;Ø6.35&quot;,
+  &quot;1/4-20 THRU&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 180.98,
+  &quot;max_dia&quot;: 19.05
+}</pre></div><div class="task"><h4>extract_holes</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every group of identical holes on this part. JSON: a list of {&quot;kind&quot;: &quot;plain&quot;, &quot;tapped&quot;, &quot;cbore&quot; or &quot;csink&quot;, &quot;count&quot;: int, &quot;dia&quot;: drilled or clearance diameter in mm (null for tapped holes), &quot;thread&quot;: e.g. &quot;M8x1.25&quot; or null, &quot;depth&quot;: &quot;THRU&quot; or the depth in mm (thread depth for tapped holes), &quot;cbore_dia&quot;: mm or null, &quot;cbore_depth&quot;: mm or null, &quot;csk_dia&quot;: mm or null, &quot;fit&quot;: e.g. &quot;H7&quot; or null, &quot;pcd&quot;: bolt circle diameter in mm or null}. Use null for depth if the drawing does not give it. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  {
+    &quot;kind&quot;: &quot;tapped&quot;,
+    &quot;count&quot;: 2,
+    &quot;dia&quot;: null,
+    &quot;thread&quot;: &quot;1/4-20&quot;,
+    &quot;depth&quot;: &quot;THRU&quot;,
+    &quot;cbore_dia&quot;: null,
+    &quot;cbore_depth&quot;: null,
+    &quot;csk_dia&quot;: null,
+    &quot;fit&quot;: null,
+    &quot;pcd&quot;: null
+  }
+]</pre></div></section></div><p class="check"><b>Label note:</b> The two 1/4-20 holes each have one stacked leader group, split into inch, metric and thread lines.</p></article><article class="sheet"><header><h2>oshw2_skull-d19-clamp-two-pin-linkage_p1</h2><span>Adaptable Three-pin Skull Clamp for Large Animal Research</span><a href="https://data.mendeley.com/datasets/cvr77cr6ry/1" target="_blank" rel="noreferrer">Source ↗</a><b>CC BY 4.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/skull-d19-clamp-two-pin-linkage.pdf"><img src="png/oshw2_skull-d19-clamp-two-pin-linkage_p1.png" alt="oshw2_skull-d19-clamp-two-pin-linkage_p1"></a><a href="pdf/skull-d19-clamp-two-pin-linkage.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: &quot;Clamp,two-pin linkage&quot;,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: &quot;1.0&quot;,
+  &quot;material&quot;: &quot;303 Stainless Steel&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: &quot;1:1&quot;,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;1/4-20 THRU&quot;,
+  &quot;[0.250]&quot;,
+  &quot;Ø6.35&quot;,
+  &quot;1/4-20 THRU&quot;,
+  &quot;[0.250]&quot;,
+  &quot;Ø6.35&quot;,
+  &quot;1/4-20 THRU&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;prismatic&quot;,
+  &quot;length&quot;: 83.14,
+  &quot;width&quot;: 41.57,
+  &quot;height&quot;: 14.35
+}</pre></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> extract_holes is left out: not every visible hole is fully specified. Radius and angle dimensions are not callouts.</p></article><article class="sheet"><header><h2>oshw2_asimov_asv1_100_05a_p1</h2><span>Asimov v1 open-source humanoid robot</span><a href="https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_100_05A.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/asimov-ASV1_100_05A.pdf"><img src="png/oshw2_asimov_asv1_100_05a_p1.png" alt="oshw2_asimov_asv1_100_05a_p1"></a><a href="pdf/asimov-ASV1_100_05A.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: null,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;Aluminium 7075&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Thread M4 x 0.7 (12 total)&quot;
+]</pre></div><div class="task absent"><h4>extract_envelope</h4><p>Not labelled: the sheet does not settle this task.</p></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> extract_holes is left out: the central bore has no dimension or callout.</p></article><article class="sheet"><header><h2>oshw2_asimov_asv1_300_06b_p1</h2><span>Asimov v1 open-source humanoid robot</span><a href="https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_300_06B.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/asimov-ASV1_300_06B.pdf"><img src="png/oshw2_asimov_asv1_300_06b_p1.png" alt="oshw2_asimov_asv1_300_06b_p1"></a><a href="pdf/asimov-ASV1_300_06B.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: null,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;Stainless Steel 316&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Thread M4 x 0.7 (6 total)&quot;
+]</pre></div><div class="task absent"><h4>extract_envelope</h4><p>Not labelled: the sheet does not settle this task.</p></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> extract_holes is left out: the central bore has no dimension or callout.</p></article><article class="sheet"><header><h2>oshw2_asimov_asv1_300_12b_p1</h2><span>Asimov v1 open-source humanoid robot</span><a href="https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_300_12B.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/asimov-ASV1_300_12B.pdf"><img src="png/oshw2_asimov_asv1_300_12b_p1.png" alt="oshw2_asimov_asv1_300_12b_p1"></a><a href="pdf/asimov-ASV1_300_12B.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: null,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;Stainless Steel 316&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Thread M4 x 0.7 (4 total)&quot;
+]</pre></div><div class="task absent"><h4>extract_envelope</h4><p>Not labelled: the sheet does not settle this task.</p></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> extract_holes is left out: the central bore has no dimension or callout.</p></article><article class="sheet"><header><h2>oshw2_asimov_asv1_300_2a_p1</h2><span>Asimov v1 open-source humanoid robot</span><a href="https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_300_2A.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/asimov-ASV1_300_2A.pdf"><img src="png/oshw2_asimov_asv1_300_2a_p1.png" alt="oshw2_asimov_asv1_300_2a_p1"></a><a href="pdf/asimov-ASV1_300_2A.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: null,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;Aluminium 7075&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Thread M4 x 0.7 (8 total)&quot;
+]</pre></div><div class="task absent"><h4>extract_envelope</h4><p>Not labelled: the sheet does not settle this task.</p></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> extract_holes is left out: the central bore has no dimension or callout.</p></article><article class="sheet"><header><h2>oshw2_asimov_asv1_500_17b_p1</h2><span>Asimov v1 open-source humanoid robot</span><a href="https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_17B.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/asimov-ASV1_500_17B.pdf"><img src="png/oshw2_asimov_asv1_500_17b_p1.png" alt="oshw2_asimov_asv1_500_17b_p1"></a><a href="pdf/asimov-ASV1_500_17B.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: null,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;Stainless Steel 316&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Thread M3 x 0.5&quot;,
+  &quot;Thread M3 x 0.5&quot;
+]</pre></div><div class="task absent"><h4>extract_envelope</h4><p>Not labelled: the sheet does not settle this task.</p></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div><p class="check"><b>Label note:</b> extract_holes is left out: the six larger flange holes have no dimension or callout.</p></article><article class="sheet"><header><h2>oshw2_asimov_asv1_500_23a_ss_p1</h2><span>Asimov v1 open-source humanoid robot</span><a href="https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_23A_SS.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/asimov-ASV1_500_23A_SS.pdf"><img src="png/oshw2_asimov_asv1_500_23a_ss_p1.png" alt="oshw2_asimov_asv1_500_23a_ss_p1"></a><a href="pdf/asimov-ASV1_500_23A_SS.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: null,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;Stainless Steel 316&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Thread M6 x1.0&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 194,
+  &quot;max_dia&quot;: 30
+}</pre></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div></article><article class="sheet"><header><h2>oshw2_asimov_asv1_500_24a_ss_p1</h2><span>Asimov v1 open-source humanoid robot</span><a href="https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_24A_SS.pdf" target="_blank" rel="noreferrer">Source ↗</a><b>CERN-OHL-S-2.0</b><span>Numeric dimensions: mm</span></header><div class="row"><div><a href="pdf/asimov-ASV1_500_24A_SS.pdf"><img src="png/oshw2_asimov_asv1_500_24a_ss_p1.png" alt="oshw2_asimov_asv1_500_24a_ss_p1"></a><a href="pdf/asimov-ASV1_500_24A_SS.pdf">Open PDF</a></div><section><h3>Answers</h3><div class="task"><h4>read_title</h4><p class="question">This is a manufacturing drawing from a request for quotation. Read the title block and the notes of this drawing. JSON: {&quot;title&quot;: str, &quot;drawing_no&quot;: str, &quot;revision&quot;: str, &quot;material&quot;: str, &quot;finish&quot;: str, &quot;general_tolerance&quot;: str, &quot;scale&quot;: str, &quot;mass&quot;: str, &quot;roughness&quot;: str, &quot;projection&quot;: &quot;first&quot; or &quot;third&quot;}. Use null for any field that is not on the drawing. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;title&quot;: null,
+  &quot;drawing_no&quot;: null,
+  &quot;revision&quot;: null,
+  &quot;material&quot;: &quot;Stainless Steel 316&quot;,
+  &quot;finish&quot;: null,
+  &quot;general_tolerance&quot;: null,
+  &quot;scale&quot;: null,
+  &quot;mass&quot;: null,
+  &quot;roughness&quot;: null,
+  &quot;projection&quot;: null
+}</pre><p class="ignore">Ignore: scale, projection</p></div><div class="task"><h4>read_callouts</h4><p class="question">This is a manufacturing drawing from a request for quotation. List every line of text attached to a leader arrow on this drawing (hole, thread, groove and chamfer callouts), exactly as printed, one string per line. JSON: a list of strings. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>[
+  &quot;Thread M6 x1.0&quot;
+]</pre></div><div class="task"><h4>extract_envelope</h4><p class="question">This is a manufacturing drawing from a request for quotation. Is this a prismatic (milled) or a turned part, and what stock envelope does it need? JSON: {&quot;type&quot;: &quot;prismatic&quot;, &quot;length&quot;: mm, &quot;width&quot;: mm, &quot;height&quot;: mm} or {&quot;type&quot;: &quot;turned&quot;, &quot;length&quot;: mm, &quot;max_dia&quot;: mm}. Give only the JSON inside &lt;answer&gt;&lt;/answer&gt;.</p><pre>{
+  &quot;type&quot;: &quot;turned&quot;,
+  &quot;length&quot;: 124,
+  &quot;max_dia&quot;: 30
+}</pre></div><div class="task absent"><h4>extract_holes</h4><p>Not labelled: the sheet does not settle this task.</p></div></section></div></article></main></body></html>

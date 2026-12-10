@@ -14,6 +14,5 @@ real/*/pdf/
 real/*/png/
 real/*/review.html
 
-# The second real drawing set is kept out of version control until reviewed.
+# Source PDFs for the second real drawing set (rendered sheets are covered by real/*/png/ above).
 real/oshw2/pdf/
-real/oshw2/png/

@@ -96,3 +96,37 @@ kind where `grpo4b_rfq` scores more than 2 points below `base4b` is reported as 
 - **R2:** On the old `outrfq` `hard` split, `grpo4b_rfq2`'s flange `extract_holes` score is at least `68%`, against `56%` in run 1.
 - **R3 (guard):** On the old `outrfq` `test` split, `grpo4b_rfq2` is no more than `2` points below run 1's `89.8%` (i.e. `≥ 87.8%`).
 - **Control:** Because adding `"Use null for any field that is not on the drawing."` to `read_title` alone may reduce invented values, `base4b`, `base8b`, and `grpo4b_rfq` are all re-run on the real set with the new question (`results_real2/`), and run 2's training effect is judged only against those re-runs.
+
+## Addendum, 10 Dec 2026: real drawing set 2
+
+Written after the answer keys for real set 2 were committed (`59fed9a`) and before any model has seen its drawings.
+It tests run 2 on drawings that played no part in designing it: the run 2 result on set 1 was measured on the same
+12 sheets where the empty-field failure was found.
+
+- **Set:** `real/oshw2`, 34 single-part machining drawings from 6 open-hardware projects (ShapeOko v1, OpenPocket,
+  ArcBlue HMT Lite, PolyVent, a three-pin skull clamp, Asimov v1), none of them in set 1. 113 items: 34
+  `read_title`, 34 `read_callouts`, 27 `extract_envelope`, 18 `extract_holes`. Every answer was checked by hand
+  against its drawing; `review.html` records the labelling decisions. The title items hold 217 scored fields that
+  are empty on the sheet (answer `null`) and 104 that hold a value.
+- **Questions:** the set 1 questions as used for run 2, `read_title` included with "Use null for any field that is
+  not on the drawing." One sentence is added on this set only: `extract_holes` ends with "Use null for depth if the
+  drawing does not give it." No model was trained with it. Set 1's 35 questions are unchanged.
+- **Models and settings:** `base4b` and `base8b` at 1024 tokens, `grpo4b_rfq` (run 1) and `grpo4b_rfq2` (run 2) at
+  512, greedy, with the same weights as `results_real2/`:
+  `python eval_vllm.py --gen real --splits oshw2 --dir results_oshw2 --model <weights> --name <name> --max-new <tokens>`.
+- **S1 (main):** `grpo4b_rfq2` has a higher mean score than `base4b` on `oshw2` (paired two-sided sign-flip,
+  `compare.py`, p < 0.05). This repeats R1 on unseen drawings.
+- **S2:** `grpo4b_rfq2` has a higher mean score than `base8b`.
+- **S3:** `grpo4b_rfq2` has a higher mean score than `grpo4b_rfq`.
+- **Invented and missing values:** for every model, report title fields answered with a value where the key is
+  `null` (of 217), and fields answered `null` where the key holds a value (of 104). Run 2 is expected to invent the
+  fewest. If run 2 answers `null` on more than 5% of filled fields (it did on 2 of 34, 6%, on set 1), the
+  over-use of `null` is reported as an open failure.
+- **Clustering check:** items from one sheet and one project are not independent, so the S1-S3 comparisons are
+  also run on per-sheet mean differences (34 pairs) and reported per project. These are secondary; the decision
+  rule stays the per-item test.
+- **Also reported:** per-kind scores, exact match with McNemar, hole-group counts against the key, `hard`-style
+  shortcut checks (empty or padded lists), and any task kind where run 2 is more than 2 points below `base4b`.
+- **No changes after outputs are seen.** If a label error turns up, the result is reported on the committed labels
+  first and on the corrected labels second. A scorer fix for symbol variants (as on set 1) applies to every model,
+  and both before and after scores are reported.

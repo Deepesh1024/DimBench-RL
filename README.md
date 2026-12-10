@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=A+4B+with+GRPO+beats+an+untrained+8B%3A+90.0%25+vs+82.0%25;Real+drawings%3A+invented+fields+cut+from+32+to+4;Every+claim+checked+with+a+paired+test" alt="A 4B with GRPO beats an untrained 8B: 90.0% vs 82.0%. Real drawings: invented fields cut from 32 to 4. Every claim checked with a paired test."/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=A+4B+with+GRPO+beats+an+untrained+8B%3A+90.0%25+vs+82.0%25;Unseen+real+drawings%3A+63.9%25+vs+the+8B%27s+57.5%25;Real+drawings%3A+invented+fields+cut+from+32+to+4;Every+claim+checked+with+a+paired+test" alt="A 4B with GRPO beats an untrained 8B: 90.0% vs 82.0%. Unseen real drawings: 63.9% vs the 8B's 57.5%. Real drawings: invented fields cut from 32 to 4. Every claim checked with a paired test."/>
 </p>
 
 <p align="center">
@@ -98,7 +98,13 @@ For a quotation, inventing a value is worse than leaving it blank. Training on b
 invented values from 32 of 53 to 4. It also put the trained 4B ahead of the untrained 4B on the real set (87.7%
 vs. 81.7%, p = 0.008). Simply asking for `null` did most of the work for every model, though.
 
-**5. It runs cheaply.** Served with vLLM on one L40S, the 2B model keeps its offline accuracy. At 16 parallel
+**5. On 34 new real drawings, labelled and pre-registered before any model saw them, the trained 4B still beats the
+untrained 8B** (63.9% vs. 57.5%, p = 0.019) and the untrained 4B (57.9%, p = 0.0002). All of the gain is in hole
+tables (68% vs. 36-41%); title, callout and envelope scores barely move, and the training on blank fields adds
+nothing measurable over the first run. These drawings are much harder than the first 12: every model lists plain
+dimensions as callouts, and on sheets with no projection symbol every model answers "first".
+
+**6. It runs cheaply.** Served with vLLM on one L40S, the 2B model keeps its offline accuracy. At 16 parallel
 requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 
 ## Results at a glance
@@ -109,6 +115,7 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 | 3D CAD parts, test / unseen part family | exact answers | **36.4%** / **38.4%** | 24.2% / 23.6% | 23.4% / 16.8% | [`RESULTS_3D.md`](RESULTS_3D.md) |
 | quotation drawings, test / hard | partial credit | **90.0%** / **72.3%** | 79.6% / 64.7% | 82.0% / 71.8% | [`RESULTS_RFQ.md`](RESULTS_RFQ.md) |
 | real drawings, 35 questions | partial credit | **87.7%** | 81.7% | 80.9% | [`RESULTS_REAL.md`](RESULTS_REAL.md) |
+| real drawings set 2, 113 unseen questions | partial credit | **63.9%** | 57.9% | 57.5% | [`RESULTS_REAL.md`](RESULTS_REAL.md#real-set-2-34-new-drawings-labelled-before-any-model-saw-them-10-dec-2026) |
 
 <details>
 <summary><b>How to read this table</b></summary>
@@ -118,8 +125,10 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
   chance level. Much of the trained model's lead comes from the two matching tasks, where it is itself at or below
   chance. The real reading gains are hole counting and sizes that are not printed
   ([details](RESULTS_3D.md#where-the-gain-over-the-8b-comes-from)).
-- **Real-drawing row:** it comes from the same 12 sheets on which the blank-field problem was found, so it is not
-  yet a clean test.
+- **Real-drawing rows:** the 35-question set is the 12 sheets on which the blank-field problem was found, so it is
+  not a clean test. Set 2 is: 34 sheets from 6 other projects, labelled and pre-registered before any model ran.
+  Its scores are on the labels as committed before the run; two label errors found afterwards are corrected in
+  the write-up and change no conclusion.
 - **All rows:** one training run with one seed. Significance comes from paired tests on the same items (sign-flip
   permutation for partial credit, exact McNemar for exact answers).
 
@@ -127,8 +136,9 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 
 ## What's next
 
-- [ ] **A larger real test set, labelled before any model sees it.** It should have 150-200 questions. 35 questions
-  cannot separate a few points from noise, and these 35 have now been used to design a fix.
+- [x] **A real test set labelled before any model sees it:** set 2, 113 questions from 34 drawings.
+- [ ] **Callout vs. dimension:** on set 2 every model lists 6-8 strings per sheet where the key has 3, most of them
+  plain dimensions. This is now the largest error on real drawings.
 - [ ] **Real drawing habits in the generator:** ordinate dimensions, one callout per hole instead of `4X`, depth
   symbols, and dimensions on jogged leaders. These caused the callout and hole-table errors on the real set.
 - [ ] **The flange gap:** round bored parts in training, or a question that asks for the centre bore outright.
@@ -145,7 +155,7 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 | 🚀 | serving | the v1 model behind a vLLM endpoint, with throughput, latency and per-request logging | [`docs/ROUND1.md`](docs/ROUND1.md#serving-the-grpo-model-vllm-034-one-l40s-dec-2026) |
 | 🧊 | 3D | parts built as CAD solids, so the drawing, the 3D views and the STEP file always agree | [`RESULTS_3D.md`](RESULTS_3D.md), [`docs/ROUND1.md`](docs/ROUND1.md#dimbench-3d-drawings-isometric-views-and-step-files-from-real-cad-solids) |
 | 📋 | RFQ | quotation drawings (blocks, shafts, flanges), JSON answers with partial credit | [`RESULTS_RFQ.md`](RESULTS_RFQ.md), [`docs/DIMBENCH_RFQ.md`](docs/DIMBENCH_RFQ.md) |
-| 🏭 | real | 10 real open-hardware drawings, then a second run that trains `null` for blank fields | [`RESULTS_REAL.md`](RESULTS_REAL.md) |
+| 🏭 | real | 10 real open-hardware drawings, a second run that trains `null` for blank fields, then 34 new drawings labelled and pre-registered before any model saw them | [`RESULTS_REAL.md`](RESULTS_REAL.md) |
 | 🧪 | upstream | DimBench-RFQ added to lmms-eval as the `dimbench_rfq` task | [lmms-eval #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810) |
 
 ## Running it

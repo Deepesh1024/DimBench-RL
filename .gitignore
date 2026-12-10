@@ -13,3 +13,7 @@ outrfq/
 real/*/pdf/
 real/*/png/
 real/*/review.html
+
+# The second real drawing set is kept out of version control until reviewed.
+real/oshw2/pdf/
+real/oshw2/png/

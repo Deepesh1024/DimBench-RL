@@ -1,0 +1,1814 @@
+{
+  "_about": "Second real drawing set. All numeric answers are in mm; printed callouts and title-block strings are transcribed as printed. Every label was checked by hand against its drawing; review.html shows each sheet beside its labels and records labelling decisions. No model was run on these drawings.",
+  "question_notes": {
+    "extract_holes": "Use null for depth if the drawing does not give it."
+  },
+  "sources": {
+    "oshw2_msk01_04_p1": {
+      "project": "ShapeOko v1 desktop CNC component drawings",
+      "url": "https://raw.githubusercontent.com/shapeoko/ShapeOko/master/drawings_pdf/MSK01-04.pdf",
+      "licence": "CC BY-SA 3.0",
+      "author": "ShapeOko / buildlog.net contributors"
+    },
+    "oshw2_sm_s06_p1": {
+      "project": "ShapeOko v1 desktop CNC component drawings",
+      "url": "https://raw.githubusercontent.com/shapeoko/ShapeOko/master/drawings_pdf/SM-S06.pdf",
+      "licence": "CC BY-SA 3.0",
+      "author": "ShapeOko / buildlog.net contributors"
+    },
+    "oshw2_msk01_01_p1": {
+      "project": "ShapeOko v1 desktop CNC component drawings",
+      "url": "https://raw.githubusercontent.com/shapeoko/ShapeOko/master/drawings_pdf/MSK01-01.pdf",
+      "licence": "CC BY-SA 3.0",
+      "author": "ShapeOko / buildlog.net contributors"
+    },
+    "oshw2_openpocket_lid_p1": {
+      "project": "OpenPocket v0 — CNC aluminium enclosure",
+      "url": "https://raw.githubusercontent.com/TanskiSzymon/open-pocket/main/hardware/mechanical/drawings/lid-drawing.pdf",
+      "licence": "CERN-OHL-P v2",
+      "author": "TanskiSzymon"
+    },
+    "oshw2_openpocket_shell_p1": {
+      "project": "OpenPocket v0 — CNC aluminium enclosure",
+      "url": "https://raw.githubusercontent.com/TanskiSzymon/open-pocket/main/hardware/mechanical/drawings/shell-drawing.pdf",
+      "licence": "CERN-OHL-P v2",
+      "author": "TanskiSzymon"
+    },
+    "oshw2_sm_m08_p1": {
+      "project": "ShapeOko v1 desktop CNC component drawings",
+      "url": "https://raw.githubusercontent.com/shapeoko/ShapeOko/master/drawings_pdf/SM-M08.pdf",
+      "licence": "CC BY-SA 3.0",
+      "author": "ShapeOko / buildlog.net contributors"
+    },
+    "oshw2_arcblue-clamping_block_p1": {
+      "project": "ArcBlue HMT Lite telescope mount and focuser",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-clamping_block.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "ArcBlue-HMT-Lite contributors"
+    },
+    "oshw2_arcblue-focuser_mount_block_p1": {
+      "project": "ArcBlue HMT Lite telescope mount and focuser",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-focuser_mount_block.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "ArcBlue-HMT-Lite contributors"
+    },
+    "oshw2_arcblue-focuser_drawtube_p1": {
+      "project": "ArcBlue HMT Lite telescope mount and focuser",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-focuser_drawtube.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "ArcBlue-HMT-Lite contributors"
+    },
+    "oshw2_arcblue-m78_to_m56_adapter_ring_p1": {
+      "project": "ArcBlue HMT Lite telescope mount and focuser",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-m78_to_m56_adapter_ring.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "ArcBlue-HMT-Lite contributors"
+    },
+    "oshw2_arcblue-mirror_cell_base_p1": {
+      "project": "ArcBlue HMT Lite telescope mount and focuser",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-mirror_cell_base.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "ArcBlue-HMT-Lite contributors"
+    },
+    "oshw2_arcblue-ptfe_pad_block_p1": {
+      "project": "ArcBlue HMT Lite telescope mount and focuser",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-ptfe_pad_block.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "ArcBlue-HMT-Lite contributors"
+    },
+    "oshw2_arcblue-spider_vane_support_block_p1": {
+      "project": "ArcBlue HMT Lite telescope mount and focuser",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-spider_vane_support_block.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "ArcBlue-HMT-Lite contributors"
+    },
+    "oshw2_polyvent-control-module-baseplate_p1": {
+      "project": "PolyVent educational ventilator platform",
+      "url": "https://zenodo.org/records/14425536",
+      "licence": "CERN-OHL-S v2",
+      "author": "Nathaniel Bechard and PolyVent contributors"
+    },
+    "oshw2_polyvent-flow-conditioner-housing_p1": {
+      "project": "PolyVent educational ventilator platform",
+      "url": "https://zenodo.org/records/14425536",
+      "licence": "CERN-OHL-S v2",
+      "author": "Nathaniel Bechard and PolyVent contributors"
+    },
+    "oshw2_polyvent-gas-drive-base-plate_p1": {
+      "project": "PolyVent educational ventilator platform",
+      "url": "https://zenodo.org/records/14425536",
+      "licence": "CERN-OHL-S v2",
+      "author": "Nathaniel Bechard and PolyVent contributors"
+    },
+    "oshw2_polyvent-input-endplate-v2_p1": {
+      "project": "PolyVent educational ventilator platform",
+      "url": "https://zenodo.org/records/14425536",
+      "licence": "CERN-OHL-S v2",
+      "author": "Nathaniel Bechard and PolyVent contributors"
+    },
+    "oshw2_polyvent-manifold_p1": {
+      "project": "PolyVent educational ventilator platform",
+      "url": "https://zenodo.org/records/14425536",
+      "licence": "CERN-OHL-S v2",
+      "author": "Nathaniel Bechard and PolyVent contributors"
+    },
+    "oshw2_polyvent-output--and-sensor-endplate-v2_p1": {
+      "project": "PolyVent educational ventilator platform",
+      "url": "https://zenodo.org/records/14425536",
+      "licence": "CERN-OHL-S v2",
+      "author": "Nathaniel Bechard and PolyVent contributors"
+    },
+    "oshw2_polyvent-piv-and-gas-drive-baseplate_p1": {
+      "project": "PolyVent educational ventilator platform",
+      "url": "https://zenodo.org/records/14425536",
+      "licence": "CERN-OHL-S v2",
+      "author": "Nathaniel Bechard and PolyVent contributors"
+    },
+    "oshw2_skull-d10-base-collar_p1": {
+      "project": "Adaptable Three-pin Skull Clamp for Large Animal Research",
+      "url": "https://data.mendeley.com/datasets/cvr77cr6ry/1",
+      "licence": "CC BY 4.0",
+      "author": "Maxwell Lohss"
+    },
+    "oshw2_skull-d12-base-horizontal-support_p1": {
+      "project": "Adaptable Three-pin Skull Clamp for Large Animal Research",
+      "url": "https://data.mendeley.com/datasets/cvr77cr6ry/1",
+      "licence": "CC BY 4.0",
+      "author": "Maxwell Lohss"
+    },
+    "oshw2_skull-d13-base-vertical-support_p1": {
+      "project": "Adaptable Three-pin Skull Clamp for Large Animal Research",
+      "url": "https://data.mendeley.com/datasets/cvr77cr6ry/1",
+      "licence": "CC BY 4.0",
+      "author": "Maxwell Lohss"
+    },
+    "oshw2_skull-d16-base-cap-small-tightening-rod_p1": {
+      "project": "Adaptable Three-pin Skull Clamp for Large Animal Research",
+      "url": "https://data.mendeley.com/datasets/cvr77cr6ry/1",
+      "licence": "CC BY 4.0",
+      "author": "Maxwell Lohss"
+    },
+    "oshw2_skull-d17-clamp-horizontal-support_p1": {
+      "project": "Adaptable Three-pin Skull Clamp for Large Animal Research",
+      "url": "https://data.mendeley.com/datasets/cvr77cr6ry/1",
+      "licence": "CC BY 4.0",
+      "author": "Maxwell Lohss"
+    },
+    "oshw2_skull-d18-clamp-vertical-support_p1": {
+      "project": "Adaptable Three-pin Skull Clamp for Large Animal Research",
+      "url": "https://data.mendeley.com/datasets/cvr77cr6ry/1",
+      "licence": "CC BY 4.0",
+      "author": "Maxwell Lohss"
+    },
+    "oshw2_skull-d19-clamp-two-pin-linkage_p1": {
+      "project": "Adaptable Three-pin Skull Clamp for Large Animal Research",
+      "url": "https://data.mendeley.com/datasets/cvr77cr6ry/1",
+      "licence": "CC BY 4.0",
+      "author": "Maxwell Lohss"
+    },
+    "oshw2_asimov_asv1_100_05a_p1": {
+      "project": "Asimov v1 open-source humanoid robot",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_100_05A.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "Asimov Inc. and contributors"
+    },
+    "oshw2_asimov_asv1_300_06b_p1": {
+      "project": "Asimov v1 open-source humanoid robot",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_300_06B.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "Asimov Inc. and contributors"
+    },
+    "oshw2_asimov_asv1_300_12b_p1": {
+      "project": "Asimov v1 open-source humanoid robot",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_300_12B.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "Asimov Inc. and contributors"
+    },
+    "oshw2_asimov_asv1_300_2a_p1": {
+      "project": "Asimov v1 open-source humanoid robot",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_300_2A.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "Asimov Inc. and contributors"
+    },
+    "oshw2_asimov_asv1_500_17b_p1": {
+      "project": "Asimov v1 open-source humanoid robot",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_17B.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "Asimov Inc. and contributors"
+    },
+    "oshw2_asimov_asv1_500_23a_ss_p1": {
+      "project": "Asimov v1 open-source humanoid robot",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_23A_SS.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "Asimov Inc. and contributors"
+    },
+    "oshw2_asimov_asv1_500_24a_ss_p1": {
+      "project": "Asimov v1 open-source humanoid robot",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_24A_SS.pdf",
+      "licence": "CERN-OHL-S-2.0",
+      "author": "Asimov Inc. and contributors"
+    }
+  },
+  "sheets": {
+    "oshw2_msk01_04_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Eccentric Spacer",
+          "drawing_no": "B18001-TAB",
+          "revision": "3",
+          "material": null,
+          "finish": "None",
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "material",
+          "scale"
+        ]
+      },
+      "read_callouts": {
+        "answer": [
+          "Ø .197 +.003",
+          "-.000",
+          "Ø .280 +.000",
+          "-.002",
+          "(Centered on hex)"
+        ]
+      }
+    },
+    "oshw2_sm_s06_p1": {
+      "read_title": {
+        "answer": {
+          "title": "z axis mount plate",
+          "drawing_no": "SM-S06",
+          "revision": null,
+          "material": null,
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "revision",
+          "scale"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 57.15,
+          "width": 50.8,
+          "height": 6.35
+        }
+      },
+      "read_callouts": {
+        "answer": [
+          "Ø21.80",
+          "Ø3.20"
+        ]
+      }
+    },
+    "oshw2_msk01_01_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Carraige Plate",
+          "drawing_no": "C14005-TAB",
+          "revision": "2",
+          "material": "6061 Aluminum",
+          "finish": null,
+          "general_tolerance": "±0.25 mm unless otherwise noted",
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "finish",
+          "scale"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 160,
+          "width": 90,
+          "height": 3.18
+        }
+      },
+      "read_callouts": {
+        "answer": [
+          "Ø 5+0,2",
+          "-0,0",
+          "25 Places",
+          "Ø 7,14+0,12",
+          "-0,00",
+          "6 Places"
+        ]
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "plain",
+            "count": 25,
+            "dia": 5,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "plain",
+            "count": 6,
+            "dia": 7.14,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_openpocket_lid_p1": {
+      "read_title": {
+        "answer": {
+          "title": "OpenPocket v0 — LID",
+          "drawing_no": "OP0-MECH-011",
+          "revision": "B",
+          "material": "Aluminium 6061-T6 plate",
+          "finish": null,
+          "general_tolerance": "±0.1 mm linear",
+          "scale": null,
+          "mass": null,
+          "roughness": "Ra 1.6 µm or better on the top face",
+          "projection": "Third-angle projection"
+        },
+        "ignore": [
+          "finish",
+          "scale"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 78.2,
+          "width": 46.2,
+          "height": 2.0
+        }
+      },
+      "read_callouts": {
+        "answer": [
+          "4x Ø2.3 THRU with 90° countersink Ø4.4 on the top face",
+          "2x 7 holes Ø0.7 THRU (acoustic), pitch 0.95"
+        ]
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "csink",
+            "count": 4,
+            "dia": 2.3,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": 4.4,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "plain",
+            "count": 14,
+            "dia": 0.7,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_openpocket_shell_p1": {
+      "read_title": {
+        "answer": {
+          "title": "OpenPocket v0 — SHELL (floor + walls)",
+          "drawing_no": "OP0-MECH-003",
+          "revision": "B",
+          "material": "Aluminium 6061-T6, from solid",
+          "finish": null,
+          "general_tolerance": "±0.1 mm linear",
+          "scale": null,
+          "mass": null,
+          "roughness": "Ra 1.6 µm or better on all outside faces",
+          "projection": "Third-angle projection"
+        },
+        "ignore": [
+          "finish",
+          "scale"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 80.0,
+          "width": 48.0,
+          "height": 12.6
+        }
+      },
+      "read_callouts": {
+        "answer": [
+          "4x Ø10.3 +0.1/-0 POCKET ↓2.1 in the floor",
+          "4x M2x0.4 blind, drill Ø1.6 x 6.5 deep, thread 5.0 min",
+          "Ø5.0 THRU wall + spot face Ø7.0 ↓0.3, z 4.0 above floor"
+        ]
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "plain",
+            "count": 4,
+            "dia": 10.3,
+            "thread": null,
+            "depth": 2.1,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 4,
+            "dia": null,
+            "thread": "M2x0.4",
+            "depth": 5.0,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "plain",
+            "count": 1,
+            "dia": 5.0,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": 7.0,
+            "cbore_depth": 0.3,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_sm_m08_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Delrin Threaded nut",
+          "drawing_no": "SM-M08",
+          "revision": null,
+          "material": "Delrin",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "revision",
+          "scale"
+        ]
+      },
+      "read_callouts": {
+        "answer": [
+          "M5x0.8 - 6H",
+          "M8x1.25 - 6H"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 35,
+          "width": 20,
+          "height": 13
+        }
+      }
+    },
+    "oshw2_arcblue-clamping_block_p1": {
+      "read_title": {
+        "answer": {
+          "title": "压块",
+          "drawing_no": null,
+          "revision": null,
+          "material": "6061-T6铝合金",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": "2:1",
+          "mass": null,
+          "roughness": "6.3",
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "Ø 8.50 完全贯穿",
+          "M10 完全贯穿",
+          "⌵ Ø 10.05 X 90°, 近端",
+          "2 x Ø 4.20 ↧ 19",
+          "M5 - 6H ↧ 15",
+          "⌵ Ø 5.05 X 90°, 近端"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 40,
+          "width": 38,
+          "height": 28
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "tapped",
+            "count": 1,
+            "dia": null,
+            "thread": "M10",
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": 10.05,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 2,
+            "dia": null,
+            "thread": "M5",
+            "depth": 15,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": 5.05,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_arcblue-focuser_mount_block_p1": {
+      "read_title": {
+        "answer": {
+          "title": "调焦固定块",
+          "drawing_no": null,
+          "revision": null,
+          "material": "6061-T6铝合金",
+          "finish": "黑色喷砂阳极氧化",
+          "general_tolerance": null,
+          "scale": "1:2",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "8 x Ø 2.5 ↧ 7.5",
+          "M3 - 6H ↧ 6",
+          "24 x Ø 3.3 ↧ 11.5",
+          "M4 - 6H ↧ 8",
+          "8 x Ø 3.3 ↧ 10.1",
+          "M4 - 6H ↧ 8",
+          "4 x 2.6 X 10 ↧ 8"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 150.7,
+          "width": 124.5,
+          "height": 42.2
+        }
+      }
+    },
+    "oshw2_arcblue-focuser_drawtube_p1": {
+      "read_title": {
+        "answer": {
+          "title": "调焦筒",
+          "drawing_no": null,
+          "revision": null,
+          "material": "6061-T6铝合金",
+          "finish": "喷砂黑色哑光氧化",
+          "general_tolerance": null,
+          "scale": "1:1",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "4- Ø6 贯穿",
+          "4- Ø2.8",
+          "Ø76.22",
+          "M78*1.25 内螺纹",
+          "12（有效≥10）",
+          "M78*1.25 内螺纹",
+          "12（有效≥10）"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 80,
+          "max_dia": 83
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "plain",
+            "count": 1,
+            "dia": 76.22,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "plain",
+            "count": 4,
+            "dia": 6,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "plain",
+            "count": 4,
+            "dia": 2.8,
+            "thread": null,
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 2,
+            "dia": null,
+            "thread": "M78x1.25",
+            "depth": 10,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_arcblue-m78_to_m56_adapter_ring_p1": {
+      "read_title": {
+        "answer": {
+          "title": "M78转56接环",
+          "drawing_no": null,
+          "revision": null,
+          "material": "6061-T6铝合金",
+          "finish": "黑色喷砂阳极氧化",
+          "general_tolerance": null,
+          "scale": "1:1",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "3-M5 120°均分",
+          "M78*1.25",
+          "2退刀槽",
+          "C1",
+          "C1"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 30,
+          "max_dia": 74
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "plain",
+            "count": 1,
+            "dia": 56.02,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 3,
+            "dia": null,
+            "thread": "M5",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_arcblue-mirror_cell_base_p1": {
+      "read_title": {
+        "answer": {
+          "title": "镜底座",
+          "drawing_no": null,
+          "revision": null,
+          "material": "6061-T6铝合金",
+          "finish": "喷砂黑色阳极氧化",
+          "general_tolerance": null,
+          "scale": "1:3",
+          "mass": null,
+          "roughness": "6.3",
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "6 x Ø 6.8 完全贯穿",
+          "M8 - 6H 完全贯穿",
+          "6 x Ø 9 ↧ 27.5",
+          "⌵ Ø 17.92 X 90°",
+          "Ø96 ↧14",
+          "24 x Ø 6 完全贯穿",
+          "⌴ Ø11 ↧5.4"
+        ]
+      }
+    },
+    "oshw2_arcblue-ptfe_pad_block_p1": {
+      "read_title": {
+        "answer": {
+          "title": "PTFE垫块",
+          "drawing_no": null,
+          "revision": null,
+          "material": "PTFE(普通)",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": "2:1",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "M5"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 27.8,
+          "width": 18.8,
+          "height": 16
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "tapped",
+            "count": 1,
+            "dia": null,
+            "thread": "M5",
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_arcblue-spider_vane_support_block_p1": {
+      "read_title": {
+        "answer": {
+          "title": "十字片支撑块",
+          "drawing_no": null,
+          "revision": null,
+          "material": "6061-t6铝合金",
+          "finish": "喷砂黑色哑光阳极氧化",
+          "general_tolerance": null,
+          "scale": "1:1",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "6 x Ø 3.3 ↧ 10.1",
+          "M4 - 6H ↧ 8",
+          "6-M4贯穿"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 80,
+          "width": 52,
+          "height": 30
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "tapped",
+            "count": 6,
+            "dia": null,
+            "thread": "M4",
+            "depth": 8,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 6,
+            "dia": null,
+            "thread": "M4",
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_polyvent-control-module-baseplate_p1": {
+      "read_title": {
+        "answer": {
+          "title": "control module baseplate",
+          "drawing_no": null,
+          "revision": null,
+          "material": "1/8 inch aluminum",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "10x M4x0.7 6H"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 220,
+          "width": 176,
+          "height": 3.18
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "tapped",
+            "count": 10,
+            "dia": null,
+            "thread": "M4x0.7",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_polyvent-flow-conditioner-housing_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Flow stabilizer for core module",
+          "drawing_no": null,
+          "revision": null,
+          "material": null,
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": []
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 57.4,
+          "width": 26.6,
+          "height": 13.4
+        }
+      }
+    },
+    "oshw2_polyvent-gas-drive-base-plate_p1": {
+      "read_title": {
+        "answer": {
+          "title": "gas drive module base",
+          "drawing_no": null,
+          "revision": null,
+          "material": "1/8 inch aluminum",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "4x M4x0.7 6H",
+          "6x M4x0.7 6H"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 215.04,
+          "width": 74.75,
+          "height": 3.18
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "tapped",
+            "count": 4,
+            "dia": null,
+            "thread": "M4x0.7",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 6,
+            "dia": null,
+            "thread": "M4x0.7",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_polyvent-input-endplate-v2_p1": {
+      "read_title": {
+        "answer": {
+          "title": "input endplate V2",
+          "drawing_no": null,
+          "revision": null,
+          "material": "aluminum",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "3x M4x0.7 6H",
+          "NPT 1/4",
+          "NPT 1/4",
+          "M6 through hole",
+          "Ø6.6±.1"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 170.58,
+          "width": 148,
+          "height": 6.35
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "plain",
+            "count": 8,
+            "dia": 6.6,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 3,
+            "dia": null,
+            "thread": "M4x0.7",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 2,
+            "dia": null,
+            "thread": "NPT 1/4",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_polyvent-manifold_p1": {
+      "read_title": {
+        "answer": {
+          "title": "core module flow manifold",
+          "drawing_no": null,
+          "revision": null,
+          "material": "aluminum",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "M5x0.8 6H",
+          "M16x1 6H",
+          "NPT 1/4 inch",
+          "NPT 1/16 inch"
+        ]
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "tapped",
+            "count": 1,
+            "dia": null,
+            "thread": "M16x1",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 1,
+            "dia": null,
+            "thread": "NPT 1/4",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 1,
+            "dia": null,
+            "thread": "NPT 1/16",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 1,
+            "dia": null,
+            "thread": "M5x0.8",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 49.5,
+          "width": 40.33,
+          "height": 34.93
+        }
+      }
+    },
+    "oshw2_polyvent-output--and-sensor-endplate-v2_p1": {
+      "read_title": {
+        "answer": {
+          "title": "output  and sensor endplate V2",
+          "drawing_no": null,
+          "revision": null,
+          "material": "aluminum",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "M4x0.7 6H",
+          "NPT 1/4 thread",
+          "NPT 1/4 thread",
+          "NPT 1/16 thread",
+          "Ø6.6±.1"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 170.58,
+          "width": 148,
+          "height": 6.35
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "plain",
+            "count": 8,
+            "dia": 6.6,
+            "thread": null,
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 3,
+            "dia": null,
+            "thread": "M4x0.7",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 2,
+            "dia": null,
+            "thread": "NPT 1/4",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "tapped",
+            "count": 1,
+            "dia": null,
+            "thread": "NPT 1/16",
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_polyvent-piv-and-gas-drive-baseplate_p1": {
+      "read_title": {
+        "answer": {
+          "title": "PIV and gas drive baseplate",
+          "drawing_no": null,
+          "revision": null,
+          "material": "1/8 inch aluminum",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "M4 thread",
+          "M4 thread"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 220,
+          "width": 176,
+          "height": 3.18
+        }
+      }
+    },
+    "oshw2_skull-d10-base-collar_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Base,collar",
+          "drawing_no": null,
+          "revision": "1.0",
+          "material": "303 Stainless Steel",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": "2:1",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 25.4,
+          "max_dia": 38.1
+        }
+      },
+      "read_callouts": {
+        "answer": [
+          "[0.525]",
+          "Ø13.34"
+        ]
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "plain",
+            "count": 1,
+            "dia": 13.34,
+            "thread": null,
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_skull-d12-base-horizontal-support_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Base,horizontal support",
+          "drawing_no": null,
+          "revision": "1.0",
+          "material": "303 Stainless Steel",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": "1:2",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "[0.250]",
+          "Ø6.35",
+          "1/4-20 THRU",
+          "[0.625]",
+          "Ø15.88"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 200.77,
+          "max_dia": 31.75
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "tapped",
+            "count": 1,
+            "dia": null,
+            "thread": "1/4-20",
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "plain",
+            "count": 1,
+            "dia": 15.88,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_skull-d13-base-vertical-support_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Base,vertical support",
+          "drawing_no": null,
+          "revision": "1.0",
+          "material": "303 Stainless Steel",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": "1:2",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "[0.250]",
+          "Ø6.35",
+          "1/4-20 THRU",
+          "[0.500]",
+          "Ø12.70"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 148.59,
+          "max_dia": 31.75
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "tapped",
+            "count": 1,
+            "dia": null,
+            "thread": "1/4-20",
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          },
+          {
+            "kind": "plain",
+            "count": 1,
+            "dia": 12.7,
+            "thread": null,
+            "depth": null,
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_skull-d16-base-cap-small-tightening-rod_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Base,cap small tightening rod",
+          "drawing_no": null,
+          "revision": "1.0",
+          "material": "303 Stainless Steel",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": "5:1",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "[0.240]",
+          "Ø6.10"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 7.62,
+          "max_dia": 9.53
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "plain",
+            "count": 1,
+            "dia": 6.1,
+            "thread": null,
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_skull-d17-clamp-horizontal-support_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Clamp,horizontal support",
+          "drawing_no": null,
+          "revision": "1.0",
+          "material": "303 Stainless Steel",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": "1:1",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": []
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 196.85,
+          "max_dia": 12.45
+        }
+      }
+    },
+    "oshw2_skull-d18-clamp-vertical-support_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Clamp,vertical support",
+          "drawing_no": null,
+          "revision": "1.0",
+          "material": "303 Stainless Steel",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": "1:2",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "[0.250]",
+          "Ø6.35",
+          "1/4-20 THRU",
+          "[0.250]",
+          "Ø6.35",
+          "1/4-20 THRU"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 180.98,
+          "max_dia": 19.05
+        }
+      },
+      "extract_holes": {
+        "answer": [
+          {
+            "kind": "tapped",
+            "count": 2,
+            "dia": null,
+            "thread": "1/4-20",
+            "depth": "THRU",
+            "cbore_dia": null,
+            "cbore_depth": null,
+            "csk_dia": null,
+            "fit": null,
+            "pcd": null
+          }
+        ]
+      }
+    },
+    "oshw2_skull-d19-clamp-two-pin-linkage_p1": {
+      "read_title": {
+        "answer": {
+          "title": "Clamp,two-pin linkage",
+          "drawing_no": null,
+          "revision": "1.0",
+          "material": "303 Stainless Steel",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": "1:1",
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": []
+      },
+      "read_callouts": {
+        "answer": [
+          "1/4-20 THRU",
+          "[0.250]",
+          "Ø6.35",
+          "1/4-20 THRU",
+          "[0.250]",
+          "Ø6.35",
+          "1/4-20 THRU"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "prismatic",
+          "length": 83.14,
+          "width": 41.57,
+          "height": 14.35
+        }
+      }
+    },
+    "oshw2_asimov_asv1_100_05a_p1": {
+      "read_title": {
+        "answer": {
+          "title": null,
+          "drawing_no": null,
+          "revision": null,
+          "material": "Aluminium 7075",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "scale"
+        ]
+      },
+      "read_callouts": {
+        "answer": [
+          "Thread M4 x 0.7 (12 total)"
+        ]
+      }
+    },
+    "oshw2_asimov_asv1_300_06b_p1": {
+      "read_title": {
+        "answer": {
+          "title": null,
+          "drawing_no": null,
+          "revision": null,
+          "material": "Stainless Steel 316",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "scale"
+        ]
+      },
+      "read_callouts": {
+        "answer": [
+          "Thread M4 x 0.7 (6 total)"
+        ]
+      }
+    },
+    "oshw2_asimov_asv1_300_12b_p1": {
+      "read_title": {
+        "answer": {
+          "title": null,
+          "drawing_no": null,
+          "revision": null,
+          "material": "Stainless Steel 316",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "scale"
+        ]
+      },
+      "read_callouts": {
+        "answer": [
+          "Thread M4 x 0.7 (4 total)"
+        ]
+      }
+    },
+    "oshw2_asimov_asv1_300_2a_p1": {
+      "read_title": {
+        "answer": {
+          "title": null,
+          "drawing_no": null,
+          "revision": null,
+          "material": "Aluminium 7075",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "scale"
+        ]
+      },
+      "read_callouts": {
+        "answer": [
+          "Thread M4 x 0.7 (8 total)"
+        ]
+      }
+    },
+    "oshw2_asimov_asv1_500_17b_p1": {
+      "read_title": {
+        "answer": {
+          "title": null,
+          "drawing_no": null,
+          "revision": null,
+          "material": "Stainless Steel 316",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "scale"
+        ]
+      },
+      "read_callouts": {
+        "answer": [
+          "Thread M3 x 0.5",
+          "Thread M3 x 0.5"
+        ]
+      }
+    },
+    "oshw2_asimov_asv1_500_23a_ss_p1": {
+      "read_title": {
+        "answer": {
+          "title": null,
+          "drawing_no": null,
+          "revision": null,
+          "material": "Stainless Steel 316",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "scale"
+        ]
+      },
+      "read_callouts": {
+        "answer": [
+          "Thread M6 x1.0"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 194,
+          "max_dia": 30
+        }
+      }
+    },
+    "oshw2_asimov_asv1_500_24a_ss_p1": {
+      "read_title": {
+        "answer": {
+          "title": null,
+          "drawing_no": null,
+          "revision": null,
+          "material": "Stainless Steel 316",
+          "finish": null,
+          "general_tolerance": null,
+          "scale": null,
+          "mass": null,
+          "roughness": null,
+          "projection": null
+        },
+        "ignore": [
+          "scale"
+        ]
+      },
+      "read_callouts": {
+        "answer": [
+          "Thread M6 x1.0"
+        ]
+      },
+      "extract_envelope": {
+        "answer": {
+          "type": "turned",
+          "length": 124,
+          "max_dia": 30
+        }
+      }
+    }
+  }
+}

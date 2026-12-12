@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb"><img src="https://img.shields.io/badge/Try%20it%20free-Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Try the model free in Google Colab"/></a>
   <a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-dimbench--rfq--qwen3--vl--4b--grpo-FF9D00?style=for-the-badge" alt="Model on Hugging Face: dimbench-rfq-qwen3-vl-4b-grpo"/></a>
   <a href="https://huggingface.co/datasets/deep1024/dimbench-rfq"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-dimbench--rfq-FFD21E?style=for-the-badge" alt="Dataset on Hugging Face: dimbench-rfq"/></a>
   <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq"><img src="https://img.shields.io/badge/lmms--eval-dimbench__rfq-2563EB?style=for-the-badge" alt="Task in lmms-eval: dimbench_rfq"/></a>

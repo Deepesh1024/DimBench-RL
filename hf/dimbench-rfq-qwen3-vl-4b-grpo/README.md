@@ -3,6 +3,10 @@ license: apache-2.0
 base_model: Qwen/Qwen3-VL-4B-Instruct
 library_name: transformers
 pipeline_tag: image-text-to-text
+datasets:
+  - deep1024/dimbench-rfq
+language:
+  - en
 tags:
   - vision-language-model
   - engineering-drawings
@@ -10,9 +14,15 @@ tags:
   - grpo
   - reinforcement-learning
   - qwen3-vl
+  - cad
 ---
 
 # DimBench-RFQ Qwen3-VL-4B (GRPO)
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb)
+
+Try it on your own drawing in a Colab notebook on a free T4 GPU, or see examples at
+[dimbench-rl.vercel.app](https://dimbench-rl.vercel.app).
 
 Qwen3-VL-4B-Instruct trained with GRPO to read machining drawings the way a quotation engineer does. Given a
 drawing, it returns the title block, printed dimensions, hole and thread callouts, the hole table, the stock
@@ -20,7 +30,9 @@ envelope or a shaft's turned profile, as JSON. When a title-block field is not o
 instead of making one up.
 
 This is a research model. Code, benchmark and full write-ups:
-[github.com/Deepesh1024/DimBench-RL](https://github.com/Deepesh1024/DimBench-RL).
+[github.com/Deepesh1024/DimBench-RL](https://github.com/Deepesh1024/DimBench-RL). The benchmark is the
+[deep1024/dimbench-rfq](https://huggingface.co/datasets/deep1024/dimbench-rfq) dataset, and you can score any model
+on it with [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval): `--tasks dimbench_rfq`.
 
 ## Results
 

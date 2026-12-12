@@ -41,6 +41,7 @@ footer{border-top:1px solid #30363d;margin-top:48px;padding-top:20px;color:#8b94
  <a class="btn" href="https://huggingface.co/datasets/deep1024/dimbench-rfq">🤗 Dataset</a>
  <a class="btn" href="https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq">lmms-eval task</a>
 </div>
+<p style="margin:-18px 0 22px"><a href="#user-test">Tested by a SolidWorks-certified engineer on his own drawing →</a></p>
 <img class="shot" src="/hero.jpg" alt="A held-out drawing with one tapped hole: the untrained 8B reports four plain holes, the trained 4B answers correctly">
 <h2 style="margin-top:36px">Try it on your own drawing</h2>
 <ol>
@@ -54,7 +55,7 @@ footer{border-top:1px solid #30363d;margin-top:48px;padding-top:20px;color:#8b94
 <p>Every training drawing is generated from a CAD solid (CadQuery / OpenCascade), so the answer key is exact. Qwen3-VL-4B was trained with GRPO on one L40S GPU, with a reward that scores each JSON field and penalises invented values. It was then tested on real machining drawings from open-hardware projects, labelled before any model saw them.</p>
 <img class="shot" src="/results.jpg" alt="Results chart: trained 4B against untrained 4B and 8B across five test sets" style="margin-top:18px">
 <p><b>Where it still falls short:</b> on a drawing style it never trained on, it only ties the 8B. Details are in <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_REAL.md">the results write-up</a>.</p>
-<h2>Tested by an engineer, on a part it never trained on</h2>
+<h2 id="user-test">Tested by an engineer, on a part it never trained on</h2>
 <p>Shresth Chaudhary, a SolidWorks-certified robotics engineer whose SRM robotics lab team finished in the national top 5 at Robocon India 2026, ran the Colab demo on his own sheet-metal enclosure. The model was trained only on milled blocks and turned shafts.</p>
 <img class="shot" src="/user_test.png" alt="Shresth's SolidWorks drawing of a sheet-metal enclosure, with dimensions" style="margin-top:14px;max-width:720px">
 <p>From a low-resolution screen capture it read <b>11 of 14 dimensions</b> correctly, and when asked for a shaft profile it answered that there was no shaft instead of inventing one. It misread small grey digits (Ø2.00 as Ø3.00) and took dimensions on the isometric view for callouts. His advice: <b>take the CAD file as input too</b>, so the geometry comes from the CAD model and the drawing supplies tolerances, material and finish. That, and reading exact text from the PDF, are next. <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/USER_TEST_1.md">Full report</a>.</p>

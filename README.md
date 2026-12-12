@@ -138,6 +138,8 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 ## What's next
 
 - [x] **A real test set labelled before any model sees it:** set 2, 113 questions from 34 drawings.
+- [ ] **Exact text from the PDF, or OCR for scans,** given to the model with the image, so small digits are copied
+  rather than read from pixels. The first user test misread `Ø2.00` as `Ø3.00` ([`USER_TEST_1.md`](USER_TEST_1.md)).
 - [ ] **Callout vs. dimension:** on set 2 every model lists 6-8 strings per sheet where the key has 3, most of them
   plain dimensions. This is now the largest error on real drawings.
 - [ ] **Real drawing habits in the generator:** ordinate dimensions, one callout per hole instead of `4X`, depth
@@ -158,6 +160,7 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 | 📋 | RFQ | quotation drawings (blocks, shafts, flanges), JSON answers with partial credit | [`RESULTS_RFQ.md`](RESULTS_RFQ.md), [`docs/DIMBENCH_RFQ.md`](docs/DIMBENCH_RFQ.md) |
 | 🏭 | real | 10 real open-hardware drawings, a second run that trains `null` for blank fields, then 34 new drawings labelled and pre-registered before any model saw them | [`RESULTS_REAL.md`](RESULTS_REAL.md) |
 | 🧪 | upstream | DimBench-RFQ added to lmms-eval as the `dimbench_rfq` task | [lmms-eval #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810) |
+| 👤 | user test | a SolidWorks-certified robotics engineer runs the public demo on his own sheet-metal drawing: 11 of 14 dimensions read, no shaft invented, small digits and isometric dimensions still wrong; his advice is to take CAD files as input | [`USER_TEST_1.md`](USER_TEST_1.md) |
 
 ## Running it
 

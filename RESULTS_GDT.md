@@ -90,9 +90,9 @@ advantages and no KL term (`beta=0.0`). `grpo.py` now prints its loss settings a
 
 ## Next
 
-1. Fix the question so the type list can't be read as keys (one sentence naming the allowed values), and pre-register
-   a rerun of the same three models and conditions before running it. These results stay as reported.
-2. Decide the second training arm (tiles or OCR) in that pre-registration.
+1. Done: the question is fixed and a rerun of the same three models and conditions is pre-registered in the
+   addendum to [`PREREG_GDT.md`](PREREG_GDT.md), which also fixes the training-arm rule. These results stay as reported.
+2. The rerun decides the second training arm (tiles or OCR).
 3. The frame generator, aimed at the symbols.
 
 Files: [`results_nist/`](results_nist/) (`summary.md`, `results.jsonl` and the 18 answer files).

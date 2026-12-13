@@ -128,3 +128,39 @@ What the literature suggests (Reddit and paper notes, 13 Dec 2026) and what is a
 The PDFs and renders stay out of git like the other real sets. `real/nist/md5.txt` lists the checksums of the 11
 PDFs and the 30 renders; `python ocr_sheets.py nist --render` rebuilds the renders from the PDFs with PyMuPDF
 byte for byte (checked on all 30), and `python ocr_sheets.py nist` reruns the OCR.
+
+## Addendum, 13 Dec 2026: rerun with a corrected question
+
+Written after the first run (results in [`RESULTS_GDT.md`](RESULTS_GDT.md), committed as `e78a400` before this
+change) and before the rerun.
+
+**Why.** The first run's question wrote the allowed types inside braces, `{"type": "position", "profile_surface",
+...}`. Both 4B models answered nearly every sheet with each type name as an extra JSON key, the longer answers hit the
+2048-token limit, and a cut-off answer scores 0. The registered comparisons were therefore confounded by how each
+model read the question. The first run's results stand as reported; this rerun is a new, separate measurement.
+
+**What changes: the `read_gdt` question text only** (`dimbench_rfq/questions.py`). It now names the five keys, gives
+the types as a plain list of values, and shows the format of one record:
+`{"type": "parallelism", "zone": null, "tol": 0.07, "modifiers": [], "datums": ["B"]}`. No frame on any NIST sheet
+has that type and value, so copying the example earns nothing. The labels, scorer, images, OCR, tiles, models,
+weights (`out/grpo4b_rfq2_merged` for run 2), 2048 tokens, greedy decoding and splits are all unchanged:
+
+```
+python eval_vllm.py --gen real --splits nist,nist+ocr,nist+tiles,nist@test,nist@test+ocr,nist@test+tiles \
+  --dir results_nist2 --model <weights> --name <name> --max-new 2048
+```
+
+**Registered tests.** O1, O2 and O3 exactly as above, on `results_nist2`, on both the 30 and the 25 test sheets.
+The headline numbers are the 25 test sheets.
+
+**Training-arm rule, made unambiguous.** The first rule ("whichever of OCR or tiles helped `base4b` more, OCR if
+neither did") did not say whether "helped" needs significance. For this rerun: the second training arm is **tiles**
+if `base4b`'s mean gain from tiles on `nist@test` is larger than its mean gain from OCR, otherwise **OCR**, whatever
+the p-values. The first run does not decide the arm.
+
+**Also reported:** answers that use a type name as a key, answers cut at the token limit, answers that repeat one
+frame, answers containing the example record, per-field accuracy on matched frames, and a side-by-side table of the
+first run and the rerun for every model and condition (descriptive only; the two runs differ in the question).
+
+**No further changes to the question after this rerun.** If format problems remain, they are reported as a result:
+they would be a reading failure the training has to fix, not a prompt to tune.

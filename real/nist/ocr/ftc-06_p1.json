@@ -1,0 +1,472 @@
+[
+{
+"text": "NIST PMl Test Models - 2014",
+"conf": 0.943,
+"box": [
+59,
+39,
+392,
+66
+]
+},
+{
+"text": "NOTES (UNLESS OTHERWISESPECIFIED):",
+"conf": 0.971,
+"box": [
+54,
+83,
+290,
+100
+]
+},
+{
+"text": "FeatureandSpecificationIndex",
+"conf": 0.996,
+"box": [
+766,
+81,
+944,
+98
+]
+},
+{
+"text": "nist_ftc_06_asme1_rd_fsi.pdf",
+"conf": 0.999,
+"box": [
+764,
+101,
+926,
+119
+]
+},
+{
+"text": "1.CAD MODEL",
+"conf": 0.952,
+"box": [
+54,
+118,
+138,
+135
+]
+},
+{
+"text": "REV.__IS REQUIRED",
+"conf": 0.952,
+"box": [
+214,
+118,
+334,
+135
+]
+},
+{
+"text": "TOCOMPLETEPRODUCTDEFINITION.",
+"conf": 0.998,
+"box": [
+71,
+136,
+284,
+153
+]
+},
+{
+"text": "2.DIRECTLY-TOLERANCEDDIMENSIONSANDBASIC",
+"conf": 0.997,
+"box": [
+54,
+173,
+348,
+188
+]
+},
+{
+"text": "DIMENSIONSDEFINEDONTHEDRAWINGTAKE",
+"conf": 0.998,
+"box": [
+71,
+191,
+332,
+204
+]
+},
+{
+"text": "PRECEDENCEOVERDIMENSIONALDATA",
+"conf": 0.998,
+"box": [
+70,
+208,
+301,
+223
+]
+},
+{
+"text": "2X CR.50 ±.02",
+"conf": 0.996,
+"box": [
+633,
+164,
+712,
+233
+]
+},
+{
+"text": "DEFINEDBYTHEMODEL.OBTAINALLOTHER",
+"conf": 0.997,
+"box": [
+71,
+226,
+327,
+241
+]
+},
+{
+"text": "DIMENSIONALDATAFROMTHEMODEL.THE",
+"conf": 0.996,
+"box": [
+71,
+244,
+321,
+257
+]
+},
+{
+"text": "24XR.125±.020",
+"conf": 0.997,
+"box": [
+650,
+184,
+737,
+257
+]
+},
+{
+"text": "MODELREPRESENTSBASICDIMENSIONALDATA",
+"conf": 0.995,
+"box": [
+71,
+262,
+344,
+277
+]
+},
+{
+"text": "(SR.500)",
+"conf": 0.995,
+"box": [
+398,
+258,
+452,
+310
+]
+},
+{
+"text": "UNLESSOTHERWISESPECIFIED",
+"conf": 0.997,
+"box": [
+72,
+281,
+254,
+294
+]
+},
+{
+"text": "2X S01.250 ±.008",
+"conf": 0.97,
+"box": [
+690,
+229,
+788,
+313
+]
+},
+{
+"text": "3.",
+"conf": 0.944,
+"box": [
+56,
+317,
+65,
+327
+]
+},
+{
+"text": "：APPLICABLESTANDARDS:",
+"conf": 0.968,
+"box": [
+62,
+315,
+218,
+330
+]
+},
+{
+"text": "S0.025DB|C",
+"conf": 0.902,
+"box": [
+693,
+239,
+804,
+337
+]
+},
+{
+"text": "ASMEY14.41-2003APPLIESTODATASET.",
+"conf": 0.99,
+"box": [
+72,
+333,
+300,
+348
+]
+},
+{
+"text": ".02|A/B/C",
+"conf": 0.892,
+"box": [
+774,
+296,
+846,
+366
+]
+},
+{
+"text": "ASMEY14.5M-1994APPLIESTODIMENSIONING",
+"conf": 0.994,
+"box": [
+72,
+352,
+332,
+365
+]
+},
+{
+"text": "01",
+"conf": 0.997,
+"box": [
+780,
+356,
+800,
+378
+]
+},
+{
+"text": "ANDTOLERANCING.",
+"conf": 0.972,
+"box": [
+72,
+370,
+183,
+383
+]
+},
+{
+"text": ".05ABC",
+"conf": 0.953,
+"box": [
+102,
+399,
+158,
+414
+]
+},
+{
+"text": "APPLIES TO ALL",
+"conf": 0.94,
+"box": [
+169,
+402,
+260,
+421
+]
+},
+{
+"text": "D",
+"conf": 0.991,
+"box": [
+782,
+411,
+789,
+422
+]
+},
+{
+"text": "UNTOLERANCEDSURFACES.",
+"conf": 0.994,
+"box": [
+71,
+422,
+232,
+437
+]
+},
+{
+"text": "5.UNITS:INCHES",
+"conf": 0.987,
+"box": [
+54,
+457,
+156,
+473
+]
+},
+{
+"text": "2X 0.562 ±.008",
+"conf": 0.983,
+"box": [
+202,
+474,
+286,
+548
+]
+},
+{
+"text": "0.015C|A|B",
+"conf": 0.819,
+"box": [
+182,
+501,
+284,
+591
+]
+},
+{
+"text": "10.40 ±.01 V.31 ±.02",
+"conf": 0.897,
+"box": [
+804,
+486,
+922,
+585
+]
+},
+{
+"text": "0.02F",
+"conf": 0.883,
+"box": [
+797,
+539,
+881,
+616
+]
+},
+{
+"text": "4XINDIVIDUALLY",
+"conf": 0.997,
+"box": [
+799,
+558,
+894,
+640
+]
+},
+{
+"text": "2X L1 0.812 ±.020 V.56 ±.02",
+"conf": 0.938,
+"box": [
+133,
+529,
+286,
+655
+]
+},
+{
+"text": "中0.025|C|A|B",
+"conf": 0.796,
+"box": [
+169,
+556,
+284,
+656
+]
+},
+{
+"text": "±.02",
+"conf": 0.994,
+"box": [
+282,
+655,
+317,
+693
+]
+},
+{
+"text": "①.025@ABC",
+"conf": 0.809,
+"box": [
+222,
+661,
+340,
+764
+]
+},
+{
+"text": "4XINDIVIDUALLY",
+"conf": 0.997,
+"box": [
+610,
+675,
+720,
+769
+]
+},
+{
+"text": "nist_ftc_06_asme1_rd",
+"conf": 0.945,
+"box": [
+960,
+785,
+976,
+948
+]
+},
+{
+"text": "4X 0.281 ±.008",
+"conf": 0.951,
+"box": [
+480,
+757,
+564,
+831
+]
+},
+{
+"text": "0.015EAB",
+"conf": 0.933,
+"box": [
+482,
+766,
+584,
+854
+]
+},
+{
+"text": "PMI Fully-Toleranced Test Case 6-View A",
+"conf": 0.927,
+"box": [
+354,
+912,
+646,
+932
+]
+},
+{
+"text": "Includes Atomic Test Cases -52, 53,72,87,88, 89",
+"conf": 0.961,
+"box": [
+327,
+935,
+673,
+956
+]
+},
+{
+"text": "Rev D",
+"conf": 0.978,
+"box": [
+912,
+944,
+949,
+963
+]
+}
+]

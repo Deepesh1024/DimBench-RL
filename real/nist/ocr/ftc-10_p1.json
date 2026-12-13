@@ -1,0 +1,462 @@
+[
+{
+"text": "NIST PMl Test Models - 2014",
+"conf": 0.936,
+"box": [
+58,
+39,
+392,
+66
+]
+},
+{
+"text": "NOTES (UNLESS OTHERWISE SPECIFIED):",
+"conf": 0.976,
+"box": [
+54,
+83,
+290,
+100
+]
+},
+{
+"text": "Feature and SpecificationIndex",
+"conf": 0.976,
+"box": [
+765,
+80,
+944,
+98
+]
+},
+{
+"text": "nist_ftc_10_asme1_rb_fsi.pdf",
+"conf": 0.999,
+"box": [
+764,
+101,
+926,
+119
+]
+},
+{
+"text": "1.CAD MODEL",
+"conf": 0.967,
+"box": [
+54,
+118,
+138,
+135
+]
+},
+{
+"text": "REV.__IS",
+"conf": 0.981,
+"box": [
+214,
+118,
+272,
+136
+]
+},
+{
+"text": "REQUIREDTOCOMPLETEPRODUCT",
+"conf": 0.998,
+"box": [
+70,
+136,
+276,
+153
+]
+},
+{
+"text": "DEFINITION.",
+"conf": 0.996,
+"box": [
+70,
+155,
+138,
+171
+]
+},
+{
+"text": "2.DIRECTLY-TOLERANCEDDIMENSIONS",
+"conf": 0.997,
+"box": [
+54,
+190,
+284,
+204
+]
+},
+{
+"text": "ANDBASICDIMENSIONSDEFINEDON",
+"conf": 0.998,
+"box": [
+72,
+208,
+283,
+223
+]
+},
+{
+"text": "&",
+"conf": 0.717,
+"box": [
+483,
+204,
+499,
+219
+]
+},
+{
+"text": "THEDRAWINGTAKEPRECEDENCE",
+"conf": 0.998,
+"box": [
+72,
+226,
+268,
+241
+]
+},
+{
+"text": "OVERDIMENSIONALDATADEFINEDBY",
+"conf": 0.996,
+"box": [
+72,
+245,
+290,
+258
+]
+},
+{
+"text": "0/1.2|A/B|C",
+"conf": 0.755,
+"box": [
+566,
+176,
+662,
+265
+]
+},
+{
+"text": "4",
+"conf": 0.714,
+"box": [
+702,
+243,
+722,
+265
+]
+},
+{
+"text": "THEMODEL.OBTAINALLOTHER",
+"conf": 0.997,
+"box": [
+72,
+263,
+256,
+276
+]
+},
+{
+"text": "ALLSURFACES",
+"conf": 0.994,
+"box": [
+568,
+204,
+660,
+285
+]
+},
+{
+"text": "DIMENSIONALDATAFROMTHEMODEL.",
+"conf": 0.988,
+"box": [
+71,
+279,
+291,
+294
+]
+},
+{
+"text": "INSIDEPOCKET",
+"conf": 0.998,
+"box": [
+570,
+225,
+660,
+303
+]
+},
+{
+"text": "THEMODELREPRESENTSBASIC",
+"conf": 0.997,
+"box": [
+71,
+298,
+256,
+312
+]
+},
+{
+"text": "8X 02.5 ±0.15 ",
+"conf": 0.951,
+"box": [
+630,
+246,
+714,
+320
+]
+},
+{
+"text": "DIMENSIONALDATAUNLESS",
+"conf": 0.997,
+"box": [
+71,
+315,
+232,
+330
+]
+},
+{
+"text": "00.75|A|B|C",
+"conf": 0.817,
+"box": [
+631,
+254,
+736,
+346
+]
+},
+{
+"text": "OTHERWISESPECIFIED",
+"conf": 0.998,
+"box": [
+71,
+332,
+205,
+347
+]
+},
+{
+"text": "3.APPLICABLESTANDARDS:",
+"conf": 0.989,
+"box": [
+54,
+368,
+218,
+383
+]
+},
+{
+"text": "ASMEY14.41-2003APPLIESTO",
+"conf": 0.998,
+"box": [
+72,
+386,
+242,
+401
+]
+},
+{
+"text": "DATASETANDMOVABLEDATUM",
+"conf": 0.996,
+"box": [
+70,
+404,
+252,
+418
+]
+},
+{
+"text": "TARGETS.",
+"conf": 0.999,
+"box": [
+71,
+421,
+128,
+437
+]
+},
+{
+"text": "ASMEY14.5M-1994APPLIESTO",
+"conf": 0.995,
+"box": [
+72,
+459,
+245,
+472
+]
+},
+{
+"text": "DIMENSIONINGANDTOLERANCING.",
+"conf": 0.987,
+"box": [
+72,
+477,
+270,
+490
+]
+},
+{
+"text": "4.>FULLDIAMETEROFEACHINDICATED",
+"conf": 0.992,
+"box": [
+54,
+512,
+278,
+525
+]
+},
+{
+"text": "HOLEMUSTINTERSECTWITHTHE",
+"conf": 0.998,
+"box": [
+70,
+528,
+263,
+543
+]
+},
+{
+"text": "CROSS-DRILLED HOLE ATITS BOTTOM.",
+"conf": 0.97,
+"box": [
+71,
+547,
+292,
+562
+]
+},
+{
+"text": "INDICATEDHOLESMUSTNOTCONTACT",
+"conf": 0.997,
+"box": [
+71,
+565,
+295,
+578
+]
+},
+{
+"text": "FARSIDEOFCROSS-DRILLEDHOLES",
+"conf": 0.998,
+"box": [
+70,
+582,
+284,
+597
+]
+},
+{
+"text": "5.",
+"conf": 0.928,
+"box": [
+54,
+617,
+64,
+632
+]
+},
+{
+"text": "1.5ABC",
+"conf": 0.994,
+"box": [
+76,
+614,
+164,
+632
+]
+},
+{
+"text": "APPLIES TO ALL",
+"conf": 0.962,
+"box": [
+170,
+616,
+260,
+633
+]
+},
+{
+"text": "UNTOLERANCEDSURFACES.",
+"conf": 0.992,
+"box": [
+72,
+635,
+232,
+651
+]
+},
+{
+"text": "6.UNITS:MILLIMETERS",
+"conf": 0.997,
+"box": [
+54,
+670,
+187,
+685
+]
+},
+{
+"text": "100.25A",
+"conf": 0.849,
+"box": [
+856,
+633,
+918,
+696
+]
+},
+{
+"text": "nist_ftc_10_asme1_rb",
+"conf": 0.963,
+"box": [
+961,
+785,
+976,
+948
+]
+},
+{
+"text": "00.65ABC",
+"conf": 0.94,
+"box": [
+452,
+735,
+551,
+823
+]
+},
+{
+"text": "PMlFully-TolerancedTestCase10-ViewA",
+"conf": 0.984,
+"box": [
+350,
+914,
+650,
+933
+]
+},
+{
+"text": "Includes Atomic Test Cases - N/A",
+"conf": 0.98,
+"box": [
+386,
+937,
+614,
+957
+]
+},
+{
+"text": "Rev B",
+"conf": 0.948,
+"box": [
+912,
+944,
+948,
+963
+]
+}
+]

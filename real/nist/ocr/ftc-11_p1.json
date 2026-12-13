@@ -1,0 +1,342 @@
+[
+{
+"text": "NIST PMl Test Models - 2014",
+"conf": 0.943,
+"box": [
+59,
+39,
+392,
+66
+]
+},
+{
+"text": "NOTES (UNLESS OTHERWISE SPECIFIED):",
+"conf": 0.963,
+"box": [
+54,
+82,
+290,
+100
+]
+},
+{
+"text": "FeatureandSpecificationIndex",
+"conf": 0.997,
+"box": [
+766,
+81,
+944,
+98
+]
+},
+{
+"text": "nist_ftc_11_asme1_rb_fsi.pdf",
+"conf": 0.997,
+"box": [
+765,
+102,
+926,
+118
+]
+},
+{
+"text": "1.CAD MODEL",
+"conf": 0.971,
+"box": [
+54,
+118,
+138,
+135
+]
+},
+{
+"text": "REV.__ IS",
+"conf": 0.942,
+"box": [
+213,
+117,
+273,
+136
+]
+},
+{
+"text": "REQUIREDTO COMPLETEPRODUCT",
+"conf": 0.983,
+"box": [
+70,
+136,
+276,
+153
+]
+},
+{
+"text": "DEFINITION.",
+"conf": 0.973,
+"box": [
+70,
+155,
+138,
+170
+]
+},
+{
+"text": "2.DIRECTLY-TOLERANCEDDIMENSIONS",
+"conf": 0.997,
+"box": [
+54,
+190,
+284,
+205
+]
+},
+{
+"text": "ANDBASICDIMENSIONSDEFINEDON",
+"conf": 0.998,
+"box": [
+72,
+208,
+283,
+223
+]
+},
+{
+"text": "THEDRAWINGTAKEPRECEDENCEOVER",
+"conf": 0.999,
+"box": [
+71,
+226,
+304,
+241
+]
+},
+{
+"text": "DIMENSIONALDATA DEFINEDBY THE",
+"conf": 0.965,
+"box": [
+70,
+243,
+280,
+259
+]
+},
+{
+"text": "MODEL.OBTAINALLOTHER",
+"conf": 0.997,
+"box": [
+70,
+262,
+231,
+277
+]
+},
+{
+"text": "DIMENSIONALDATAFROMTHEMODEL.",
+"conf": 0.989,
+"box": [
+71,
+279,
+291,
+294
+]
+},
+{
+"text": "THEMODELREPRESENTSBASIC",
+"conf": 0.997,
+"box": [
+71,
+298,
+256,
+312
+]
+},
+{
+"text": "063±0.5AVG (O.D.)",
+"conf": 0.969,
+"box": [
+496,
+218,
+604,
+309
+]
+},
+{
+"text": "DIMENSIONALDATAUNLESSOTHERWISE",
+"conf": 0.998,
+"box": [
+70,
+316,
+304,
+331
+]
+},
+{
+"text": "SPECIFIED.",
+"conf": 0.997,
+"box": [
+71,
+332,
+134,
+348
+]
+},
+{
+"text": "032 ±0.3 AVG (1.D.)",
+"conf": 0.967,
+"box": [
+498,
+279,
+605,
+370
+]
+},
+{
+"text": "0/1.2",
+"conf": 0.731,
+"box": [
+519,
+320,
+584,
+380
+]
+},
+{
+"text": "3.APPLICABLESTANDARDS:",
+"conf": 0.991,
+"box": [
+54,
+369,
+218,
+384
+]
+},
+{
+"text": "ASMEY14.41-2003APPLIESTODATASET.",
+"conf": 0.997,
+"box": [
+72,
+386,
+300,
+401
+]
+},
+{
+"text": "ASMEY14.5M-1994APPLIESTO",
+"conf": 0.99,
+"box": [
+72,
+422,
+246,
+437
+]
+},
+{
+"text": "DIMENSIONINGANDTOLERANCING.",
+"conf": 0.986,
+"box": [
+71,
+440,
+270,
+454
+]
+},
+{
+"text": "4.NON-RIGIDPART.DIRECTLY-",
+"conf": 0.992,
+"box": [
+59,
+475,
+234,
+490
+]
+},
+{
+"text": "TOLERANCEDDIMENSIONSAND",
+"conf": 0.997,
+"box": [
+71,
+493,
+252,
+508
+]
+},
+{
+"text": "TOLERANCESAPPLYINFREESTATE",
+"conf": 0.997,
+"box": [
+72,
+512,
+278,
+525
+]
+},
+{
+"text": "5.UNITS:MILLIMETERS",
+"conf": 0.997,
+"box": [
+55,
+547,
+188,
+562
+]
+},
+{
+"text": "2X R1.5 ±0.04",
+"conf": 0.979,
+"box": [
+762,
+697,
+839,
+766
+]
+},
+{
+"text": "nist_ftc_11_asme1_rb",
+"conf": 0.968,
+"box": [
+961,
+785,
+976,
+948
+]
+},
+{
+"text": "(197.9)",
+"conf": 0.967,
+"box": [
+534,
+815,
+580,
+862
+]
+},
+{
+"text": "PMlFully-TolerancedTestCase11-ViewA",
+"conf": 0.985,
+"box": [
+350,
+913,
+650,
+931
+]
+},
+{
+"text": "Includes Atomic Test Cases - 55, 100",
+"conf": 0.988,
+"box": [
+374,
+935,
+627,
+955
+]
+},
+{
+"text": "Rev B",
+"conf": 0.948,
+"box": [
+912,
+944,
+948,
+963
+]
+}
+]

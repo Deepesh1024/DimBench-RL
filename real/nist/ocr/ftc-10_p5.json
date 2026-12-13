@@ -1,0 +1,82 @@
+[
+{
+"text": "NIST PMl Test Models - 2014",
+"conf": 0.944,
+"box": [
+59,
+39,
+392,
+66
+]
+},
+{
+"text": "4X07±0.25",
+"conf": 0.99,
+"box": [
+391,
+324,
+474,
+343
+]
+},
+{
+"text": "QOMABC",
+"conf": 0.828,
+"box": [
+420,
+349,
+519,
+372
+]
+},
+{
+"text": "0.1",
+"conf": 1.0,
+"box": [
+425,
+377,
+450,
+400
+]
+},
+{
+"text": "nist_ftc_10_asme1_rb",
+"conf": 1.0,
+"box": [
+961,
+785,
+976,
+946
+]
+},
+{
+"text": "PMI Fully-Toleranced Test Case 10 - View E",
+"conf": 0.953,
+"box": [
+350,
+911,
+652,
+933
+]
+},
+{
+"text": "Includes Atomic Test Cases - 63, 91",
+"conf": 0.983,
+"box": [
+378,
+935,
+622,
+955
+]
+},
+{
+"text": "RevB",
+"conf": 0.999,
+"box": [
+911,
+943,
+950,
+964
+]
+}
+]

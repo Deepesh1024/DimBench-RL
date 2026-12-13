@@ -27,9 +27,20 @@ def maker(gen="v1"):
     return make
 
 
-def dataset(split, n, gen="v1"):
+def real_items(name, k):
+    """k items cycled from a real set split, e.g. "nist@train" (dimbench_rfq.real), for mixing into training."""
+    from dimbench_rfq.real import count, make
+    m = count(name)
+    return [make(name, i % m) for i in range(k)]
+
+
+def dataset(split, n, gen="v1", real=None, real_frac=0.0):
+    """n generated items; with real="nist@train", real sheets are added so they make up real_frac of the dataset
+    (cycled, so a handful of sheets is repeated). The real items keep their own scorer."""
     mk = maker(gen)
     ex = [mk(split, i) for i in range(n)]
+    if real and real_frac > 0:
+        ex += real_items(real, round(n * real_frac / (1 - real_frac)))
     cols = {"prompt": [[{"role": "user", "content": e["question"]}] for e in ex],
             "images": [[e["image"]] for e in ex],
             "answer": [e["answer"] for e in ex],

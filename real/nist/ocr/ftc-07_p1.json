@@ -1,0 +1,602 @@
+[
+{
+"text": "NIST PMl Test Models-2014",
+"conf": 0.925,
+"box": [
+52,
+52,
+384,
+77
+]
+},
+{
+"text": "NOTES (UNLESSOTHERWISESPECIFIED):",
+"conf": 0.982,
+"box": [
+46,
+94,
+282,
+111
+]
+},
+{
+"text": "Feature andSpecificationIndex",
+"conf": 0.988,
+"box": [
+757,
+92,
+937,
+109
+]
+},
+{
+"text": "nist_ftc_07_asme1_rd_fsi.pdf",
+"conf": 0.999,
+"box": [
+757,
+112,
+918,
+129
+]
+},
+{
+"text": "1.CADMODEL",
+"conf": 0.987,
+"box": [
+46,
+131,
+131,
+146
+]
+},
+{
+"text": "REV._",
+"conf": 0.936,
+"box": [
+206,
+130,
+252,
+146
+]
+},
+{
+"text": "IS REQUIRED",
+"conf": 0.976,
+"box": [
+251,
+131,
+328,
+146
+]
+},
+{
+"text": "TOCOMPLETEPRODUCTDEFINITION.",
+"conf": 0.996,
+"box": [
+64,
+149,
+276,
+163
+]
+},
+{
+"text": "000",
+"conf": 0.906,
+"box": [
+494,
+155,
+522,
+182
+]
+},
+{
+"text": "2.DIRECTLY-TOLERANCEDDIMENSIONSAND",
+"conf": 0.997,
+"box": [
+46,
+184,
+304,
+199
+]
+},
+{
+"text": "Q.250",
+"conf": 0.849,
+"box": [
+448,
+167,
+492,
+211
+]
+},
+{
+"text": "BASICDIMENSIONSDEFINEDONTHE",
+"conf": 0.998,
+"box": [
+63,
+202,
+272,
+215
+]
+},
+{
+"text": "+.003",
+"conf": 0.999,
+"box": [
+636,
+174,
+674,
+215
+]
+},
+{
+"text": "√.30 ±.02",
+"conf": 0.869,
+"box": [
+466,
+167,
+530,
+224
+]
+},
+{
+"text": "DRAWINGTAKEPRECEDENCEOVER",
+"conf": 0.998,
+"box": [
+63,
+220,
+270,
+235
+]
+},
+{
+"text": "18.020@",
+"conf": 0.831,
+"box": [
+494,
+175,
+558,
+231
+]
+},
+{
+"text": "DIMENSIONALDATADEFINEDBYTHEMODEL",
+"conf": 0.997,
+"box": [
+63,
+237,
+318,
+253
+]
+},
+{
+"text": "4X 0.250 -.001",
+"conf": 0.897,
+"box": [
+582,
+188,
+672,
+263
+]
+},
+{
+"text": "OBTAINALLOTHERDIMENSIONALDATAFROM",
+"conf": 0.996,
+"box": [
+64,
+257,
+325,
+270
+]
+},
+{
+"text": "THEMODEL.THEMODELREPRESENTSBASIC",
+"conf": 0.996,
+"box": [
+64,
+274,
+324,
+287
+]
+},
+{
+"text": "T.30 ±.02",
+"conf": 0.925,
+"box": [
+584,
+232,
+644,
+287
+]
+},
+{
+"text": "DIMENSIONALDATAUNLESSOTHERWISE",
+"conf": 0.998,
+"box": [
+63,
+291,
+298,
+306
+]
+},
+{
+"text": "0.023.150DBC",
+"conf": 0.96,
+"box": [
+584,
+186,
+740,
+316
+]
+},
+{
+"text": "SPECIFIED.",
+"conf": 0.992,
+"box": [
+62,
+309,
+126,
+323
+]
+},
+{
+"text": ".003",
+"conf": 0.976,
+"box": [
+353,
+292,
+383,
+319
+]
+},
+{
+"text": ".000",
+"conf": 0.906,
+"box": [
+360,
+300,
+392,
+331
+]
+},
+{
+"text": "F1.2",
+"conf": 0.999,
+"box": [
+647,
+288,
+688,
+329
+]
+},
+{
+"text": ".015",
+"conf": 0.997,
+"box": [
+722,
+294,
+761,
+333
+]
+},
+{
+"text": "3.APPLICABLESTANDARDS:",
+"conf": 0.99,
+"box": [
+46,
+345,
+210,
+358
+]
+},
+{
+"text": "2X0:250",
+"conf": 0.847,
+"box": [
+296,
+314,
+360,
+375
+]
+},
+{
+"text": "2 SURFACES",
+"conf": 0.97,
+"box": [
+720,
+298,
+805,
+370
+]
+},
+{
+"text": "ASMEY14.41-2003APPLIESTO",
+"conf": 0.998,
+"box": [
+64,
+363,
+235,
+378
+]
+},
+{
+"text": "√.30 ±.02",
+"conf": 0.869,
+"box": [
+315,
+329,
+379,
+387
+]
+},
+{
+"text": "DATASET.",
+"conf": 0.998,
+"box": [
+62,
+379,
+118,
+395
+]
+},
+{
+"text": "Q.023@",
+"conf": 0.837,
+"box": [
+349,
+334,
+409,
+389
+]
+},
+{
+"text": "A/F1.1 AND F1.2",
+"conf": 0.896,
+"box": [
+700,
+314,
+812,
+403
+]
+},
+{
+"text": ".003",
+"conf": 0.936,
+"box": [
+825,
+371,
+854,
+399
+]
+},
+{
+"text": "ASMEY14.5M-1994APPLIESTO",
+"conf": 0.998,
+"box": [
+62,
+397,
+238,
+413
+]
+},
+{
+"text": ".000",
+"conf": 0.992,
+"box": [
+832,
+382,
+862,
+410
+]
+},
+{
+"text": "F1.1",
+"conf": 0.998,
+"box": [
+749,
+383,
+786,
+417
+]
+},
+{
+"text": "DIMENSIONINGANDTOLERANCING",
+"conf": 0.998,
+"box": [
+63,
+416,
+263,
+431
+]
+},
+{
+"text": ".250",
+"conf": 0.848,
+"box": [
+785,
+395,
+828,
+438
+]
+},
+{
+"text": "Q.015?.425A",
+"conf": 0.875,
+"box": [
+832,
+373,
+932,
+458
+]
+},
+{
+"text": ".06ABC",
+"conf": 0.956,
+"box": [
+70,
+448,
+158,
+466
+]
+},
+{
+"text": "APPLIES TO ALL",
+"conf": 0.971,
+"box": [
+162,
+449,
+254,
+466
+]
+},
+{
+"text": "Q",
+"conf": 0.759,
+"box": [
+879,
+458,
+890,
+469
+]
+},
+{
+"text": "UNTOLERANCEDSURFACES.",
+"conf": 0.977,
+"box": [
+64,
+470,
+225,
+483
+]
+},
+{
+"text": "5.FEATURESIDENTIFIEDASSTATISTICALLY",
+"conf": 0.996,
+"box": [
+46,
+505,
+298,
+519
+]
+},
+{
+"text": "TOLERANCED<ST>SHALL BE PRODUCED",
+"conf": 0.978,
+"box": [
+62,
+523,
+295,
+542
+]
+},
+{
+"text": "WITH STATISTICALPROCESSCONTROLS",
+"conf": 0.981,
+"box": [
+64,
+545,
+295,
+560
+]
+},
+{
+"text": "ORTOTHEMORERESTRICTIVE",
+"conf": 0.996,
+"box": [
+64,
+564,
+242,
+577
+]
+},
+{
+"text": "ARITHMETICLIMITSSPECIFIED.DETAILED",
+"conf": 0.996,
+"box": [
+63,
+580,
+303,
+595
+]
+},
+{
+"text": "PROCESSPLANNEEDEDTOCOMPLETELY",
+"conf": 0.998,
+"box": [
+62,
+598,
+302,
+613
+]
+},
+{
+"text": "DEFINESTATISTICALPARAMETERSAND",
+"conf": 0.996,
+"box": [
+62,
+615,
+290,
+631
+]
+},
+{
+"text": "REQUIREMENTS.",
+"conf": 0.997,
+"box": [
+62,
+634,
+158,
+649
+]
+},
+{
+"text": "6.UNITS:INCHES",
+"conf": 0.997,
+"box": [
+46,
+669,
+147,
+684
+]
+},
+{
+"text": "nist_ftc_07_asme1_rd",
+"conf": 1.0,
+"box": [
+953,
+796,
+968,
+960
+]
+},
+{
+"text": "PMI Fully-Toleranced Test Case 7 -View A",
+"conf": 0.938,
+"box": [
+346,
+923,
+638,
+943
+]
+},
+{
+"text": "Includes Atomic Test Cases - 84, 85",
+"conf": 0.982,
+"box": [
+370,
+947,
+615,
+966
+]
+},
+{
+"text": "Rev D",
+"conf": 0.983,
+"box": [
+903,
+955,
+941,
+973
+]
+}
+]

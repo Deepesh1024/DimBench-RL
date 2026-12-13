@@ -1,0 +1,392 @@
+[
+{
+"text": "NIST PMI Test Models -2012",
+"conf": 0.921,
+"box": [
+58,
+39,
+392,
+66
+]
+},
+{
+"text": "Test Model 2",
+"conf": 0.977,
+"box": [
+57,
+84,
+158,
+105
+]
+},
+{
+"text": "NOTES (UNLESS OTHERWISE SPECIFIED):",
+"conf": 0.976,
+"box": [
+65,
+127,
+288,
+145
+]
+},
+{
+"text": "OBTAINDIMENSIONSFORALL",
+"conf": 0.998,
+"box": [
+90,
+163,
+247,
+176
+]
+},
+{
+"text": "B3",
+"conf": 0.995,
+"box": [
+636,
+162,
+658,
+188
+]
+},
+{
+"text": "UNDIMENSIONEDFEATURESFROMTHE",
+"conf": 0.997,
+"box": [
+90,
+180,
+300,
+193
+]
+},
+{
+"text": "MODEL.ALLDIMENSIONSOBTAINED",
+"conf": 0.997,
+"box": [
+90,
+197,
+284,
+210
+]
+},
+{
+"text": "FROMTHEMODELAREBASICUNLESS",
+"conf": 0.997,
+"box": [
+90,
+213,
+292,
+226
+]
+},
+{
+"text": "OTHERWISESPECIFIED",
+"conf": 0.997,
+"box": [
+89,
+228,
+216,
+243
+]
+},
+{
+"text": "ASMEY14.41-2003APPLIESTO",
+"conf": 0.998,
+"box": [
+90,
+263,
+250,
+277
+]
+},
+{
+"text": "DATASET.",
+"conf": 0.999,
+"box": [
+90,
+279,
+142,
+294
+]
+},
+{
+"text": "B4",
+"conf": 0.987,
+"box": [
+874,
+305,
+884,
+316
+]
+},
+{
+"text": "3",
+"conf": 0.994,
+"box": [
+68,
+314,
+74,
+323
+]
+},
+{
+"text": "ASMEY14.5M-1994APPLIESTO",
+"conf": 0.996,
+"box": [
+90,
+313,
+254,
+326
+]
+},
+{
+"text": "DIMENSIONINGANDTOLERANCING",
+"conf": 0.998,
+"box": [
+90,
+330,
+276,
+343
+]
+},
+{
+"text": "B",
+"conf": 0.998,
+"box": [
+336,
+360,
+346,
+371
+]
+},
+{
+"text": "A3",
+"conf": 0.999,
+"box": [
+891,
+365,
+909,
+386
+]
+},
+{
+"text": "- These notes shall be placed",
+"conf": 0.948,
+"box": [
+110,
+451,
+278,
+474
+]
+},
+{
+"text": "onastaticannotationplane",
+"conf": 0.999,
+"box": [
+119,
+475,
+274,
+492
+]
+},
+{
+"text": "B2",
+"conf": 0.992,
+"box": [
+547,
+482,
+560,
+499
+]
+},
+{
+"text": "(the plane does not rotate",
+"conf": 0.97,
+"box": [
+119,
+493,
+264,
+511
+]
+},
+{
+"text": "with the model).",
+"conf": 0.962,
+"box": [
+118,
+513,
+210,
+532
+]
+},
+{
+"text": "0",
+"conf": 0.662,
+"box": [
+551,
+530,
+557,
+539
+]
+},
+{
+"text": "The intent of ATC50 is to",
+"conf": 0.947,
+"box": [
+118,
+551,
+260,
+571
+]
+},
+{
+"text": "test systems' support for",
+"conf": 0.971,
+"box": [
+119,
+574,
+257,
+591
+]
+},
+{
+"text": "static annotation planes.",
+"conf": 0.986,
+"box": [
+119,
+593,
+256,
+610
+]
+},
+{
+"text": "2双81品古.15",
+"conf": 0.74,
+"box": [
+380,
+589,
+460,
+660
+]
+},
+{
+"text": "中d1.5@ABC",
+"conf": 0.803,
+"box": [
+381,
+612,
+488,
+705
+]
+},
+{
+"text": "Including afeaturecontrol",
+"conf": 0.98,
+"box": [
+119,
+631,
+266,
+649
+]
+},
+{
+"text": "frame in a general note will",
+"conf": 0.969,
+"box": [
+118,
+651,
+272,
+670
+]
+},
+{
+"text": "be a test case in the next",
+"conf": 0.988,
+"box": [
+118,
+671,
+262,
+689
+]
+},
+{
+"text": "round of testing.",
+"conf": 0.993,
+"box": [
+118,
+689,
+212,
+710
+]
+},
+{
+"text": "2X 852 ±0.15",
+"conf": 0.906,
+"box": [
+695,
+763,
+772,
+832
+]
+},
+{
+"text": "0.25ABC",
+"conf": 0.991,
+"box": [
+782,
+773,
+860,
+844
+]
+},
+{
+"text": "nist_ctc_02_asme1_rc",
+"conf": 0.999,
+"box": [
+960,
+781,
+976,
+948
+]
+},
+{
+"text": "dOABC",
+"conf": 0.873,
+"box": [
+696,
+787,
+796,
+874
+]
+},
+{
+"text": "PMl Complex Test Case 2-View 1 (of 3)",
+"conf": 0.935,
+"box": [
+362,
+912,
+638,
+933
+]
+},
+{
+"text": "Includes Atomic Test Cases -28, 29,43,47,50",
+"conf": 0.973,
+"box": [
+340,
+935,
+661,
+956
+]
+},
+{
+"text": "Rev C",
+"conf": 0.989,
+"box": [
+911,
+943,
+950,
+964
+]
+}
+]

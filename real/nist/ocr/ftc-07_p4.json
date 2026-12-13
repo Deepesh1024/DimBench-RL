@@ -1,0 +1,132 @@
+[
+{
+"text": "NIST PMl Test Models - 2014",
+"conf": 0.926,
+"box": [
+60,
+33,
+392,
+60
+]
+},
+{
+"text": "R.012-.022",
+"conf": 1.0,
+"box": [
+320,
+175,
+398,
+244
+]
+},
+{
+"text": "INNERANDOUTERRADII",
+"conf": 0.966,
+"box": [
+320,
+135,
+476,
+266
+]
+},
+{
+"text": "OF ENTIRE GROOVE",
+"conf": 0.98,
+"box": [
+323,
+177,
+450,
+284
+]
+},
+{
+"text": "030/AB|C",
+"conf": 0.866,
+"box": [
+451,
+215,
+534,
+289
+]
+},
+{
+"text": "005ABC",
+"conf": 0.993,
+"box": [
+452,
+237,
+535,
+314
+]
+},
+{
+"text": "INNERANDOUTERWALL",
+"conf": 0.991,
+"box": [
+423,
+230,
+580,
+362
+]
+},
+{
+"text": "OFENTIREGROOVE",
+"conf": 0.993,
+"box": [
+425,
+273,
+553,
+379
+]
+},
+{
+"text": "1.006/A/B|C",
+"conf": 0.773,
+"box": [
+497,
+335,
+607,
+434
+]
+},
+{
+"text": "nist_ftc_07_asme1_rd",
+"conf": 0.989,
+"box": [
+962,
+778,
+977,
+942
+]
+},
+{
+"text": "PMI Fully-Toleranced Test Case 7-View D",
+"conf": 0.961,
+"box": [
+355,
+907,
+648,
+927
+]
+},
+{
+"text": "No Atomic Test Cases Included in This View",
+"conf": 0.976,
+"box": [
+352,
+931,
+651,
+951
+]
+},
+{
+"text": "Rev D",
+"conf": 0.962,
+"box": [
+912,
+937,
+950,
+957
+]
+}
+]

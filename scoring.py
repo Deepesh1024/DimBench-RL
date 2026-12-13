@@ -159,7 +159,70 @@ def score_envelope(pred, gt):
     return max(score_fields(pred, gt), score_fields(pred, dict(gt, length=gt["width"], width=gt["length"])))
 
 
-SCORERS = {"fields": score_fields, "records": score_records, "multiset": score_multiset, "envelope": score_envelope}
+_GDT_TYPE = {"surface_profile": "profile_surface", "profile_of_a_surface": "profile_surface", "profile": "profile_surface",
+             "line_profile": "profile_line", "profile_of_a_line": "profile_line", "concentricity": "coaxiality",
+             "runout": "circular_runout", "circularity": "roundness", "perpendicular": "perpendicularity",
+             "parallel": "parallelism", "true_position": "position"}
+
+
+def _gdt_type(s):
+    s = re.sub(r"[\s-]+", "_", str(s).strip().lower()).replace("_tolerance", "")
+    return _GDT_TYPE.get(s, s)
+
+
+def _gdt_tol(v):
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    m = re.search(r"\d*\.\d+|\d+", str(v)) if v is not None else None
+    return float(m.group()) if m else None
+
+
+def _gdt_list(v, datum=False):
+    if v is None:
+        return []
+    if not isinstance(v, list):
+        v = [v]
+    out = []
+    for x in v:
+        s = re.sub(r"\s+", "", str(x).upper()).replace("Ⓜ", "(M)").replace("Ⓛ", "(L)").replace("Ⓟ", "(P)").replace("Ⓕ", "(F)").replace("Ⓣ", "(T)").replace("Ⓤ", "(U)")
+        out.append(s if datum else s.strip("()"))
+    return out if datum else sorted(out)
+
+
+def _gdt_one(p, g):
+    """Share of the five fields right: type, zone, tolerance value (exact), modifiers (any order), datums (in order)."""
+    if not isinstance(p, dict):
+        return 0.0
+    p = {str(k).strip().lower(): v for k, v in p.items()}
+    pt, gt_ = _gdt_tol(p.get("tol")), g["tol"]
+    zone = None if _is_null(p.get("zone")) else str(p["zone"]).strip().lower()
+    zone = {"diameter": "dia", "ø": "dia", "spherical": "sph"}.get(zone, zone)
+    return (int(_gdt_type(p.get("type", "")) == g["type"]) + int(zone == g["zone"])
+            + int(pt is not None and abs(pt - gt_) < 1e-9) + int(_gdt_list(p.get("modifiers")) == sorted(g["modifiers"]))
+            + int(_gdt_list(p.get("datums"), True) == _gdt_list(g["datums"], True))) / 5
+
+
+def score_gdt(pred, gt):
+    """Feature control frames matched one to one (greedy on field share); missing and extra frames score 0."""
+    if isinstance(pred, dict) and len(pred) == 1 and isinstance(next(iter(pred.values())), list):
+        pred = next(iter(pred.values()))  # {"frames": [...]}
+    if not isinstance(pred, list):
+        return 0.0
+    if not gt and not pred:
+        return 1.0
+    pairs = sorted(((_gdt_one(p, g), i, j) for i, g in enumerate(gt) for j, p in enumerate(pred)), reverse=True)
+    used_g, used_p, total = set(), set(), 0.0
+    for sc, i, j in pairs:
+        if i not in used_g and j not in used_p:
+            used_g.add(i), used_p.add(j)
+            total += sc
+    return total / max(len(gt), len(pred))
+
+
+SCORERS = {"fields": score_fields, "records": score_records, "multiset": score_multiset, "envelope": score_envelope,
+           "gdt": score_gdt}
 
 
 def score(text, answer, scorer, ignore=()):

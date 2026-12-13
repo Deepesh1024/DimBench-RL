@@ -1,0 +1,612 @@
+[
+{
+"text": "NIST PMI Test Models - 2012",
+"conf": 0.96,
+"box": [
+58,
+38,
+392,
+67
+]
+},
+{
+"text": "Test Model 2",
+"conf": 0.977,
+"box": [
+57,
+84,
+158,
+105
+]
+},
+{
+"text": "O0.8GHOJO",
+"conf": 0.806,
+"box": [
+416,
+102,
+529,
+200
+]
+},
+{
+"text": "0.8|GHJO",
+"conf": 0.859,
+"box": [
+628,
+105,
+732,
+197
+]
+},
+{
+"text": "0.8GHOJ",
+"conf": 0.868,
+"box": [
+776,
+100,
+882,
+192
+]
+},
+{
+"text": "0.8GHJ",
+"conf": 0.965,
+"box": [
+794,
+144,
+885,
+225
+]
+},
+{
+"text": "022±0.1",
+"conf": 0.998,
+"box": [
+814,
+208,
+866,
+255
+]
+},
+{
+"text": "Φ00. 15G|H",
+"conf": 0.786,
+"box": [
+814,
+186,
+916,
+278
+]
+},
+{
+"text": "Optional:",
+"conf": 1.0,
+"box": [
+66,
+304,
+119,
+322
+]
+},
+{
+"text": "O",
+"conf": 0.509,
+"box": [
+676,
+314,
+680,
+321
+]
+},
+{
+"text": "The geometric tolerances",
+"conf": 0.966,
+"box": [
+66,
+324,
+210,
+342
+]
+},
+{
+"text": "Q0.1",
+"conf": 0.637,
+"box": [
+818,
+330,
+866,
+376
+]
+},
+{
+"text": "applied to datum features D, E,",
+"conf": 0.984,
+"box": [
+66,
+343,
+240,
+362
+]
+},
+{
+"text": "F, G, H, and J are not required",
+"conf": 0.977,
+"box": [
+65,
+364,
+238,
+382
+]
+},
+{
+"text": "4 COPLANAR",
+"conf": 0.938,
+"box": [
+828,
+362,
+908,
+431
+]
+},
+{
+"text": "GSURFACES",
+"conf": 0.965,
+"box": [
+814,
+370,
+900,
+445
+]
+},
+{
+"text": "for the test case.However, the",
+"conf": 0.957,
+"box": [
+66,
+384,
+242,
+400
+]
+},
+{
+"text": "geometric tolerances applied to",
+"conf": 0.976,
+"box": [
+66,
+403,
+242,
+421
+]
+},
+{
+"text": "012±0.05",
+"conf": 0.998,
+"box": [
+296,
+371,
+356,
+425
+]
+},
+{
+"text": "datum features E,F,H, and J",
+"conf": 0.929,
+"box": [
+66,
+423,
+234,
+440
+]
+},
+{
+"text": "Q",
+"conf": 0.891,
+"box": [
+531,
+424,
+538,
+432
+]
+},
+{
+"text": "0.5DEF",
+"conf": 0.938,
+"box": [
+602,
+349,
+718,
+450
+]
+},
+{
+"text": "help to legitimize the modifiers",
+"conf": 0.992,
+"box": [
+66,
+442,
+238,
+462
+]
+},
+{
+"text": "00.05/DE",
+"conf": 0.813,
+"box": [
+280,
+380,
+370,
+462
+]
+},
+{
+"text": "0",
+"conf": 0.696,
+"box": [
+406,
+448,
+413,
+458
+]
+},
+{
+"text": "appliedtothedatumfeature",
+"conf": 0.999,
+"box": [
+68,
+463,
+225,
+481
+]
+},
+{
+"text": "references in the geometric",
+"conf": 0.959,
+"box": [
+66,
+483,
+220,
+500
+]
+},
+{
+"text": "0",
+"conf": 0.727,
+"box": [
+405,
+484,
+414,
+495
+]
+},
+{
+"text": "tolerances related to D|E|F and",
+"conf": 0.958,
+"box": [
+66,
+502,
+242,
+521
+]
+},
+{
+"text": "G|H|J.The tolerances are",
+"conf": 0.958,
+"box": [
+67,
+522,
+216,
+539
+]
+},
+{
+"text": "022±0.1",
+"conf": 0.909,
+"box": [
+308,
+498,
+358,
+547
+]
+},
+{
+"text": "l0.5DEOX",
+"conf": 0.754,
+"box": [
+577,
+462,
+680,
+554
+]
+},
+{
+"text": "mainly important in calculating",
+"conf": 0.999,
+"box": [
+66,
+541,
+236,
+560
+]
+},
+{
+"text": "0",
+"conf": 0.612,
+"box": [
+716,
+545,
+724,
+559
+]
+},
+{
+"text": "0.05",
+"conf": 0.995,
+"box": [
+780,
+543,
+838,
+599
+]
+},
+{
+"text": "the MMC virtual condition or",
+"conf": 0.943,
+"box": [
+66,
+561,
+226,
+579
+]
+},
+{
+"text": "L00.10G",
+"conf": 0.781,
+"box": [
+295,
+506,
+374,
+578
+]
+},
+{
+"text": "LMCvirtual condition of the",
+"conf": 0.965,
+"box": [
+65,
+582,
+220,
+598
+]
+},
+{
+"text": "H",
+"conf": 0.988,
+"box": [
+328,
+577,
+340,
+598
+]
+},
+{
+"text": "datumfeaturesimulatorsforE,",
+"conf": 0.997,
+"box": [
+66,
+601,
+240,
+618
+]
+},
+{
+"text": "D",
+"conf": 0.982,
+"box": [
+806,
+609,
+816,
+624
+]
+},
+{
+"text": "F, H, and J. The geometric",
+"conf": 0.963,
+"box": [
+65,
+620,
+220,
+638
+]
+},
+{
+"text": "tolerances specified at LMC for",
+"conf": 0.975,
+"box": [
+66,
+640,
+242,
+659
+]
+},
+{
+"text": "datumfeaturesH and J are",
+"conf": 0.967,
+"box": [
+66,
+660,
+221,
+678
+]
+},
+{
+"text": "particularly important, as they",
+"conf": 0.996,
+"box": [
+65,
+678,
+232,
+699
+]
+},
+{
+"text": "X0.5D|E/F",
+"conf": 0.782,
+"box": [
+602,
+629,
+685,
+705
+]
+},
+{
+"text": "alsomake it easier to",
+"conf": 0.949,
+"box": [
+66,
+699,
+187,
+716
+]
+},
+{
+"text": "0",
+"conf": 0.501,
+"box": [
+556,
+708,
+562,
+718
+]
+},
+{
+"text": "understand the LMCvirtual",
+"conf": 0.963,
+"box": [
+66,
+719,
+220,
+735
+]
+},
+{
+"text": "0.SDEF",
+"conf": 0.828,
+"box": [
+611,
+668,
+684,
+737
+]
+},
+{
+"text": "condition of the datum features,",
+"conf": 0.966,
+"box": [
+66,
+738,
+244,
+757
+]
+},
+{
+"text": "012 ±0.05",
+"conf": 0.959,
+"box": [
+751,
+708,
+812,
+767
+]
+},
+{
+"text": "as a geometric tolerance",
+"conf": 0.979,
+"box": [
+65,
+757,
+207,
+778
+]
+},
+{
+"text": "00.05D",
+"conf": 0.873,
+"box": [
+756,
+715,
+832,
+783
+]
+},
+{
+"text": "specified at LMC changes Rule",
+"conf": 0.975,
+"box": [
+66,
+778,
+242,
+797
+]
+},
+{
+"text": "nist_ctc_02_asme1_rc",
+"conf": 0.999,
+"box": [
+960,
+781,
+976,
+948
+]
+},
+{
+"text": "#1 to require perfect form at",
+"conf": 0.994,
+"box": [
+66,
+799,
+225,
+816
+]
+},
+{
+"text": "LMC instead of MMC.",
+"conf": 0.948,
+"box": [
+65,
+817,
+188,
+836
+]
+},
+{
+"text": "PMI Complex Test Case 2-View 3 (of 3)",
+"conf": 0.923,
+"box": [
+362,
+912,
+638,
+933
+]
+},
+{
+"text": "Includes Atomic Test Cases -34, 35",
+"conf": 0.983,
+"box": [
+378,
+936,
+623,
+955
+]
+},
+{
+"text": "Rev C",
+"conf": 0.989,
+"box": [
+911,
+943,
+950,
+964
+]
+}
+]

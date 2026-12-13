@@ -30,15 +30,16 @@ def main():
     a.add_argument("--dir", default="results_rfq")
     a.add_argument("--a", required=True); a.add_argument("--b", required=True)
     a.add_argument("--split", default="test"); a.add_argument("--perms", type=int, default=100_000)
+    a.add_argument("--split-b", help="B's split when it differs from A's, e.g. --split nist+ocr --split-b nist")
     c = a.parse_args()
-    A, B = load(c.dir, c.a, c.split), load(c.dir, c.b, c.split)
+    A, B = load(c.dir, c.a, c.split), load(c.dir, c.b, c.split_b or c.split)
     assert len(A) == len(B) and all(x["answer"] == y["answer"] for x, y in zip(A, B)), "runs are not on the same items"
     n = len(A)
     diff = [x["score"] - y["score"] for x, y in zip(A, B)]
     ma, mb = sum(x["score"] for x in A) / n, sum(y["score"] for y in B) / n
     p = sign_flip(diff, c.perms)
     only_a, only_b, pm = mcnemar([x["ok"] for x in A], [y["ok"] for y in B])
-    print(f"{c.split}: {c.a} vs {c.b}, n={n}")
+    print(f"{c.split}: {c.a} vs {c.b}" + (f" on {c.split_b}" if c.split_b else "") + f", n={n}")
     print(f"  mean score  {ma:.1%} vs {mb:.1%}  diff {ma - mb:+.1%}  sign-flip p = {p:.2g}")
     print(f"  exact       {sum(x['ok'] for x in A) / n:.1%} vs {sum(y['ok'] for y in B) / n:.1%}  "
           f"(only {c.a}: {only_a}, only {c.b}: {only_b})  McNemar p = {pm:.2g}")

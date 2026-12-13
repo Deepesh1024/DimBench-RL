@@ -1,0 +1,412 @@
+[
+{
+"text": "NIST PMl Test Models - 2014",
+"conf": 0.945,
+"box": [
+59,
+39,
+392,
+66
+]
+},
+{
+"text": "NOTES (UNLESSOTHERWISESPECIFIED):",
+"conf": 0.983,
+"box": [
+54,
+83,
+290,
+100
+]
+},
+{
+"text": "FeatureandSpecificationIndex",
+"conf": 0.997,
+"box": [
+766,
+81,
+944,
+98
+]
+},
+{
+"text": "nist_ftc_09_asme1_rd_fsi.pdf",
+"conf": 0.999,
+"box": [
+765,
+102,
+926,
+118
+]
+},
+{
+"text": "1.CAD MODEL",
+"conf": 0.948,
+"box": [
+54,
+118,
+138,
+135
+]
+},
+{
+"text": "REV.__IS REQUIREDTO",
+"conf": 0.976,
+"box": [
+214,
+118,
+354,
+135
+]
+},
+{
+"text": "COMPLETEPRODUCTDEFINITION.",
+"conf": 0.996,
+"box": [
+71,
+136,
+264,
+153
+]
+},
+{
+"text": "2.DIRECTLY-TOLERANCEDDIMENSIONSANDBASIC",
+"conf": 0.993,
+"box": [
+54,
+173,
+348,
+188
+]
+},
+{
+"text": "DIMENSIONSDEFINEDONTHEDRAWINGTAKE",
+"conf": 0.997,
+"box": [
+71,
+191,
+332,
+204
+]
+},
+{
+"text": "PRECEDENCEOVERDIMENSIONALDATADEFINEDBY",
+"conf": 0.997,
+"box": [
+70,
+208,
+372,
+223
+]
+},
+{
+"text": "THEMODEL.OBTAINALLOTHERDIMENSIONALDATA",
+"conf": 0.996,
+"box": [
+72,
+226,
+370,
+241
+]
+},
+{
+"text": "FROMTHEMODEL.THEMODELREPRESENTSBASIC",
+"conf": 0.996,
+"box": [
+71,
+245,
+367,
+258
+]
+},
+{
+"text": "DIMENSIONALDATAUNLESSOTHERWISESPECIFIED",
+"conf": 0.997,
+"box": [
+72,
+263,
+368,
+276
+]
+},
+{
+"text": "3.APPLICABLESTANDARDS:",
+"conf": 0.993,
+"box": [
+54,
+298,
+219,
+312
+]
+},
+{
+"text": "2X 0.234 ±.008",
+"conf": 0.985,
+"box": [
+636,
+242,
+722,
+318
+]
+},
+{
+"text": "ASMEY14.41-2003APPLIESTODATASET.",
+"conf": 0.996,
+"box": [
+72,
+315,
+300,
+330
+]
+},
+{
+"text": "260A",
+"conf": 0.997,
+"box": [
+543,
+294,
+581,
+328
+]
+},
+{
+"text": "0.016|A/B|C",
+"conf": 0.773,
+"box": [
+640,
+238,
+756,
+340
+]
+},
+{
+"text": "ASMEY14.5M-1994APPLIESTODIMENSIONINGAND",
+"conf": 0.997,
+"box": [
+72,
+333,
+360,
+348
+]
+},
+{
+"text": "0.050",
+"conf": 0.838,
+"box": [
+482,
+309,
+525,
+352
+]
+},
+{
+"text": "TOLERANCING.",
+"conf": 0.999,
+"box": [
+70,
+349,
+157,
+367
+]
+},
+{
+"text": "8.010@",
+"conf": 0.841,
+"box": [
+497,
+313,
+554,
+362
+]
+},
+{
+"text": "4.DIMENSIONANDTOLERANCE",
+"conf": 0.998,
+"box": [
+54,
+386,
+236,
+401
+]
+},
+{
+"text": "VALUESSHOWNINSQUAREBRACKETS",
+"conf": 0.997,
+"box": [
+72,
+404,
+294,
+419
+]
+},
+{
+"text": "[XXX] ARE MILLIMETERS.",
+"conf": 0.958,
+"box": [
+70,
+420,
+208,
+439
+]
+},
+{
+"text": "5.MATERIAL:(.1195THICK)11 GA 304",
+"conf": 0.974,
+"box": [
+54,
+456,
+266,
+473
+]
+},
+{
+"text": "SSTSHT,ASTMA240.",
+"conf": 0.984,
+"box": [
+71,
+476,
+190,
+491
+]
+},
+{
+"text": "6.UNITS:INCHES",
+"conf": 0.998,
+"box": [
+54,
+510,
+155,
+525
+]
+},
+{
+"text": "0.234 ±.008",
+"conf": 0.971,
+"box": [
+306,
+464,
+376,
+527
+]
+},
+{
+"text": "0.016AB",
+"conf": 0.893,
+"box": [
+286,
+486,
+376,
+571
+]
+},
+{
+"text": "C",
+"conf": 0.883,
+"box": [
+314,
+574,
+328,
+595
+]
+},
+{
+"text": "000",
+"conf": 0.919,
+"box": [
+452,
+693,
+478,
+721
+]
+},
+{
+"text": "3X:250",
+"conf": 0.901,
+"box": [
+396,
+709,
+448,
+757
+]
+},
+{
+"text": "0.050",
+"conf": 0.949,
+"box": [
+414,
+723,
+468,
+777
+]
+},
+{
+"text": "0.234 ±.008",
+"conf": 0.978,
+"box": [
+556,
+724,
+626,
+789
+]
+},
+{
+"text": "0.016A",
+"conf": 0.955,
+"box": [
+566,
+748,
+623,
+804
+]
+},
+{
+"text": "/B/C",
+"conf": 0.957,
+"box": [
+868,
+785,
+902,
+820
+]
+},
+{
+"text": "nist_ftc_09_asme1_rd",
+"conf": 0.961,
+"box": [
+960,
+785,
+976,
+948
+]
+},
+{
+"text": "PMIFully-TolerancedTestCase9-ViewA",
+"conf": 0.98,
+"box": [
+354,
+912,
+646,
+932
+]
+},
+{
+"text": "Includes Atomic Test Cases - 59, 61",
+"conf": 0.97,
+"box": [
+379,
+936,
+623,
+955
+]
+},
+{
+"text": "Rev D",
+"conf": 0.977,
+"box": [
+911,
+943,
+950,
+964
+]
+}
+]

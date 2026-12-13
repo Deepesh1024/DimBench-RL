@@ -21,6 +21,7 @@ a.add_argument("--n", type=int, default=500)
 a.add_argument("--max-new", default="1024", help="one or more token budgets, e.g. 256,1024")
 a.add_argument("--dir", default="results_v2")
 a.add_argument("--gpu-util", type=float, default=0.85)
+a.add_argument("--max-len", type=int, default=0, help="prompt budget in tokens; default 4096, or 8192 for +tiles splits")
 c = a.parse_args()
 
 from vllm import LLM, SamplingParams  # noqa: E402
@@ -42,8 +43,9 @@ else:
     group = lambda e: e["group"]
 
 budgets = [int(x) for x in c.max_new.split(",")]
-llm = LLM(model=c.model, dtype="bfloat16", max_model_len=4096 + max(budgets), gpu_memory_utilization=c.gpu_util,
-          limit_mm_per_prompt={"image": 1}, seed=0)
+n_img = 5 if any(s.endswith("+tiles") for s in c.splits.split(",")) else 1  # +tiles: the sheet and its four quarters
+llm = LLM(model=c.model, dtype="bfloat16", max_model_len=(c.max_len or (8192 if n_img > 1 else 4096)) + max(budgets),
+          gpu_memory_utilization=c.gpu_util, limit_mm_per_prompt={"image": n_img}, seed=0)
 d = llm.get_default_sampling_params()  # keeps the model's own repetition_penalty, as transformers' generate does
 os.makedirs(c.dir, exist_ok=True)
 
@@ -58,8 +60,9 @@ for mx, split in [(m, s) for m in budgets for s in c.splits.split(",")]:
     sp = SamplingParams(temperature=0.0, max_tokens=mx, repetition_penalty=d.repetition_penalty, seed=0)
     name = f"{c.name}_tok{mx}"
     items = [make(split, i) for i in range(min(c.n, count(split)) if c.gen == "real" else c.n)]
-    convs = [[{"role": "user", "content": [{"type": "image_url", "image_url": {"url": url(e["image"])}},
-                                           {"type": "text", "text": e["question"]}]}] for e in items]
+    convs = [[{"role": "user", "content": [{"type": "image_url", "image_url": {"url": url(im)}}
+                                           for im in e.get("images", [e["image"]])]
+               + [{"type": "text", "text": e["question"]}]}] for e in items]
     t0 = time.time()
     outs = llm.chat(convs, sp, use_tqdm=False)
     wall = time.time() - t0

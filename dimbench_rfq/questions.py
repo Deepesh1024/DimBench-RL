@@ -26,5 +26,13 @@ Q = {
                         '{"size": e.g. "M16x1.5", "length": mm, "end": "left" or "right"} or null, "groove": '
                         '{"width": mm, "dia": mm, "x": mm from the left end to the groove} or null, "cross_hole": '
                         '{"dia": mm, "x": mm from the left end to the hole centre} or null}.'),
+    "read_gdt": ('List every geometric tolerance (feature control frame) printed on this drawing, including any in the '
+                 'notes. A frame with two lines gives one record per line. JSON: a list of {"type": "position", '
+                 '"profile_surface", "profile_line", "flatness", "straightness", "roundness", "cylindricity", '
+                 '"perpendicularity", "parallelism", "angularity", "circular_runout", "total_runout", "coaxiality" or '
+                 '"symmetry", "zone": "dia" if the tolerance has a diameter sign, "sph" for a spherical diameter, else '
+                 'null, "tol": the tolerance value as a number, "modifiers": the circled letters after the value, e.g. '
+                 '["M"] or ["P"], or [], "datums": the datum references in order as printed, e.g. ["A", "B(M)", "C"], '
+                 'or []}. Leave out notes such as 4X INDIVIDUALLY, projected zone heights and datum feature symbols.'),
 }
 DRAW = "This is a manufacturing drawing from a request for quotation."

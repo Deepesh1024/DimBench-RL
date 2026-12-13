@@ -1,0 +1,2523 @@
+{
+ "_about": "Geometric tolerances (feature control frames) on NIST's PMI test-case drawings, one record per line of a frame, as printed on each sheet. Drafted from NIST's own annotation list and checked frame by frame against every sheet at 300 dpi; where the sheet and NIST's list differ, the key follows the sheet (see PREREG_GDT.md). Not yet reviewed by a second person. Not used for training.",
+ "sources": {
+  "nist": {
+   "project": "NIST MBE PMI Validation and Conformance Testing, CTC 1-5 and FTC 6-11 test-case drawings",
+   "url": "https://pages.nist.gov/CAD-PMI-Testing/models.html",
+   "annotation_list": "https://pages.nist.gov/CAD-PMI-Testing/CTC-FTC-Test-Cases.csv",
+   "author": "National Institute of Standards and Technology (US)"
+  }
+ },
+ "splits": {
+  "train": [
+   "ctc-01",
+   "ctc-04",
+   "ftc-06"
+  ],
+  "_about": "Fixed on 13 Dec 2026 before any model saw these sheets. The 'train' parts (5 sheets, 40 frame lines) may be mixed into training; every other part (8 parts, 25 sheets) is only ever tested. All 11 parts share NIST's sheet template, so this split tests new parts, not new drawing styles."
+ },
+ "sheets": {
+  "ctc-01_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.2,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "perpendicularity",
+      "zone": null,
+      "tol": 1.5,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.75,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.75,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.5,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 1.25,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ctc-02_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 1.5,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 1.0,
+      "modifiers": [
+       "L"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_line",
+      "zone": null,
+      "tol": 0.25,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ctc-02_p2": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 2.5,
+      "modifiers": [
+       "U"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 2.5,
+      "modifiers": [
+       "U"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 2.5,
+      "modifiers": [
+       "U"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.75,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.25,
+      "modifiers": [],
+      "datums": [
+       "K"
+      ]
+     }
+    ]
+   }
+  },
+  "ctc-02_p3": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "G",
+       "H(L)",
+       "J(L)"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "G",
+       "H",
+       "J(L)"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "G",
+       "H(L)",
+       "J"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "G",
+       "H",
+       "J"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.15,
+      "modifiers": [
+       "L"
+      ],
+      "datums": [
+       "G",
+       "H"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.1,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "E"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.5,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "E(M)",
+       "F(M)"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.5,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "E(M)",
+       "F"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.1,
+      "modifiers": [
+       "L"
+      ],
+      "datums": [
+       "G"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.5,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "E",
+       "F(M)"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.5,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "E",
+       "F"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     }
+    ]
+   }
+  },
+  "ctc-03_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B(M)",
+       "C(M)"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "E"
+      ]
+     },
+     {
+      "type": "angularity",
+      "zone": null,
+      "tol": 0.04,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.005,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.08,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     }
+    ]
+   }
+  },
+  "ctc-04_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 2.0,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "G",
+       "H"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.2,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 1.5,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "E",
+       "F"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.3,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "E"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.75,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.35,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.5,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ctc-05_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "circular_runout",
+      "zone": null,
+      "tol": 0.025,
+      "modifiers": [],
+      "datums": [
+       "A-B"
+      ]
+     },
+     {
+      "type": "coaxiality",
+      "zone": "dia",
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "straightness",
+      "zone": null,
+      "tol": 0.005,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "roundness",
+      "zone": null,
+      "tol": 0.002,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "circular_runout",
+      "zone": null,
+      "tol": 0.035,
+      "modifiers": [],
+      "datums": [
+       "A-B"
+      ]
+     },
+     {
+      "type": "circular_runout",
+      "zone": null,
+      "tol": 0.025,
+      "modifiers": [],
+      "datums": [
+       "A-B"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ctc-05_p2": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "total_runout",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "B"
+      ]
+     },
+     {
+      "type": "total_runout",
+      "zone": null,
+      "tol": 0.002,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-06_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "sph",
+      "tol": 0.025,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.02,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "C",
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.025,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "C",
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.025,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "F"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "E",
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-06_p2": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.02,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.04,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": null,
+      "tol": 0.012,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": null,
+      "tol": 0.012,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-06_p3": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.025,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "C",
+       "J"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.025,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "C",
+       "K"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "G"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "H"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-07_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.023,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.023,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.015,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-07_p2": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.06,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "E",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "E",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.04,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "parallelism",
+      "zone": null,
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.04,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-07_p3": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.04,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.07,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.07,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-07_p4": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.005,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.006,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-08_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.023,
+      "modifiers": [
+       "M",
+       "F"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.03,
+      "modifiers": [
+       "F"
+      ],
+      "datums": []
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "parallelism",
+      "zone": null,
+      "tol": 0.02,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [
+       "M",
+       "F"
+      ],
+      "datums": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.015,
+      "modifiers": [
+       "M",
+       "F"
+      ],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-08_p2": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "parallelism",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [
+       "T"
+      ],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.035,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.04,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "E-F"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.04,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "parallelism",
+      "zone": null,
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "parallelism",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [
+       "T"
+      ],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "parallelism",
+      "zone": null,
+      "tol": 0.03,
+      "modifiers": [
+       "F",
+       "T"
+      ],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": []
+     }
+    ]
+   }
+  },
+  "ftc-08_p3": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.04,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.005,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "G(M)"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-08_p4": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "H(M)-J(M)"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.015,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "K(M)",
+       "L(M)"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-09_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.01,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.016,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.016,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.01,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.016,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-09_p2": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.06,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.02,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.03,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.02,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "F(M)"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-09_p3": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "G",
+       "H"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "G",
+       "H"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "G",
+       "H"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "G",
+       "H"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.04,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "G",
+       "B"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.008,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "G",
+       "H"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-09_p4": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.05,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.02,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "D",
+       "B"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.025,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "D(M)",
+       "E(M)"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.025,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "D(M)",
+       "E(M)"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.06,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.01,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 0.02,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.03,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-10_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.5,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 1.2,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.75,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.2,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.25,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.65,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 1.5,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-10_p2": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 1.75,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "straightness",
+      "zone": null,
+      "tol": 0.2,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 1.2,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.2,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "E(M)-F(M)-G(M)"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 1.0,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 1.2,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": null,
+      "tol": 0.25,
+      "modifiers": [],
+      "datums": [
+       "H"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 1.5,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "symmetry",
+      "zone": null,
+      "tol": 0.5,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "J"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": null,
+      "tol": 1.0,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": null,
+      "tol": 0.1,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-10_p3": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.0,
+      "modifiers": [
+       "L"
+      ],
+      "datums": [
+       "H",
+       "K",
+       "L"
+      ]
+     },
+     {
+      "type": "cylindricity",
+      "zone": null,
+      "tol": 0.1,
+      "modifiers": [],
+      "datums": []
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "H",
+       "K",
+       "L"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 1.0,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.12,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 1.2,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.12,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.12,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [],
+      "datums": [
+       "D",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "perpendicularity",
+      "zone": "dia",
+      "tol": 0.12,
+      "modifiers": [],
+      "datums": [
+       "D"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-10_p4": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 1.2,
+      "modifiers": [],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.15,
+      "modifiers": [],
+      "datums": [
+       "A"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "D",
+       "E",
+       "B"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "D",
+       "F",
+       "B"
+      ]
+     },
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.8,
+      "modifiers": [
+       "P"
+      ],
+      "datums": [
+       "D",
+       "G",
+       "B"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-10_p5": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "position",
+      "zone": "dia",
+      "tol": 0.0,
+      "modifiers": [
+       "M"
+      ],
+      "datums": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     {
+      "type": "cylindricity",
+      "zone": null,
+      "tol": 0.1,
+      "modifiers": [],
+      "datums": []
+     }
+    ]
+   }
+  },
+  "ftc-11_p1": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "roundness",
+      "zone": null,
+      "tol": 1.2,
+      "modifiers": [
+       "F"
+      ],
+      "datums": []
+     },
+     {
+      "type": "circular_runout",
+      "zone": null,
+      "tol": 1.2,
+      "modifiers": [
+       "F"
+      ],
+      "datums": [
+       "A",
+       "B"
+      ]
+     }
+    ]
+   }
+  },
+  "ftc-11_p2": {
+   "read_gdt": {
+    "answer": [
+     {
+      "type": "profile_surface",
+      "zone": null,
+      "tol": 0.3,
+      "modifiers": [
+       "F"
+      ],
+      "datums": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "type": "flatness",
+      "zone": null,
+      "tol": 0.3,
+      "modifiers": [
+       "F"
+      ],
+      "datums": []
+     }
+    ]
+   }
+  }
+ }
+}

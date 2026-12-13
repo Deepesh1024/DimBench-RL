@@ -27,6 +27,7 @@ a.add_argument("--gen", default="rfq", choices=["v1", "v2", "3d", "rfq"])
 a.add_argument("--n", type=int, default=2000); a.add_argument("--offset", type=int, default=100000)
 a.add_argument("--steps", type=int, default=300); a.add_argument("--batch", type=int, default=8)
 a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--seed", type=int, default=0)
+a.add_argument("--bits", type=int, choices=[8], help="load the base in 8-bit for LoRA (QLoRA-style); default bf16")
 a.add_argument("--real", help='real sheets to mix in, e.g. "nist@train"'); a.add_argument("--real-frac", type=float, default=0.1)
 c = a.parse_args()
 assert not c.real or "@train" in c.real.split("+")[0], "only a @train split may be mixed into training"  # e.g. nist@train+ocr+tiles
@@ -44,7 +45,8 @@ data = Dataset.from_dict({
 }).cast_column("images", List(Image()))
 print("images per item:", dict(collections.Counter(len(x) for x in data["images"])), flush=True)
 
-m, p = load(c.model)
+m, p = load(c.model, bits=c.bits)
+print(f"bits={c.bits or 16}", flush=True)
 args = SFTConfig(output_dir=c.out, max_steps=c.steps, per_device_train_batch_size=c.batch // 4 if DEVICE == "cuda" else 1,
                  gradient_accumulation_steps=4, learning_rate=c.lr, bf16=DEVICE == "cuda", use_cpu=DEVICE == "cpu",
                  gradient_checkpointing=DEVICE == "cuda", logging_steps=1, save_steps=100, save_total_limit=2,

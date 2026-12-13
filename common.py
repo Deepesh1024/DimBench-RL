@@ -56,8 +56,19 @@ def lora():
                       target_modules=r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj)")
 
 
-def load(model=MODEL, adapter=None):
-    m = AutoModelForImageTextToText.from_pretrained(model, dtype=DTYPE).to(DEVICE)
+def load(model=MODEL, adapter=None, bits=None):
+    """bits=8: load the language model in 8-bit (bitsandbytes LLM.int8) for LoRA training on a quantized base, the
+    QLoRA recipe with 8-bit instead of 4-bit weights. The vision encoder and lm_head stay in bf16. TRL 1.19's GRPO and
+    SFT trainers attach the LoRA adapter and keep its weights in bf16 for a quantized base; they do not call PEFT's
+    prepare_model_for_kbit_training. Needs bitsandbytes. The adapter is later merged into the bf16 base
+    (serve/merge_lora.py), as for the bf16 runs."""
+    if bits:
+        assert bits == 8 and DEVICE == "cuda", "only 8-bit, and only on a GPU"
+        from transformers import BitsAndBytesConfig
+        q = BitsAndBytesConfig(load_in_8bit=True, llm_int8_skip_modules=["visual", "lm_head"])
+        m = AutoModelForImageTextToText.from_pretrained(model, dtype=DTYPE, quantization_config=q, device_map={"": 0})
+    else:
+        m = AutoModelForImageTextToText.from_pretrained(model, dtype=DTYPE).to(DEVICE)
     if adapter:
         from peft import PeftModel
         m = PeftModel.from_pretrained(m, adapter).to(DEVICE)

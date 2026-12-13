@@ -15,6 +15,7 @@ a.add_argument("--vllm-max-len", type=int, default=8192)
 a.add_argument("--vllm-sleep", action="store_true")
 a.add_argument("--vllm-gpu-util", type=float, default=0.35)
 a.add_argument("--save-steps", type=int, default=100)
+a.add_argument("--bits", type=int, choices=[8], help="load the base in 8-bit for LoRA (QLoRA-style); default bf16")
 a.add_argument("--real", help='real sheets to mix in, e.g. "nist@train" (never a test split)')
 a.add_argument("--real-frac", type=float, default=0.1, help="share of the training items that are real sheets")
 # Loss options. TRL 1.x already defaults to loss_type="dapo" (token-level normalisation); clip-higher and truncation
@@ -27,7 +28,7 @@ assert not c.real or "@train" in c.real.split("+")[0], "only a @train split may 
 loss = {k: v for k, v in dict(loss_type=c.loss_type, epsilon_high=c.epsilon_high).items() if v is not None}
 if c.mask_truncated:
     loss["mask_truncated_completions"] = True
-m, p = load(c.model)
+m, p = load(c.model, bits=c.bits)
 args = GRPOConfig(output_dir=c.out, max_steps=c.steps, per_device_train_batch_size=c.prompts * c.gens // 4 if DEVICE == "cuda" else c.gens,
                   gradient_accumulation_steps=4 if DEVICE == "cuda" else 1, num_generations=c.gens,
                   max_completion_length=c.max_new, learning_rate=1e-5, beta=0.0, temperature=1.0,
@@ -36,7 +37,7 @@ args = GRPOConfig(output_dir=c.out, max_steps=c.steps, per_device_train_batch_si
                   **(dict(use_vllm=True, vllm_mode="colocate", vllm_gpu_memory_utilization=c.vllm_gpu_util,
                           vllm_max_model_length=c.vllm_max_len, vllm_enable_sleep_mode=c.vllm_sleep) if c.vllm else {}))
 print(f"loss_type={args.loss_type} epsilon={args.epsilon} epsilon_high={args.epsilon_high} "
-      f"mask_truncated_completions={args.mask_truncated_completions} real={c.real} real_frac={c.real_frac if c.real else 0}",
+      f"mask_truncated_completions={args.mask_truncated_completions} bits={c.bits or 16} real={c.real} real_frac={c.real_frac if c.real else 0}",
       flush=True)
 data = dataset("train", c.n, c.gen, c.real, c.real_frac)
 print("images per item:", dict(collections.Counter(len(x) for x in data["images"])), flush=True)  # +tiles items: 5

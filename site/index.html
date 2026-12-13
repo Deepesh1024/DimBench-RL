@@ -211,10 +211,10 @@ footer a{font-weight:700}
    </article>
    <article class="note-card gdt">
     <div class="section-label">Next benchmark</div>
-    <h3>GD&amp;T: the first baseline is in</h3>
-    <p>Engineers pointed out that real drawings include geometric tolerances, while the generator draws no feature control frames. A test set was labelled and pre-registered before any model was run, and the baseline ran on 13 Dec.</p>
+    <h3>GD&amp;T: the baseline is in</h3>
+    <p>Engineers pointed out that real drawings include geometric tolerances, while the generator draws no feature control frames. A test set was labelled and pre-registered before any model was run, then run twice on 13 Dec.</p>
     <div class="metric"><a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PREREG_GDT.md">30 sheets · 219 frames</a></div>
-    <p>The set uses NIST's PMI test-case drawings. The best model scored 40%, and the frame symbol was the field most often wrong. A rerun with a corrected question is pre-registered.</p>
+    <p>The set uses NIST's PMI test-case drawings. The best model scored 48% (the untrained 8B with full-resolution tiles). The main failure: about half the 4B answers repeat the same frame until they run out of tokens. Tolerance values are read best; symbols, modifiers and datums about half the time.</p>
     <a class="text-link" href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">Read the GD&amp;T results ↗</a>
    </article>
   </div>
@@ -246,7 +246,7 @@ footer a{font-weight:700}
   </div>
   <ul class="updates">
    <li><time datetime="2026-12-09">9 Dec 2026</time>Model and dataset released on Hugging Face. The <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810">lmms-eval task merged</a>.</li>
-   <li><time datetime="2026-12-13">13 Dec 2026</time>Engineer user test and CADGlance PDF check added. GD&amp;T test set pre-registered and its <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">first baseline run</a>. The <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1841">lmms-eval scorer fix merged with maintainer-added tests</a>.</li>
+   <li><time datetime="2026-12-13">13 Dec 2026</time>Engineer user test and CADGlance PDF check added. GD&amp;T test set pre-registered and its <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">baseline run</a>, then rerun with a corrected question. The <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1841">lmms-eval scorer fix merged with maintainer-added tests</a>.</li>
   </ul>
   <div class="resource-row" aria-label="Project resources">
    <a href="https://github.com/Deepesh1024/DimBench-RL">Source on GitHub</a>

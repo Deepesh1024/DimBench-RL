@@ -42,7 +42,7 @@ def dataset(split, n, gen="v1", real=None, real_frac=0.0):
     if real and real_frac > 0:
         ex += real_items(real, round(n * real_frac / (1 - real_frac)))
     cols = {"prompt": [[{"role": "user", "content": e["question"]}] for e in ex],
-            "images": [[e["image"]] for e in ex],
+            "images": [e.get("images", [e["image"]]) for e in ex],  # +tiles items carry five
             "answer": [e["answer"] for e in ex],
             "tol": [e.get("tol", 0.0051) for e in ex],
             "kind": [e["kind"] for e in ex]}

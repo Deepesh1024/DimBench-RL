@@ -1,4 +1,5 @@
 import argparse
+import collections
 from trl import GRPOConfig, GRPOTrainer
 from common import DEVICE, MODEL, dataset, load, lora
 from scoring import reward_correct, reward_format
@@ -22,7 +23,7 @@ a.add_argument("--loss-type", help='TRL GRPOConfig.loss_type, e.g. "dapo", "grpo
 a.add_argument("--epsilon-high", type=float, help="upper clip bound (DAPO clip-higher, 0.28 in the paper)")
 a.add_argument("--mask-truncated", action="store_true", help="drop completions cut at --max-new from the loss (DAPO)")
 c = a.parse_args()
-assert not c.real or c.real.endswith("@train"), "only a @train split may be mixed into training"
+assert not c.real or "@train" in c.real.split("+")[0], "only a @train split may be mixed into training"  # e.g. nist@train+ocr+tiles
 loss = {k: v for k, v in dict(loss_type=c.loss_type, epsilon_high=c.epsilon_high).items() if v is not None}
 if c.mask_truncated:
     loss["mask_truncated_completions"] = True
@@ -37,7 +38,9 @@ args = GRPOConfig(output_dir=c.out, max_steps=c.steps, per_device_train_batch_si
 print(f"loss_type={args.loss_type} epsilon={args.epsilon} epsilon_high={args.epsilon_high} "
       f"mask_truncated_completions={args.mask_truncated_completions} real={c.real} real_frac={c.real_frac if c.real else 0}",
       flush=True)
+data = dataset("train", c.n, c.gen, c.real, c.real_frac)
+print("images per item:", dict(collections.Counter(len(x) for x in data["images"])), flush=True)  # +tiles items: 5
 t = GRPOTrainer(model=m, processing_class=p, reward_funcs=[reward_correct, reward_format], args=args,
-                train_dataset=dataset("train", c.n, c.gen, c.real, c.real_frac), peft_config=lora())
+                train_dataset=data, peft_config=lora())
 t.train()
 t.save_model(c.out + "/final")

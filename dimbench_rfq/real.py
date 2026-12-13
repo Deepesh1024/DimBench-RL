@@ -4,12 +4,13 @@ Layout: real/<set>/labels.json (answer keys) and real/<set>/png/<sheet>.png (ren
 make(set, i) returns an item like dimbench_rfq.disk.make, plus "sheet" and "ignore". Sheets are resized so the long
 side is 1400 px, the width of the synthetic training sheets. Set REAL_DIR to move the root (default real/).
 
-Names take optional suffixes, in this order: "<set>[@train|@test][+ocr|+tiles]".
+Names take optional suffixes, in this order: "<set>[@train|@test][+ocr][+tiles]".
   @train / @test   only the sheets labels.json["splits"]["train"] lists (by sheet-name prefix), or all the others.
   +ocr             the sheet's OCR text added to the question (real/<set>/ocr/<sheet>.json, made by ocr_sheets.py):
                    each box as its text and centre on a 0-1000 grid, top to bottom.
   +tiles           five images instead of one: the sheet at 1400 px, then its four quarters cut from the full-size
                    render (2000 px wide for NIST) with 8% overlap, so small symbols reach the model at full resolution.
+  +ocr+tiles       both: the OCR text in the question and the five images.
 """
 import functools
 import json
@@ -40,11 +41,13 @@ def _items(name):
 
 
 def _split(name):
-    """"nist@test+ocr" -> ("nist", "test", "ocr")."""
-    mode = None
-    for m in ("ocr", "tiles"):
+    """"nist@test+ocr+tiles" -> ("nist", "test", {"ocr", "tiles"})."""
+    mode = set()
+    for m in ("tiles", "ocr"):  # stripped from the end, so the order in the name is +ocr then +tiles
         if name.endswith("+" + m):
-            name, mode = name[:-len(m) - 1], m
+            name = name[:-len(m) - 1]
+            mode.add(m)
+    assert "+" not in name, f"unknown suffix in {name!r}: use [+ocr][+tiles] in that order"
     part = None
     if "@" in name:
         name, part = name.split("@")
@@ -100,14 +103,14 @@ def make(name, i):
     if k < 1:
         img = big.resize((round(big.width * k), round(big.height * k)), Image.LANCZOS)
     note = f" {x['question_note']}" if x.get("question_note") else ""
-    if mode == "ocr":
+    if "ocr" in mode:
         note += ocr_text(name, x["sheet"])
-    if mode == "tiles":
+    if "tiles" in mode:
         note += TILES_NOTE
     e = {"split": full, "id": i, "sheet": x["sheet"], "kind": x["kind"], "group": x["kind"],
          "stage": STAGE[x["kind"]], "scorer": SCORER[x["kind"]], "ignore": x["ignore"],
          "question": f"{DRAW} {Q[x['kind']]}{note}{TAIL}", "image": img,
          "answer": json.dumps(x["answer"], ensure_ascii=False)}
-    if mode == "tiles":
+    if "tiles" in mode:
         e["images"] = [img] + tiles(big)
     return e

@@ -17,7 +17,6 @@ import os
 import sys
 
 from PIL import Image
-from rapidocr_onnxruntime import RapidOCR
 
 ROOT = os.environ.get("REAL_DIR", "real")
 
@@ -34,6 +33,7 @@ def render(name, width=2000):
 
 
 def main(name):
+    from rapidocr_onnxruntime import RapidOCR  # only the OCR step needs it; --render needs only pymupdf
     eng = RapidOCR()
     src, dst = os.path.join(ROOT, name, "png"), os.path.join(ROOT, name, "ocr")
     os.makedirs(dst, exist_ok=True)

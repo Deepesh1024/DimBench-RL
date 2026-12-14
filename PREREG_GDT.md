@@ -164,3 +164,90 @@ first run and the rerun for every model and condition (descriptive only; the two
 
 **No further changes to the question after this rerun.** If format problems remain, they are reported as a result:
 they would be a reading failure the training has to fix, not a prompt to tune.
+
+## Addendum, 14 Dec 2026: the first GD&T training run (8B, OCR plus tiles)
+
+Written before any model has trained on GD&T. The generated sheets exist; no model has seen them.
+
+**A change from the plan above, stated plainly.** The plan above registered two runs: image only, and image plus OCR
+(the arm the training-arm rule picked, [`RESULTS_GDT.md`](RESULTS_GDT.md)). This run is neither. It trains the 8B
+model with OCR and tiles together, a condition first tried after the rerun (`results_nist3`, exploratory), where the
+untrained 8B scored 55.3% on the 25 test sheets against 29.0% from the image alone. The choice was made after seeing
+those numbers, so this run is compared with the untrained 8B in the same condition, not with the registered arms.
+The two registered runs are not dropped: if they run later, they are reported as registered.
+
+**The generator** (`dimbench_rfq/gdt.py`, written into `real/gdtgen/` by `make_gdt.py`). Parts come from the
+DimBench-RFQ generator (blocks, shafts, flanges). Frames follow Y14.5 rules: form tolerances take no datum,
+orientation needs one, runout and coaxiality refer to an axis, `Ø` zones go on axes and holes. They are sampled
+with composite frames, projected zones, circled modifiers, datum modifiers, common datums such as `A-B`, `nX`
+counts, size callouts above frames, notes below them (`2 SURFACES`, `4X INDIVIDUALLY`), and datum feature symbols
+on edges or hung under a frame. Every symbol is drawn from lines and arcs, so no GD&T font is needed. Each frame
+goes into empty space with a leader to a real edge or hole of the part. Only frames that were drawn are in the key,
+one record per frame line, in the same `{type, zone, tol, modifiers, datums}` form as `real/nist`. Two layouts:
+
+- **3D views (60%)**: one shaded isometric view with blue frames lying in the planes of the part, a header and a
+  caption, no title block. This is how model-based (PMI) drawings present GD&T, and how every NIST sheet does.
+  The layout was chosen after looking at three NIST test sheets (`ctc-02_p3`, `ftc-08_p2`, `ftc-10_p3`) and the
+  type counts in the table above. The generator reads no NIST label, OCR text or image, and its sheets carry none
+  of NIST's template text.
+- **2D drawings (40%)**: the DimBench-RFQ orthographic sheets with black frames added outside the views, 30% of
+  them printed and scanned.
+
+The type mix is flatter than NIST's on purpose, so that the 10 types the NIST test parts use but its train parts
+never show are learnt as well. The 3,000 training sheets carry 17,933 frame lines (1 to 13 a sheet, median 6): position 23%, surface profile 18%, perpendicularity 9%, and each of the other 11 types 4-5%. 30% of lines have a `Ø` zone, 20% a modifier after the tolerance and 11% a datum modifier or a common datum.
+
+**Data.** `make_gdt.py --train 3000 --test 200` (seeds 41,000,000 and 42,000,000 plus the sheet number; the set is
+rebuilt from them and is not in git). OCR with RapidOCR 1.4.4 on the same 2000 px renders as `real/nist`
+(`python ocr_sheets.py gdtgen`), in a new environment on the GPU machine (onnxruntime 1.32.0), because the one that
+made the committed NIST OCR was gone. Run again on the 30 NIST sheets, it finds 852 boxes to the committed 853; 836
+(98.0%) are the same boxes and 798 (93.6%) the same boxes with the same text, so a few symbols are read differently
+(for example `—034.8 - 35.2` as `034.8 - 35.2`). The committed NIST OCR is kept for every NIST evaluation; only the
+generated sheets use the new environment. The SFT stage uses sheets 1000-2999 and the RL stage sheets 0-999, so the two
+stages never train on the same sheet. Both mix in the 5 `nist@train` sheets at 10% of the items, as registered
+above. The 25 test sheets are never used in training.
+
+**Settings fixed by the memory tests** (L40S, 48 GB, 13 Dec, `out/smoke8b_*`): bf16 LoRA (r = 16 on the language
+model's q, k, v and o projections). The 8-bit base ran out of memory in every test, because LLM.int8 adds fp16
+buffers in every layer. GRPO with 2 prompts × 4 answers fits (39.3 GB peak, about 150 s a step). Three-step runs on the generated sheets
+(14 Dec, `out/smoke8b_sft_gdt`, `out/smoke8b_dapo_gdt`): SFT 27.2 GB at about 29 s a step, DAPO 37.6 GB at about
+80 s a step. 2 × 8 and 4 × 8 do
+not, because TRL generates all of a step's answers at once and each one carries five images.
+
+```
+# 1. supervised warm start: 300 steps, batch 8, lr 2e-5 (about 3 hours)
+python sft.py --model Qwen/Qwen3-VL-8B-Instruct --gen real:gdtgen@train+ocr+tiles --offset 1000 --n 2000 \
+  --real nist@train+ocr+tiles --real-frac 0.1 --steps 300 --out out/sft8b_gdt
+python serve/merge_lora.py --model Qwen/Qwen3-VL-8B-Instruct --adapter out/sft8b_gdt/final --out out/sft8b_gdt_merged
+# 2. RL: DAPO loss with clip-higher, 400 steps (about 9 hours at the smoke-test pace, longer if answers grow)
+python grpo.py --model out/sft8b_gdt_merged --gen real:gdtgen@train+ocr+tiles --n 1000 \
+  --real nist@train+ocr+tiles --real-frac 0.1 --prompts 2 --gens 4 --steps 400 --max-new 2048 \
+  --loss-type dapo --epsilon-high 0.28 --seed 0 --out out/dapo8b_gdt
+python serve/merge_lora.py --model out/sft8b_gdt_merged --adapter out/dapo8b_gdt/final --out out/dapo8b_gdt_merged
+```
+
+Cut-off answers stay in the loss (no `--mask-truncated`). Masking them would hide the repetition loops, which were
+the main failure on NIST, from the training signal.
+
+**Evaluation**, greedy, 2048 tokens, as before:
+
+```
+python eval_vllm.py --gen real --splits nist@test+ocr+tiles,nist@test,gdtgen@test+ocr+tiles \
+  --dir results_gdt8b --model <weights> --name <name> --max-new 2048
+```
+
+for `sft8b_gdt` and `dapo8b_gdt` (merged weights). `base8b` is also run on `gdtgen@test+ocr+tiles`; its NIST
+numbers come from the committed `results_nist3` and `results_nist2` outputs.
+
+**Registered test.** **T1:** `dapo8b_gdt` against `base8b` on `nist@test+ocr+tiles`, paired two-sided sign-flip
+over the 25 sheets (`compare.py`). An improvement is claimed only if the mean gain is positive and p < 0.05.
+
+**Also reported:** `sft8b_gdt` against `base8b` and `dapo8b_gdt` against `sft8b_gdt` (same test), to split what
+SFT and RL each add. Answers cut at the token limit. Per-field accuracy on matched frames. Image-only `nist@test`,
+to see whether the reading carries over without OCR and tiles. Generated test sheets, to show how well the
+generator itself is learnt: a high score there and no gain on NIST means the generator does not transfer, and that
+is the result.
+
+**No tuning on the test sheets.** Only the final weights (step 400) and the SFT weights are run on the NIST sheets.
+Intermediate checkpoints may be scored on the generated test sheets only. There are no reruns with other seeds or
+steps chosen after the NIST scores are seen. If a run fails for a technical reason (out of memory, a crash), it
+restarts with the same settings, and the failure is reported.

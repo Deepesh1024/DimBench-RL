@@ -23,7 +23,7 @@ from common import DEVICE, MODEL, load, lora, maker, real_items
 
 a = argparse.ArgumentParser()
 a.add_argument("--model", default=MODEL); a.add_argument("--out", default="out/sft")
-a.add_argument("--gen", default="rfq", choices=["v1", "v2", "3d", "rfq"])
+a.add_argument("--gen", default="rfq", help='v1, v2, 3d, rfq, or "real:<set>@train[+ocr][+tiles]" for a real-style set on disk such as real:gdtgen@train+ocr+tiles')
 a.add_argument("--n", type=int, default=2000); a.add_argument("--offset", type=int, default=100000)
 a.add_argument("--steps", type=int, default=300); a.add_argument("--batch", type=int, default=8)
 a.add_argument("--lr", type=float, default=2e-5); a.add_argument("--seed", type=int, default=0)

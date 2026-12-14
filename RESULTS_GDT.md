@@ -83,6 +83,30 @@ stopping after the last frame.
 2. **The two training arms are image only and image plus OCR**, as registered.
 3. **The 8B with tiles is the reference to beat:** 46.2% on the test sheets.
 
+## OCR and tiles together (14 Dec 2026, `results_nist3/`, exploratory)
+
+Not pre-registered: run after the rerun, to decide the inputs for training. Same question, models and settings as the
+rerun (commit `b11f20e`; the question, scorer and labels match `c7a2242` by md5), with the OCR text in the question and
+the five tiled images together. All 165 answers rescore identically here. Paired against the same model's rerun
+answers, sign-flip test:
+
+| model | 25 test sheets | vs image only | vs + OCR | vs + tiles | all 30 sheets | vs image only |
+|---|---|---|---|---|---|---|
+| untrained 4B | 21.9% | +7.6, p = 0.21 | +5.7, p = 0.28 | +6.1, p = 0.33 | 24.7% | +11.9, p = 0.012 |
+| untrained 8B | **55.3%** | **+26.3, p = 3e-05** | +16.6, p = 0.011 | +9.1, p = 0.17 | 47.0% | +20.2, p = 0.0029 |
+| GRPO 4B, run 2 | 30.3% | **+13.2, p = 0.0047** | +7.8, p = 0.068 | +6.4, p = 0.13 | 27.5% | +12.6, p = 0.0018 |
+
+- Together they help every model, more than either alone, and cut the loops: the untrained 8B hits the token limit on
+  12% of test sheets, against 44% image only.
+- On the test sheets run 2 is ahead of the untrained 4B (+8.4, p = 0.042), and the untrained 8B is ahead of run 2
+  (+25.0, p = 4e-05).
+- On all 30 sheets the 8B gains nothing from adding OCR to tiles (47.0% against 48.0%), so the 8B's +9.1 on the test
+  sheets over tiles alone is not settled.
+
+This is why the next training run uses the 8B with OCR and tiles. That choice is made from these numbers, so the
+training run gets its own pre-registration with this condition's baseline (55.3% on the test sheets) as the number to
+beat.
+
 # First run (13 Dec 2026, `results_nist/`)
 
 The rest of this file is the first run as written, with two corrections marked where the rerun showed the

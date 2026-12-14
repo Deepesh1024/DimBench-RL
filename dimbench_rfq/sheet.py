@@ -105,14 +105,18 @@ class Sheet:
         self.fig.patch.set_facecolor("#f6f3e8" if style == "din" else "white")
         self.ax.add_patch(plt.Rectangle((8, 8), A3[0] - 16, A3[1] - 16, fill=False, lw=1.3))
         self.dims, self.callouts = [], []
+        self.edges, self.marks, self.boxes = [], [], []  # visible edges, centre marks, view boxes (sheet mm; gdt.py)
 
     # ------------------------------------------------------------------ geometry
-    def view(self, placed, solid):
+    def view(self, placed, solid, hidden_lines=True):
         pr = placed.view.lines(solid)
-        for hidden in (True, False):
+        self.boxes.append((placed.ox, placed.oy, placed.ox + placed.w, placed.oy + placed.h))
+        for hidden in ((True, False) if hidden_lines else (False,)):
             for ln in pr["hidden" if hidden else "visible"]:
                 xs = [placed.ox + placed.s * (u - placed.u0) for u, _ in ln]
                 ys = [placed.oy + placed.s * (v - placed.v0) for _, v in ln]
+                if not hidden:
+                    self.edges.append(list(zip(xs, ys)))
                 self.ax.plot(xs, ys, color="k", lw=0.45 if hidden else 0.9, ls=(0, (3, 2)) if hidden else "-",
                              solid_capstyle="round")
 
@@ -120,6 +124,7 @@ class Sheet:
         self.ax.plot(xs, ys, color="k", lw=0.3, ls=(0, (8, 2, 1.5, 2)) if dashdot else "-")
 
     def centre_mark(self, x, y, r):
+        self.marks.append((x, y, r))
         e = r + 1.5
         self.thin([x - e, x + e], [y, y], True)
         self.thin([x, x], [y - e, y + e], True)
@@ -225,15 +230,18 @@ class Sheet:
     def notes(self, lines, x=16, y=58):
         self.ax.text(x, y, "\n".join(lines), fontsize=6, va="top", ha="left", family=self.font, linespacing=1.35)
 
-    def image(self, noise=None):
+    def image(self, noise=None, width=None, close=True):
+        """The sheet as an RGB image, PX[0] wide unless `width` is given (GD&T items also keep a 2000 px render)."""
         buf = io.BytesIO()
-        self.fig.savefig(buf, format="png", dpi=100, facecolor=self.fig.get_facecolor())
-        plt.close(self.fig)
+        k = (width or PX[0]) / PX[0]
+        self.fig.savefig(buf, format="png", dpi=100 * k, facecolor=self.fig.get_facecolor())
+        if close:
+            plt.close(self.fig)
         buf.seek(0)
         img = Image.open(buf).convert("RGB")
         if noise is not None:  # a scanned print: slight skew, blur and JPEG
             img = img.rotate(noise.uniform(-0.8, 0.8), resample=Image.BICUBIC, fillcolor=(246, 243, 232))
-            img = img.filter(ImageFilter.GaussianBlur(noise.uniform(0.3, 0.7)))
+            img = img.filter(ImageFilter.GaussianBlur(noise.uniform(0.3, 0.7) * k))
             b = io.BytesIO()
             img.save(b, format="JPEG", quality=noise.randint(45, 75))
             b.seek(0)
@@ -485,8 +493,11 @@ def draw_flange(part, solid, title, projection, style, r, show_projection_text):
 DRAW = {"block": draw_block, "shaft": draw_shaft, "flange": draw_flange}
 
 
-def drawing(part, solid, title, projection, style="std", r=None, show_projection_text=True, noise=None):
-    """Draw the part. Returns (image, printed dimension strings, printed callout lines, title fields)."""
+def drawing(part, solid, title, projection, style="std", r=None, show_projection_text=True, noise=None, extra=None):
+    """Draw the part. Returns (image, printed dimension strings, printed callout lines, title fields).
+
+    extra(sheet), if given, runs on the finished sheet before it is rendered and its result replaces the image:
+    gdt.py uses it to add feature control frames and render the sheet at two sizes."""
     r = r or random.Random(0)
     sh, s = DRAW[part.family](part, solid, title, projection, style, r, show_projection_text)
     title = dict(title, scale=_scale_label(s))
@@ -498,4 +509,6 @@ def drawing(part, solid, title, projection, style="std", r=None, show_projection
         raw_notes.append(f"TOLERANCES PER {title['general_tolerance']} UNLESS STATED.")
     raw_notes.append(r.choice(("REMOVE BURRS.", "PART MARKING IN THIS REGION.", "DO NOT SCALE DRAWING.")))
     sh.notes(["NOTES:"] + [f"{idx}. {line}" for idx, line in enumerate(raw_notes, 1)])
+    if extra:
+        return extra(sh), list(sh.dims), list(sh.callouts), title
     return sh.image(noise), list(sh.dims), list(sh.callouts), title

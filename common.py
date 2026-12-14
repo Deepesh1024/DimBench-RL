@@ -24,6 +24,16 @@ def maker(gen="v1"):
     if gen == "rfq":
         from dimbench_rfq.disk import make as mr
         return mr
+    if gen.startswith("real:"):  # a real-style set on disk, e.g. "real:gdtgen@train+ocr+tiles" (make_gdt.py)
+        from dimbench_rfq.real import count, make as mreal
+        name = gen[5:]
+        assert "@train" in name.split("+")[0], "train on a @train split only"
+
+        def mk(split, i):
+            assert i < count(name), f"{name} has {count(name)} items, item {i} asked for"
+            return mreal(name, i)
+        return mk
+    assert gen == "v1", gen
     return make
 
 

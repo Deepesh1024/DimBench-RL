@@ -6,7 +6,8 @@
 
 Each file is a list of {"text", "conf", "box": [x0, y0, x1, y1]}, with the box on a 0-1000 grid over the sheet, so it
 does not depend on the resolution the model sees. The OCR runs on the full-size render in real/<set>/png. The output
-is kept in git so every run reads the same OCR; rerun only with the pinned engine version above.
+is kept in git so every run reads the same OCR; rerun only with the pinned engine version above. Sheets that
+already have an OCR file are skipped, so an interrupted run picks up where it stopped (delete ocr/ to redo all).
 
 RapidOCR (PP-OCR models on onnxruntime, CPU) reads numbers and datum letters on the NIST sheets but turns GD&T
 symbols into other characters (position into a CJK glyph, circled M into "@", the diameter sign into 0 or Q) and runs
@@ -41,6 +42,8 @@ def main(name):
         if not f.endswith(".png"):
             continue
         path = os.path.join(src, f)
+        if os.path.exists(os.path.join(dst, f[:-4] + ".json")):  # done in an earlier, interrupted run
+            continue
         w, h = Image.open(path).size
         res, _ = eng(path)
         out = []

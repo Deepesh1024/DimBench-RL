@@ -3,12 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DimBench-RL: reading engineering drawings for quotes</title>
-<meta name="description" content="DimBench-RL helps shops, estimators and buyers read incoming engineering drawings for quotes. It trains Qwen3-VL on generated drawings with exact answer keys.">
+<title>DimBench-RL: an RL-trained VLM that reads engineering drawings</title>
+<meta name="description" content="Open benchmark and a GRPO-trained Qwen3-VL-4B that reads engineering drawings for quotes: dimensions, tolerances, holes. 90.0% vs 82.0% for the untrained 8B.">
+<meta name="author" content="Deepesh Kumar Jha">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dimbench-rl.vercel.app/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/plain" title="LLM-readable summary" href="https://dimbench-rl.vercel.app/llms.txt">
+<meta name="theme-color" content="#f3eee3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DimBench-RL">
+<meta property="og:url" content="https://dimbench-rl.vercel.app/">
 <meta property="og:title" content="DimBench-RL: reading engineering drawings for quotes">
-<meta property="og:description" content="For shops, estimators and buyers who read incoming engineering drawings to prepare quotes. See real-drawing results, limits and the benchmark.">
-<meta property="og:image" content="https://dimbench-rl.vercel.app/hero.jpg">
+<meta property="og:description" content="An open benchmark and a GRPO-trained Qwen3-VL-4B that reads engineering drawings for quotes. Real-drawing results, limits, a leaderboard and an lmms-eval task.">
+<meta property="og:image" content="https://dimbench-rl.vercel.app/hero-results.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="607">
+<meta property="og:image:alt" content="An annotated engineering drawing next to charts of DimBench-RL results">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DimBench-RL: reading engineering drawings for quotes">
+<meta name="twitter:description" content="An open benchmark and a GRPO-trained Qwen3-VL-4B that reads engineering drawings for quotes. The trained 4B beats the untrained 8B: 90.0% vs 82.0%.">
+<meta name="twitter:image" content="https://dimbench-rl.vercel.app/hero-results.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://dimbench-rl.vercel.app/#website",
+   "url": "https://dimbench-rl.vercel.app/",
+   "name": "DimBench-RL",
+   "description": "An open benchmark and an RL-trained vision-language model for reading engineering drawings for manufacturing quotes.",
+   "author": {"@id": "https://dimbench-rl.vercel.app/#author"},
+   "inLanguage": "en"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://dimbench-rl.vercel.app/#author",
+   "name": "Deepesh Kumar Jha",
+   "url": "https://github.com/Deepesh1024",
+   "sameAs": ["https://github.com/Deepesh1024", "https://huggingface.co/deep1024"]
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://dimbench-rl.vercel.app/#dataset",
+   "name": "DimBench-RFQ",
+   "description": "Generated machining drawings (milled blocks, turned shafts, and turned flanges in the hard split) rendered from CAD solids, with exact answer keys for reading title blocks, dimensions, hole and thread callouts, hole tables, stock envelopes and turned profiles. 4,000 training, 500 test and 500 hard items; the hard split uses an unseen part family on a bilingual DIN-style sheet, printed and scanned.",
+   "url": "https://huggingface.co/datasets/deep1024/dimbench-rfq",
+   "sameAs": "https://huggingface.co/datasets/deep1024/dimbench-rfq",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "creator": {"@id": "https://dimbench-rl.vercel.app/#author"},
+   "keywords": ["engineering drawings", "technical drawings", "vision-language models", "document understanding", "manufacturing", "request for quotation", "GD&T", "benchmark"],
+   "isAccessibleForFree": true,
+   "datePublished": "2026-12-09",
+   "distribution": {"@type": "DataDownload", "encodingFormat": "application/x-parquet", "contentUrl": "https://huggingface.co/datasets/deep1024/dimbench-rfq"}
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://dimbench-rl.vercel.app/#code",
+   "name": "DimBench-RL",
+   "description": "Drawing generator, scorer, GRPO training and evaluation code for teaching Qwen3-VL to read engineering drawings.",
+   "codeRepository": "https://github.com/Deepesh1024/DimBench-RL",
+   "programmingLanguage": "Python",
+   "license": "https://opensource.org/licenses/MIT",
+   "author": {"@id": "https://dimbench-rl.vercel.app/#author"}
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://dimbench-rl.vercel.app/#model",
+   "name": "dimbench-rfq-qwen3-vl-4b-grpo",
+   "description": "Qwen3-VL-4B-Instruct trained with GRPO on DimBench-RFQ to read engineering drawings. Scores 90.0% on the held-out test split against 82.0% for the untrained Qwen3-VL-8B.",
+   "url": "https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo",
+   "applicationCategory": "Machine learning model",
+   "operatingSystem": "Any (PyTorch, vLLM)",
+   "license": "https://www.apache.org/licenses/LICENSE-2.0",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "author": {"@id": "https://dimbench-rl.vercel.app/#author"}
+  }
+ ]
+}
+</script>
 <style>
 :root{--paper:#f3eee3;--paper-deep:#e9e1d2;--ink:#292b28;--muted:#5c5e57;--line:#c9c2b4;--orange:#b54816;--orange-bright:#f47a35;--lime:#d8ff4f;--white:#fffdf8;--charcoal:#30322f;--max:1180px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -30,7 +104,8 @@ a:hover{color:#7f2e08}
 .nav-links a:hover{color:var(--orange)}
 .nav-cta{padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--white)!important}
 .nav-cta:hover{background:var(--orange);color:white!important}
-.hero{display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:clamp(36px,6vw,84px);padding:82px 0 60px}
+.hero{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:clamp(28px,4vw,52px);padding:72px 0 54px}
+.hero-copy{max-width:660px}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;color:var(--orange);font-size:16px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
 .eyebrow:before{display:inline-block;width:28px;height:2px;background:var(--orange-bright);content:""}
 h1{max-width:670px;font-size:clamp(42px,6vw,72px);line-height:1.01;letter-spacing:-.055em;font-weight:790}
@@ -45,7 +120,7 @@ h1 em:after{position:absolute;left:0;right:0;bottom:1px;height:8px;background:va
 .button-arrow{font-size:20px;line-height:1}
 .hero-note{margin-top:17px;color:var(--muted);font-size:16px}
 .hero-note a{font-weight:700}
-.hero-visual{position:relative;padding:17px;border:1px solid rgba(41,43,40,.36);border-radius:20px;background:var(--charcoal);box-shadow:12px 14px 0 rgba(41,43,40,.1);transform:rotate(1.25deg)}
+.hero-visual{position:relative;padding:17px;border:1px solid rgba(41,43,40,.36);border-radius:20px;background:var(--charcoal);box-shadow:12px 14px 0 rgba(41,43,40,.1)}
 .hero-visual:before{position:absolute;top:-10px;right:28px;width:62px;height:18px;border:1px solid rgba(41,43,40,.36);border-bottom:0;border-radius:10px 10px 0 0;background:var(--orange-bright);content:""}
 .hero-visual img{width:100%;height:auto;display:block;border-radius:11px;border:1px solid rgba(255,255,255,.18)}
 .visual-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 2px 1px;color:#f3eee3;font-size:16px}
@@ -85,8 +160,14 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.04em}
 .workflow-intro .section-label{color:#fff0c6}
 .workflow-intro h2{margin:12px 0 18px;color:white}
 .workflow-intro p{color:#fff5eb;font-size:17px}
+.workflow-intro p a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.workflow-intro p a:hover{color:var(--lime)}
 .workflow-intro .button{margin-top:24px;border-color:var(--lime);background:var(--lime);color:var(--ink)}
 .workflow-intro .button:hover{background:#c4ed2d}
+.demo-embed{grid-column:1/-1;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white)}
+.demo-embed iframe{display:block;width:100%;height:1340px;border:0}
+@media(max-width:900px){.demo-embed iframe{height:1900px}}
+.demo-embed-note{margin:0;padding:12px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .step{position:relative;min-height:130px;padding:20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,253,248,.68)}
 .step-mark{display:grid;place-items:center;width:30px;height:30px;margin-bottom:14px;border-radius:50%;background:var(--ink);color:var(--lime);font-size:16px;font-weight:750}
@@ -118,11 +199,14 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.04em}
 footer{margin-top:42px;padding:24px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:16px}
 footer .foot-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
 footer a{font-weight:700}
-@media(max-width:900px){.hero{grid-template-columns:1fr 1fr;gap:36px;padding-top:62px}.nav-links{gap:16px}.chart-row{grid-template-columns:1fr}.pdf-card{min-height:250px}.workflow{grid-template-columns:1fr}.scope{grid-template-columns:1fr}.scope h2{max-width:none}.related{grid-template-columns:1fr;gap:8px}}
+@media(max-width:900px){.hero{grid-template-columns:1fr 1fr;gap:28px;padding-top:62px}.hero h1{font-size:clamp(36px,5vw,48px)}.hero .lead{font-size:18px}.nav-links{gap:16px}.chart-row{grid-template-columns:1fr}.pdf-card{min-height:250px}.workflow{grid-template-columns:1fr}.scope{grid-template-columns:1fr}.scope h2{max-width:none}.related{grid-template-columns:1fr;gap:8px}}
 @media(max-width:680px){.wrap{width:min(100% - 36px,var(--max))}.nav{min-height:68px}.nav-links a:not(.nav-cta){display:none}.hero{grid-template-columns:1fr;gap:34px;padding:48px 0 36px}.hero-copy{max-width:580px}.lead{font-size:18px}.hero-visual{max-width:600px;margin:0 auto;transform:rotate(.4deg)}.section{padding:38px 0}.section-heading{display:block}.section-intro{margin-top:10px}.results{padding:22px 18px}.stats{grid-template-columns:1fr;gap:0}.stat,.stat:first-child{padding:16px 0;border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.stat-value{font-size:42px}.stat-label{max-width:none;margin-top:6px}.chart-row{gap:12px}.workflow-intro{padding:26px}.steps{gap:10px}.step{padding:16px;min-height:150px}.two-up{grid-template-columns:1fr}.scope{padding:24px 18px;gap:20px}.scope-list{grid-template-columns:1fr}.related{padding:24px 0}.updates{grid-template-columns:1fr}.resource-row a{flex:1 1 calc(50% - 12px);justify-content:center;text-align:center}footer .foot-inner{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(max-width:390px){.wrap{width:min(100% - 28px,var(--max))}h1{font-size:42px}.hero-actions .button{width:100%}.steps{grid-template-columns:1fr}.step{min-height:0}.visual-caption{align-items:flex-start;flex-direction:column;gap:4px}.resource-row a{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
 </style>
+<link rel="stylesheet" href="part-viewer.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="part-viewer.js"></script>
 </head>
 <body>
 <div class="site-shell">
@@ -130,7 +214,7 @@ footer a{font-weight:700}
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="DimBench-RL home"><span class="brand-mark" aria-hidden="true">D</span><span>DimBench-RL</span></a>
   <nav class="nav-links" aria-label="Main navigation">
-   <a href="#results">Results</a><a href="#workflow">Try it</a><a href="#scope">Scope</a><a href="#updates">Updates</a>
+   <a href="#results">Results</a><a href="#leaderboard">Leaderboard</a><a href="#workflow">Try it</a><a href="#scope">Scope</a><a href="#updates">Updates</a>
    <a class="nav-cta" href="https://github.com/Deepesh1024/DimBench-RL">View project</a>
   </nav>
  </div>
@@ -142,15 +226,46 @@ footer a{font-weight:700}
    <h1 id="hero-title">Read the drawing.<br><em>Then quote.</em></h1>
    <p class="lead">DimBench-RL is for the shops, estimators and buyers who read incoming engineering drawings to prepare a quote. It trains Qwen3-VL to extract printed information, using answer keys from the CAD model.</p>
    <div class="hero-actions">
-    <a class="button primary" href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb">Try the Colab demo <span class="button-arrow" aria-hidden="true">↗</span></a>
+    <a class="button primary" href="#demo">Try it on your drawing <span class="button-arrow" aria-hidden="true">↓</span></a>
     <a class="button" href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo">Get the model <span class="button-arrow" aria-hidden="true">↗</span></a>
    </div>
    <p class="hero-note">A real-drawing test and an engineer's hands-on review are included below. <a href="#field-notes">Jump to field notes</a></p>
   </div>
   <div class="hero-visual">
-   <img src="hero.jpg" alt="Generated engineering drawing comparing a correct tapped-hole reading with a plain-hole reading" width="2000" height="1125" fetchpriority="high">
-   <div class="visual-caption"><span class="caption-tag">Drawing to structured answer</span><span>Generated example</span></div>
+   <img src="hero-results.png" alt="DimBench-RL overview graphic pairing an annotated NIST GD&amp;T drawing with charts for generated, real-drawing, and GD&amp;T baseline results" width="1080" height="607" fetchpriority="high">
+   <div class="visual-caption"><span class="caption-tag">Drawing and benchmark results</span><span>Project overview</span></div>
   </div>
+ </section>
+
+ <section id="part" class="section" aria-labelledby="part-title">
+  <div class="section-heading">
+   <div><div class="section-label">Hover the part</div><h2 id="part-title">What each model read off the drawing</h2></div>
+   <p class="section-intro">Each shaft is built in 3D from its drawing. Pick a model and hover a section: green where it read every value right, red where it did not.</p>
+  </div>
+  <div id="part-viewer" class="pv">
+   <div class="pv-main">
+    <div class="pv-bar">
+     <div class="pv-parts" role="tablist" aria-label="Test shafts"></div>
+     <div class="pv-modes" aria-label="Colour the part by">
+      <button type="button" data-m="grpo4b" aria-pressed="true">Trained 4B</button>
+      <button type="button" data-m="base8b" aria-pressed="false">Untrained 8B</button>
+      <button type="button" data-m="truth" aria-pressed="false">Drawing only</button>
+     </div>
+    </div>
+    <div class="pv-stage">
+     <div class="pv-legend" aria-hidden="true"><span><i style="background:#3f9b55"></i>read right</span><span><i style="background:#d8452f"></i>read wrong</span></div>
+     <div class="pv-hint" aria-hidden="true">Drag to turn · hover or tap a section</div>
+    </div>
+    <div class="pv-features" aria-label="Features of this part"></div>
+   </div>
+   <div class="pv-side">
+    <div class="pv-panel" aria-live="polite"></div>
+    <div class="pv-drawing"></div>
+   </div>
+  </div>
+  <p class="pv-summary">These are five real shafts from the held-out test set, with the answers each model actually gave. The untrained 8B wins two of them. Across all 80 shaft-profile questions in the test set, the trained 4B scores <b>81.3%</b> and the untrained 8B <b>73.1%</b>; the 4B is ahead on 44, behind on 24, level on 12.</p>
+  <noscript><p class="pv-summary">The 3D viewer needs JavaScript. The same answers are in <a href="parts/parts.json">parts.json</a>.</p></noscript>
+  <details class="pv-more"><summary>Every field as a table</summary><div class="pv-table"></div></details>
  </section>
 
  <section id="results" class="section" aria-labelledby="results-title">
@@ -178,19 +293,51 @@ footer a{font-weight:700}
   </div>
  </section>
 
+ <section id="leaderboard" class="section" aria-labelledby="board-title">
+  <div class="section-heading">
+   <div><div class="section-label">Benchmark</div><h2 id="board-title">DimBench-RFQ leaderboard</h2></div>
+   <p class="section-intro">Every model scored on the same 500 <code class="lb-code">test</code> and 500 <code class="lb-code">hard</code> drawings. Partial credit per field; fully correct answers in brackets.</p>
+  </div>
+  <div class="lb">
+   <div class="lb-scroll">
+    <table class="lb-table">
+     <thead><tr><th scope="col">#</th><th scope="col">Model</th><th scope="col">Training</th><th scope="col" class="lb-num"><span class="lb-split">test</span>same parts, new drawings</th><th scope="col" class="lb-num"><span class="lb-split">hard</span>unseen part family and sheet style</th></tr></thead>
+     <tbody>
+      <tr class="lb-top"><td>1</td><th scope="row"><a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo">Qwen3-VL-4B, DimBench GRPO run 2</a><span class="lb-tag">released</span></th><td>GRPO on 4,000 generated drawings</td><td class="lb-num"><b>89.2%</b> <span>(52.2%)</span></td><td class="lb-num">69.7% <span>(18.0%)</span></td></tr>
+      <tr><td>2</td><th scope="row">Qwen3-VL-4B, DimBench GRPO run 1</th><td>GRPO, before empty title cells were added</td><td class="lb-num">88.2% <span>(48.2%)</span></td><td class="lb-num">68.9% <span>(15.0%)</span></td></tr>
+      <tr><td>3</td><th scope="row">Qwen3-VL-8B-Instruct</th><td>none</td><td class="lb-num">81.9% <span>(36.8%)</span></td><td class="lb-num"><b>70.6%</b> <span>(17.6%)</span></td></tr>
+      <tr><td>4</td><th scope="row">Qwen3-VL-4B-Instruct</th><td>none</td><td class="lb-num">78.5% <span>(30.2%)</span></td><td class="lb-num">62.0% <span>(10.8%)</span></td></tr>
+     </tbody>
+    </table>
+   </div>
+   <p class="lb-note">The trained 4B leads on <code class="lb-code">test</code>. On <code class="lb-code">hard</code>, whose flanges and scanned DIN sheets it never trained on, the untrained 8B is slightly ahead. Scores use the dataset's default <code class="lb-code">rfq2</code> version, which adds empty title cells and decoy text; the chart above uses the first version, so its numbers differ slightly. Greedy decoding, scored with the repo's harness; lmms-eval's <code class="lb-code">dimbench_rfq</code> task gives the untrained 4B 79.2% and 61.2%, within a point. <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_RFQ.md">Full results and tests ↗</a></p>
+   <div class="lb-add">
+    <div><h3>Add your model</h3><p>Run it through lmms-eval and open an issue with the output. It goes on the board with a link to your run.</p></div>
+    <pre><code>python -m lmms_eval --model &lt;your_model&gt; \
+  --model_args pretrained=&lt;hf_id&gt; \
+  --tasks dimbench_rfq --batch_size 1</code></pre>
+    <a class="button" href="https://github.com/Deepesh1024/DimBench-RL/issues/new">Submit a score <span class="button-arrow" aria-hidden="true">↗</span></a>
+   </div>
+  </div>
+ </section>
+
  <section id="workflow" class="section workflow" aria-labelledby="workflow-title">
   <div class="workflow-intro">
    <div class="section-label">Start hands-on</div>
    <h2 id="workflow-title">Try it on a drawing</h2>
-   <p>Run the notebook in Colab, upload a drawing and ask about its title block, dimensions, holes or callouts. The model returns a structured answer.</p>
-   <a class="button" href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb">Open the Colab demo <span class="button-arrow" aria-hidden="true">↗</span></a>
-   <p>The model runs in your Colab session. Your drawing is not sent anywhere else.</p>
+   <p>Use the demo below: upload a drawing (PNG, JPG or PDF) or pick an example, and ask about its title block, dimensions, holes or callouts. The model returns a structured answer. Nothing to install.</p>
+   <a class="button" href="https://huggingface.co/spaces/deep1024/dimbench-rl-demo">Open it full screen <span class="button-arrow" aria-hidden="true">↗</span></a>
+   <p>The online demo runs on Hugging Face, so your drawing is uploaded there. For drawings you cannot share, run the <a href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb">Colab notebook</a> instead: the model runs in your own session and the drawing is not sent anywhere else.</p>
   </div>
   <div class="steps" aria-label="Steps to run the demo">
-   <div class="step"><span class="step-mark">A</span><p>Open the notebook in Google Colab.</p></div>
-   <div class="step"><span class="step-mark">B</span><p>Select a GPU runtime and run the notebook.</p></div>
-   <div class="step"><span class="step-mark">C</span><p>Upload a drawing and choose a reading task.</p></div>
-   <div class="step"><span class="step-mark">D</span><p>For best results, export the full sheet as a PNG. Convert PDFs to an image first.</p></div>
+   <div class="step"><span class="step-mark">A</span><p>Scroll to the demo below, or try one of its example drawings.</p></div>
+   <div class="step"><span class="step-mark">B</span><p>Upload the whole sheet as a PNG, JPG or PDF. Page 1 of a PDF is read.</p></div>
+   <div class="step"><span class="step-mark">C</span><p>Choose what to read: title block, hole table, stock size, callouts, dimensions or shaft profile.</p></div>
+   <div class="step"><span class="step-mark">D</span><p>Check the JSON against the drawing. Fields shown as null are not on the sheet.</p></div>
+  </div>
+  <div id="demo" class="demo-embed">
+   <iframe src="https://deep1024-dimbench-rl-demo.hf.space/?embed=1&amp;__theme=light" title="DimBench-RL online demo: read an engineering drawing into JSON" loading="lazy" allow="clipboard-write"></iframe>
+   <p class="demo-embed-note">Runs on a free shared GPU at Hugging Face. If nobody has used it for a while, the first answer waits a minute or two while it starts up. Box not loading? <a href="https://huggingface.co/spaces/deep1024/dimbench-rl-demo">Open the demo on Hugging Face</a>.</p>
   </div>
  </section>
 
@@ -232,6 +379,30 @@ footer a{font-weight:700}
   </div>
  </section>
 
+ <section id="faq" class="section" aria-labelledby="faq-title">
+  <div class="section-heading">
+   <div><div class="section-label">Questions</div><h2 id="faq-title">Frequently asked</h2></div>
+  </div>
+  <div class="faq">
+   <div class="faq-item"><h3>What is DimBench-RL?</h3><p>An open benchmark, DimBench-RFQ, and a vision-language model trained with reinforcement learning to read engineering drawings for manufacturing quotes: title blocks, dimensions, tolerances, hole and thread callouts, hole tables, stock size and turned profiles. The drawings are generated from CAD solids, so every answer key is exact, and each field of an answer is scored separately.</p></div>
+   <div class="faq-item"><h3>How well does the trained model read drawings?</h3><p>Qwen3-VL-4B trained with GRPO scores 90.0% on held-out generated drawings against 82.0% for the untrained Qwen3-VL-8B, twice its size. On 34 unseen real drawings it scores 63.9% against 57.5%. On the hard split, with an unseen part family and a scanned DIN-style sheet, the two are level.</p></div>
+   <div class="faq-item"><h3>How was it trained?</h3><p>GRPO on 4,000 generated drawings with a rule-based reward from the exact answer keys, on one NVIDIA L40S (48 GB): 400 steps, 4 prompts with 8 samples each, about four and a half hours.</p></div>
+   <div class="faq-item"><h3>How do I score my own model?</h3><p>DimBench-RFQ is a built-in task in lmms-eval. Run <code class="lb-code">--tasks dimbench_rfq</code> with any supported model, then <a href="https://github.com/Deepesh1024/DimBench-RL/issues/new">open an issue</a> with the output to join the <a href="#leaderboard">leaderboard</a>.</p></div>
+   <div class="faq-item"><h3>Can it read GD&amp;T?</h3><p>Not yet. On 30 NIST test-case sheets no model reads feature control frames well: tolerance values come through, GD&amp;T symbols mostly do not. The best result so far is 55.3% on the test sheets, by the untrained 8B with OCR text and full-resolution tiles. A GD&amp;T training run is pre-registered.</p></div>
+   <div class="faq-item"><h3>Is it free to use?</h3><p>Yes. The code is MIT, the dataset CC BY 4.0 and the model Apache-2.0. The <a href="https://huggingface.co/spaces/deep1024/dimbench-rl-demo">online demo</a> is free to try, and the <a href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb">Colab notebook</a> runs the model in your own session.</p></div>
+  </div>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+   {"@type":"Question","name":"What is DimBench-RL?","acceptedAnswer":{"@type":"Answer","text":"An open benchmark, DimBench-RFQ, and a vision-language model trained with reinforcement learning to read engineering drawings for manufacturing quotes: title blocks, dimensions, tolerances, hole and thread callouts, hole tables, stock size and turned profiles. The drawings are generated from CAD solids, so every answer key is exact, and each field of an answer is scored separately."}},
+   {"@type":"Question","name":"How well does the trained model read drawings?","acceptedAnswer":{"@type":"Answer","text":"Qwen3-VL-4B trained with GRPO scores 90.0% on held-out generated drawings against 82.0% for the untrained Qwen3-VL-8B, twice its size. On 34 unseen real drawings it scores 63.9% against 57.5%. On the hard split, with an unseen part family and a scanned DIN-style sheet, the two are level."}},
+   {"@type":"Question","name":"How was it trained?","acceptedAnswer":{"@type":"Answer","text":"GRPO on 4,000 generated drawings with a rule-based reward from the exact answer keys, on one NVIDIA L40S (48 GB): 400 steps, 4 prompts with 8 samples each, about four and a half hours."}},
+   {"@type":"Question","name":"How do I score my own model?","acceptedAnswer":{"@type":"Answer","text":"DimBench-RFQ is a built-in task in lmms-eval. Run --tasks dimbench_rfq with any supported model, then open an issue on github.com/Deepesh1024/DimBench-RL with the output to join the leaderboard."}},
+   {"@type":"Question","name":"Can it read GD&T?","acceptedAnswer":{"@type":"Answer","text":"Not yet. On 30 NIST test-case sheets no model reads feature control frames well: tolerance values come through, GD&T symbols mostly do not. The best result so far is 55.3% on the test sheets, by the untrained 8B with OCR text and full-resolution tiles. A GD&T training run is pre-registered."}},
+   {"@type":"Question","name":"Is it free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is MIT, the dataset CC BY 4.0 and the model Apache-2.0. The online demo on Hugging Face is free to try, and the Colab notebook runs the model in your own session."}}
+  ]}
+  </script>
+ </section>
+
  <section class="section" aria-labelledby="related-title">
   <div class="related">
    <div><div class="section-label">Related work</div><h2 id="related-title">Where it fits</h2></div>
@@ -247,6 +418,8 @@ footer a{font-weight:700}
   <ul class="updates">
    <li><time datetime="2026-12-09">9 Dec 2026</time>Model and dataset released on Hugging Face. The <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810">lmms-eval task merged</a>.</li>
    <li><time datetime="2026-12-13">13 Dec 2026</time>Engineer user test and CADGlance PDF check added. GD&amp;T test set pre-registered and its <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">baseline run</a>, then rerun with a corrected question. The <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1841">lmms-eval scorer fix merged with maintainer-added tests</a>.</li>
+   <li><time datetime="2026-12-14">14 Dec 2026</time>OCR text and full-resolution tiles together lift the untrained 8B to 55.3% on the 25 GD&amp;T test sheets, from 29.0% with the image alone (<a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">exploratory run</a>). The first GD&amp;T training run, the 8B on generated GD&amp;T sheets with OCR and tiles, was <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PREREG_GDT.md">pre-registered</a> before any model trained on GD&amp;T.</li>
+   <li><time datetime="2026-12-15">15 Dec 2026</time>Two additions to this page: <a href="#part">3D test shafts</a> coloured by what each model read off the drawing, and a <a href="#leaderboard">leaderboard</a> anyone can add a model to.</li>
   </ul>
   <div class="resource-row" aria-label="Project resources">
    <a href="https://github.com/Deepesh1024/DimBench-RL">Source on GitHub</a>

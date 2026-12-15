@@ -1,0 +1,1036 @@
+{
+ "labels": {
+  "grpo4b": "Trained 4B (GRPO)",
+  "base8b": "Untrained 8B"
+ },
+ "summary": {
+  "n": 80,
+  "grpo4b": 0.8133,
+  "base8b": 0.7314,
+  "grpo4b_wins": 44,
+  "base8b_wins": 24,
+  "ties": 12
+ },
+ "parts": [
+  {
+   "id": 4,
+   "truth": {
+    "segments": [
+     {
+      "dia": 25,
+      "length": 60,
+      "tol": "k6"
+     },
+     {
+      "dia": 20,
+      "length": 55,
+      "tol": "±0.02"
+     }
+    ],
+    "thread": null,
+    "groove": {
+     "width": 2.5,
+     "dia": 23,
+     "x": 41.5
+    },
+    "cross_hole": {
+     "dia": 6,
+     "x": 91.5
+    }
+   },
+   "image": "drawing_000004.png",
+   "projection": "first",
+   "models": {
+    "grpo4b": {
+     "score": 1.0,
+     "pred": {
+      "segments": [
+       {
+        "dia": 25,
+        "length": 60,
+        "tol": "k6"
+       },
+       {
+        "dia": 20,
+        "length": 55,
+        "tol": "±0.02"
+       }
+      ],
+      "thread": null,
+      "groove": {
+       "width": 2.5,
+       "dia": 23,
+       "x": 41.5
+      },
+      "cross_hole": {
+       "dia": 6,
+       "x": 91.5
+      }
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 25,
+       "ok": true
+      },
+      "segments.0.length": {
+       "value": 60,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": "k6",
+       "ok": true
+      },
+      "segments.1.dia": {
+       "value": 20,
+       "ok": true
+      },
+      "segments.1.length": {
+       "value": 55,
+       "ok": true
+      },
+      "segments.1.tol": {
+       "value": "±0.02",
+       "ok": true
+      },
+      "thread": {
+       "value": null,
+       "ok": true
+      },
+      "groove.width": {
+       "value": 2.5,
+       "ok": true
+      },
+      "groove.dia": {
+       "value": 23,
+       "ok": true
+      },
+      "groove.x": {
+       "value": 41.5,
+       "ok": true
+      },
+      "cross_hole.dia": {
+       "value": 6,
+       "ok": true
+      },
+      "cross_hole.x": {
+       "value": 91.5,
+       "ok": true
+      }
+     },
+     "extra": {}
+    },
+    "base8b": {
+     "score": 0.2632,
+     "pred": {
+      "segments": [
+       {
+        "dia": 25,
+        "length": 60,
+        "tol": "k5"
+       },
+       {
+        "dia": 25,
+        "length": 41.5,
+        "tol": null
+       },
+       {
+        "dia": 25,
+        "length": 2.5,
+        "tol": null
+       },
+       {
+        "dia": 20,
+        "length": 55,
+        "tol": "-0.02"
+       },
+       {
+        "dia": 20,
+        "length": 115,
+        "tol": null
+       }
+      ],
+      "thread": null,
+      "groove": {
+       "width": 23,
+       "dia": 23,
+       "x": 101.5
+      },
+      "cross_hole": {
+       "dia": 6,
+       "x": 101.5
+      }
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 25,
+       "ok": true
+      },
+      "segments.0.length": {
+       "value": 60,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": "k5",
+       "ok": false
+      },
+      "segments.1.dia": {
+       "value": 25,
+       "ok": false
+      },
+      "segments.1.length": {
+       "value": 41.5,
+       "ok": false
+      },
+      "segments.1.tol": {
+       "value": null,
+       "ok": false
+      },
+      "thread": {
+       "value": null,
+       "ok": true
+      },
+      "groove.width": {
+       "value": 23,
+       "ok": false
+      },
+      "groove.dia": {
+       "value": 23,
+       "ok": true
+      },
+      "groove.x": {
+       "value": 101.5,
+       "ok": false
+      },
+      "cross_hole.dia": {
+       "value": 6,
+       "ok": true
+      },
+      "cross_hole.x": {
+       "value": 101.5,
+       "ok": false
+      }
+     },
+     "extra": {
+      "segments.2.dia": 25,
+      "segments.2.length": 2.5,
+      "segments.3.dia": 20,
+      "segments.3.length": 55,
+      "segments.3.tol": "-0.02",
+      "segments.4.dia": 20,
+      "segments.4.length": 115
+     }
+    }
+   }
+  },
+  {
+   "id": 60,
+   "truth": {
+    "segments": [
+     {
+      "dia": 25,
+      "length": 15,
+      "tol": null
+     },
+     {
+      "dia": 20,
+      "length": 55,
+      "tol": "k6"
+     }
+    ],
+    "thread": null,
+    "groove": {
+     "width": 3,
+     "dia": 19,
+     "x": 21.0
+    },
+    "cross_hole": {
+     "dia": 6,
+     "x": 6.5
+    }
+   },
+   "image": "drawing_000060.png",
+   "projection": "first",
+   "models": {
+    "grpo4b": {
+     "score": 0.9167,
+     "pred": {
+      "segments": [
+       {
+        "dia": 25,
+        "length": 15,
+        "tol": null
+       },
+       {
+        "dia": 20,
+        "length": 55,
+        "tol": null
+       }
+      ],
+      "thread": null,
+      "groove": {
+       "width": 3,
+       "dia": 19,
+       "x": 21
+      },
+      "cross_hole": {
+       "dia": 6,
+       "x": 6.5
+      }
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 25,
+       "ok": true
+      },
+      "segments.0.length": {
+       "value": 15,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": null,
+       "ok": true
+      },
+      "segments.1.dia": {
+       "value": 20,
+       "ok": true
+      },
+      "segments.1.length": {
+       "value": 55,
+       "ok": true
+      },
+      "segments.1.tol": {
+       "value": null,
+       "ok": false
+      },
+      "thread": {
+       "value": null,
+       "ok": true
+      },
+      "groove.width": {
+       "value": 3,
+       "ok": true
+      },
+      "groove.dia": {
+       "value": 19,
+       "ok": true
+      },
+      "groove.x": {
+       "value": 21,
+       "ok": true
+      },
+      "cross_hole.dia": {
+       "value": 6,
+       "ok": true
+      },
+      "cross_hole.x": {
+       "value": 6.5,
+       "ok": true
+      }
+     },
+     "extra": {}
+    },
+    "base8b": {
+     "score": 0.4706,
+     "pred": {
+      "segments": [
+       {
+        "dia": 52,
+        "length": 15,
+        "tol": null
+       },
+       {
+        "dia": 20,
+        "length": 55,
+        "tol": null
+       },
+       {
+        "dia": 20,
+        "length": 70,
+        "tol": null
+       }
+      ],
+      "thread": {
+       "size": "Ø6 THRU",
+       "length": 3,
+       "end": "right"
+      },
+      "groove": {
+       "width": 3,
+       "dia": 19,
+       "x": 70
+      },
+      "cross_hole": {
+       "dia": 6,
+       "x": 21
+      }
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 52,
+       "ok": false
+      },
+      "segments.0.length": {
+       "value": 15,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": null,
+       "ok": true
+      },
+      "segments.1.dia": {
+       "value": 20,
+       "ok": true
+      },
+      "segments.1.length": {
+       "value": 55,
+       "ok": true
+      },
+      "segments.1.tol": {
+       "value": null,
+       "ok": false
+      },
+      "thread": {
+       "value": null,
+       "ok": true
+      },
+      "groove.width": {
+       "value": 3,
+       "ok": true
+      },
+      "groove.dia": {
+       "value": 19,
+       "ok": true
+      },
+      "groove.x": {
+       "value": 70,
+       "ok": false
+      },
+      "cross_hole.dia": {
+       "value": 6,
+       "ok": true
+      },
+      "cross_hole.x": {
+       "value": 21,
+       "ok": false
+      }
+     },
+     "extra": {
+      "segments.2.dia": 20,
+      "segments.2.length": 70,
+      "thread.size": "Ø6 THRU",
+      "thread.length": 3,
+      "thread.end": "right"
+     }
+    }
+   }
+  },
+  {
+   "id": 89,
+   "truth": {
+    "segments": [
+     {
+      "dia": 17,
+      "length": 30,
+      "tol": "±0.02"
+     },
+     {
+      "dia": 30,
+      "length": 15,
+      "tol": "h6"
+     }
+    ],
+    "thread": null,
+    "groove": {
+     "width": 2,
+     "dia": 29,
+     "x": 35.0
+    },
+    "cross_hole": {
+     "dia": 4,
+     "x": 21.5
+    }
+   },
+   "image": "drawing_000089.png",
+   "projection": "first",
+   "models": {
+    "grpo4b": {
+     "score": 1.0,
+     "pred": {
+      "segments": [
+       {
+        "dia": 17,
+        "length": 30,
+        "tol": "±0.02"
+       },
+       {
+        "dia": 30,
+        "length": 15,
+        "tol": "h6"
+       }
+      ],
+      "thread": null,
+      "groove": {
+       "width": 2,
+       "dia": 29,
+       "x": 35
+      },
+      "cross_hole": {
+       "dia": 4,
+       "x": 21.5
+      }
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 17,
+       "ok": true
+      },
+      "segments.0.length": {
+       "value": 30,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": "±0.02",
+       "ok": true
+      },
+      "segments.1.dia": {
+       "value": 30,
+       "ok": true
+      },
+      "segments.1.length": {
+       "value": 15,
+       "ok": true
+      },
+      "segments.1.tol": {
+       "value": "h6",
+       "ok": true
+      },
+      "thread": {
+       "value": null,
+       "ok": true
+      },
+      "groove.width": {
+       "value": 2,
+       "ok": true
+      },
+      "groove.dia": {
+       "value": 29,
+       "ok": true
+      },
+      "groove.x": {
+       "value": 35,
+       "ok": true
+      },
+      "cross_hole.dia": {
+       "value": 4,
+       "ok": true
+      },
+      "cross_hole.x": {
+       "value": 21.5,
+       "ok": true
+      }
+     },
+     "extra": {}
+    },
+    "base8b": {
+     "score": 0.7143,
+     "pred": {
+      "segments": [
+       {
+        "dia": 17,
+        "length": 30,
+        "tol": "±0.02"
+       },
+       {
+        "dia": 30,
+        "length": 15,
+        "tol": "h6"
+       },
+       {
+        "dia": 4,
+        "length": 2,
+        "tol": null
+       }
+      ],
+      "thread": null,
+      "groove": {
+       "width": 29,
+       "dia": 29,
+       "x": 45
+      },
+      "cross_hole": {
+       "dia": 4,
+       "x": 21.5
+      }
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 17,
+       "ok": true
+      },
+      "segments.0.length": {
+       "value": 30,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": "±0.02",
+       "ok": true
+      },
+      "segments.1.dia": {
+       "value": 30,
+       "ok": true
+      },
+      "segments.1.length": {
+       "value": 15,
+       "ok": true
+      },
+      "segments.1.tol": {
+       "value": "h6",
+       "ok": true
+      },
+      "thread": {
+       "value": null,
+       "ok": true
+      },
+      "groove.width": {
+       "value": 29,
+       "ok": false
+      },
+      "groove.dia": {
+       "value": 29,
+       "ok": true
+      },
+      "groove.x": {
+       "value": 45,
+       "ok": false
+      },
+      "cross_hole.dia": {
+       "value": 4,
+       "ok": true
+      },
+      "cross_hole.x": {
+       "value": 21.5,
+       "ok": true
+      }
+     },
+     "extra": {
+      "segments.2.dia": 4,
+      "segments.2.length": 2
+     }
+    }
+   }
+  },
+  {
+   "id": 19,
+   "truth": {
+    "segments": [
+     {
+      "dia": 16,
+      "length": 60,
+      "tol": null
+     },
+     {
+      "dia": 50,
+      "length": 15,
+      "tol": null
+     },
+     {
+      "dia": 10,
+      "length": 20,
+      "tol": null
+     }
+    ],
+    "thread": {
+     "size": "M16x1.5",
+     "length": 30,
+     "end": "left"
+    },
+    "groove": null,
+    "cross_hole": null
+   },
+   "image": "drawing_000019.png",
+   "projection": "first",
+   "models": {
+    "grpo4b": {
+     "score": 0.625,
+     "pred": {
+      "segments": [
+       {
+        "dia": 30,
+        "length": 60,
+        "tol": null
+       },
+       {
+        "dia": 20,
+        "length": 15,
+        "tol": null
+       },
+       {
+        "dia": 20,
+        "length": 20,
+        "tol": null
+       }
+      ],
+      "thread": {
+       "size": "M16x1.5-6g",
+       "length": 60,
+       "end": "left"
+      },
+      "groove": null,
+      "cross_hole": {
+       "dia": 20,
+       "x": 95
+      }
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 30,
+       "ok": false
+      },
+      "segments.0.length": {
+       "value": 60,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": null,
+       "ok": true
+      },
+      "segments.1.dia": {
+       "value": 20,
+       "ok": false
+      },
+      "segments.1.length": {
+       "value": 15,
+       "ok": true
+      },
+      "segments.1.tol": {
+       "value": null,
+       "ok": true
+      },
+      "segments.2.dia": {
+       "value": 20,
+       "ok": false
+      },
+      "segments.2.length": {
+       "value": 20,
+       "ok": true
+      },
+      "segments.2.tol": {
+       "value": null,
+       "ok": true
+      },
+      "thread.size": {
+       "value": "M16x1.5-6g",
+       "ok": true
+      },
+      "thread.length": {
+       "value": 60,
+       "ok": false
+      },
+      "thread.end": {
+       "value": "left",
+       "ok": true
+      },
+      "groove": {
+       "value": null,
+       "ok": true
+      },
+      "cross_hole": {
+       "value": null,
+       "ok": true
+      }
+     },
+     "extra": {
+      "cross_hole.dia": 20,
+      "cross_hole.x": 95
+     }
+    },
+    "base8b": {
+     "score": 0.8571,
+     "pred": {
+      "segments": [
+       {
+        "dia": 30,
+        "length": 60,
+        "tol": "2X C1.5"
+       },
+       {
+        "dia": 50,
+        "length": 15,
+        "tol": null
+       },
+       {
+        "dia": 10,
+        "length": 20,
+        "tol": null
+       }
+      ],
+      "thread": {
+       "size": "M16x1.5-6g",
+       "length": 30,
+       "end": "left"
+      },
+      "groove": null,
+      "cross_hole": null
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 30,
+       "ok": false
+      },
+      "segments.0.length": {
+       "value": 60,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": "2X C1.5",
+       "ok": false
+      },
+      "segments.1.dia": {
+       "value": 50,
+       "ok": true
+      },
+      "segments.1.length": {
+       "value": 15,
+       "ok": true
+      },
+      "segments.1.tol": {
+       "value": null,
+       "ok": true
+      },
+      "segments.2.dia": {
+       "value": 10,
+       "ok": true
+      },
+      "segments.2.length": {
+       "value": 20,
+       "ok": true
+      },
+      "segments.2.tol": {
+       "value": null,
+       "ok": true
+      },
+      "thread.size": {
+       "value": "M16x1.5-6g",
+       "ok": true
+      },
+      "thread.length": {
+       "value": 30,
+       "ok": true
+      },
+      "thread.end": {
+       "value": "left",
+       "ok": true
+      },
+      "groove": {
+       "value": null,
+       "ok": true
+      },
+      "cross_hole": {
+       "value": null,
+       "ok": true
+      }
+     },
+     "extra": {}
+    }
+   }
+  },
+  {
+   "id": 54,
+   "truth": {
+    "segments": [
+     {
+      "dia": 16,
+      "length": 30,
+      "tol": "h7"
+     },
+     {
+      "dia": 20,
+      "length": 30,
+      "tol": null
+     },
+     {
+      "dia": 15,
+      "length": 40,
+      "tol": null
+     }
+    ],
+    "thread": null,
+    "groove": null,
+    "cross_hole": {
+     "dia": 5,
+     "x": 7.5
+    }
+   },
+   "image": "drawing_000054.png",
+   "projection": "third",
+   "models": {
+    "grpo4b": {
+     "score": 0.8462,
+     "pred": {
+      "segments": [
+       {
+        "dia": 17,
+        "length": 30,
+        "tol": null
+       },
+       {
+        "dia": 20,
+        "length": 30,
+        "tol": null
+       },
+       {
+        "dia": 15,
+        "length": 40,
+        "tol": null
+       }
+      ],
+      "thread": null,
+      "groove": null,
+      "cross_hole": {
+       "dia": 5,
+       "x": 7.5
+      }
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 17,
+       "ok": false
+      },
+      "segments.0.length": {
+       "value": 30,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": null,
+       "ok": false
+      },
+      "segments.1.dia": {
+       "value": 20,
+       "ok": true
+      },
+      "segments.1.length": {
+       "value": 30,
+       "ok": true
+      },
+      "segments.1.tol": {
+       "value": null,
+       "ok": true
+      },
+      "segments.2.dia": {
+       "value": 15,
+       "ok": true
+      },
+      "segments.2.length": {
+       "value": 40,
+       "ok": true
+      },
+      "segments.2.tol": {
+       "value": null,
+       "ok": true
+      },
+      "thread": {
+       "value": null,
+       "ok": true
+      },
+      "groove": {
+       "value": null,
+       "ok": true
+      },
+      "cross_hole.dia": {
+       "value": 5,
+       "ok": true
+      },
+      "cross_hole.x": {
+       "value": 7.5,
+       "ok": true
+      }
+     },
+     "extra": {}
+    },
+    "base8b": {
+     "score": 1.0,
+     "pred": {
+      "segments": [
+       {
+        "dia": 16,
+        "length": 30,
+        "tol": "h7"
+       },
+       {
+        "dia": 20,
+        "length": 30,
+        "tol": null
+       },
+       {
+        "dia": 15,
+        "length": 40,
+        "tol": null
+       }
+      ],
+      "thread": null,
+      "groove": null,
+      "cross_hole": {
+       "dia": 5,
+       "x": 7.5
+      }
+     },
+     "fields": {
+      "segments.0.dia": {
+       "value": 16,
+       "ok": true
+      },
+      "segments.0.length": {
+       "value": 30,
+       "ok": true
+      },
+      "segments.0.tol": {
+       "value": "h7",
+       "ok": true
+      },
+      "segments.1.dia": {
+       "value": 20,
+       "ok": true
+      },
+      "segments.1.length": {
+       "value": 30,
+       "ok": true
+      },
+      "segments.1.tol": {
+       "value": null,
+       "ok": true
+      },
+      "segments.2.dia": {
+       "value": 15,
+       "ok": true
+      },
+      "segments.2.length": {
+       "value": 40,
+       "ok": true
+      },
+      "segments.2.tol": {
+       "value": null,
+       "ok": true
+      },
+      "thread": {
+       "value": null,
+       "ok": true
+      },
+      "groove": {
+       "value": null,
+       "ok": true
+      },
+      "cross_hole.dia": {
+       "value": 5,
+       "ok": true
+      },
+      "cross_hole.x": {
+       "value": 7.5,
+       "ok": true
+      }
+     },
+     "extra": {}
+    }
+   }
+  }
+ ]
+}

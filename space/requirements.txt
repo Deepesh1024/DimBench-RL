@@ -1,0 +1,10 @@
+torch
+torchvision
+transformers>=5.22
+accelerate
+spaces
+pandas
+pyarrow
+pypdfium2
+pillow
+huggingface_hub

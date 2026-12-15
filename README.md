@@ -12,6 +12,7 @@
   <a href="https://huggingface.co/datasets/deep1024/dimbench-rfq"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-dimbench--rfq-FFD21E?style=for-the-badge" alt="Dataset on Hugging Face: dimbench-rfq"/></a>
   <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq"><img src="https://img.shields.io/badge/lmms--eval-dimbench__rfq-2563EB?style=for-the-badge" alt="Task in lmms-eval: dimbench_rfq"/></a>
   <a href="https://dimbench-rl.vercel.app"><img src="https://img.shields.io/badge/website-dimbench--rl.vercel.app-111827?style=for-the-badge" alt="Website: dimbench-rl.vercel.app"/></a>
+  <a href="https://cadglance.vercel.app"><img src="https://img.shields.io/badge/app-CADGlance%20workspace-F47A35?style=for-the-badge" alt="App: CADGlance RFQ workspace"/></a>
 </p>
 
 <p align="center">
@@ -29,7 +30,9 @@ tolerances, hole and thread callouts, the hole table and the stock size, which i
 part from a request for quotation (RFQ). When a field is not on the drawing it answers `null` instead of guessing.
 It is a 4B Qwen3-VL fine-tune that runs on a free Colab T4 GPU. Try it on your own drawing in
 [Colab](https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb) or see worked
-examples on the [website](https://dimbench-rl.vercel.app).
+examples on the [website](https://dimbench-rl.vercel.app). To use it on a whole RFQ, open
+[CADGlance](https://cadglance.vercel.app) ([source](https://github.com/Deepesh1024/cad-glance)): it reads the drawing
+with this model, checks it against the customer's 3D model and maps the quote onto the part.
 
 It covers milled blocks and turned shafts on single sheets. It does not yet read GD&T feature control
 frames, section views, sheet-metal bend tables or assembly BOMs, so check its output against the drawing.

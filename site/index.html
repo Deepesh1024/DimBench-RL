@@ -167,6 +167,12 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.04em}
 .demo-embed{grid-column:1/-1;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white)}
 .demo-embed iframe{display:block;width:100%;height:1340px;border:0}
 @media(max-width:900px){.demo-embed iframe{height:1900px}}
+.workspace-card{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--white)}
+.workspace-card img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.workspace-card h3{margin:8px 0 10px;font-size:26px;line-height:1.15}
+.workspace-card p{margin:0 0 16px;color:var(--muted)}
+.workspace-card .actions{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.workspace-card{grid-template-columns:1fr}}
 .demo-embed-note{margin:0;padding:12px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .step{position:relative;min-height:130px;padding:20px;border:1px solid var(--line);border-radius:14px;background:rgba(255,253,248,.68)}
@@ -214,7 +220,7 @@ footer a{font-weight:700}
  <div class="wrap nav">
   <a class="brand" href="#top" aria-label="DimBench-RL home"><span class="brand-mark" aria-hidden="true">D</span><span>DimBench-RL</span></a>
   <nav class="nav-links" aria-label="Main navigation">
-   <a href="#results">Results</a><a href="#leaderboard">Leaderboard</a><a href="#workflow">Try it</a><a href="#scope">Scope</a><a href="#updates">Updates</a>
+   <a href="#results">Results</a><a href="#leaderboard">Leaderboard</a><a href="#workflow">Try it</a><a href="#workspace">Workspace</a><a href="#scope">Scope</a><a href="#updates">Updates</a>
    <a class="nav-cta" href="https://github.com/Deepesh1024/DimBench-RL">View project</a>
   </nav>
  </div>
@@ -339,6 +345,15 @@ footer a{font-weight:700}
    <iframe src="https://deep1024-dimbench-rl-demo.hf.space/?embed=1&amp;__theme=light" title="DimBench-RL online demo: read an engineering drawing into JSON" loading="lazy" allow="clipboard-write"></iframe>
    <p class="demo-embed-note">Runs on a free shared GPU at Hugging Face. If nobody has used it for a while, the first answer waits a minute or two while it starts up. Box not loading? <a href="https://huggingface.co/spaces/deep1024/dimbench-rl-demo">Open the demo on Hugging Face</a>.</p>
   </div>
+  <div id="workspace" class="workspace-card">
+   <a href="https://cadglance.vercel.app"><img src="cadglance.jpg" width="1440" height="900" loading="lazy" alt="CADGlance: hovering a line of the quote lights up the two holes it drills on the 3D part"></a>
+   <div>
+    <div class="section-label">Use it on a whole RFQ</div>
+    <h3>CADGlance: this model inside a quoting workspace</h3>
+    <p>Drop in a customer's STEP model and PDF drawing, or open a sample. The model reads the drawing, the 3D part is measured, the two are checked against each other, and every line of the quote lights up the faces it machines. Drawings on their own are rebuilt in 3D.</p>
+    <div class="actions"><a class="button primary" href="https://cadglance.vercel.app">Open CADGlance <span class="button-arrow" aria-hidden="true">↗</span></a><a class="button" href="https://github.com/Deepesh1024/cad-glance">Source on GitHub</a></div>
+   </div>
+  </div>
  </section>
 
  <section id="field-notes" class="section" aria-labelledby="field-title">
@@ -419,12 +434,14 @@ footer a{font-weight:700}
    <li><time datetime="2026-12-09">9 Dec 2026</time>Model and dataset released on Hugging Face. The <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810">lmms-eval task merged</a>.</li>
    <li><time datetime="2026-12-13">13 Dec 2026</time>Engineer user test and CADGlance PDF check added. GD&amp;T test set pre-registered and its <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">baseline run</a>, then rerun with a corrected question. The <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1841">lmms-eval scorer fix merged with maintainer-added tests</a>.</li>
    <li><time datetime="2026-12-14">14 Dec 2026</time>OCR text and full-resolution tiles together lift the untrained 8B to 55.3% on the 25 GD&amp;T test sheets, from 29.0% with the image alone (<a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">exploratory run</a>). The first GD&amp;T training run, the 8B on generated GD&amp;T sheets with OCR and tiles, was <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PREREG_GDT.md">pre-registered</a> before any model trained on GD&amp;T.</li>
+   <li><time datetime="2026-12-15">15 Dec 2026</time><a href="https://cadglance.vercel.app">CADGlance</a> is live: an open-source RFQ workspace that puts this model next to the customer's 3D model, cross-checks the two and maps the quote onto the part.</li>
    <li><time datetime="2026-12-15">15 Dec 2026</time>Two additions to this page: <a href="#part">3D test shafts</a> coloured by what each model read off the drawing, and a <a href="#leaderboard">leaderboard</a> anyone can add a model to.</li>
   </ul>
   <div class="resource-row" aria-label="Project resources">
    <a href="https://github.com/Deepesh1024/DimBench-RL">Source on GitHub</a>
    <a href="https://huggingface.co/datasets/deep1024/dimbench-rfq">Dataset on Hugging Face</a>
    <a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo">Model on Hugging Face</a>
+   <a href="https://cadglance.vercel.app">CADGlance workspace</a>
    <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq">Task in lmms-eval</a>
   </div>
  </section>

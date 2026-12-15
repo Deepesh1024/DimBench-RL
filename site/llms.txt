@@ -29,6 +29,7 @@
 
 ## Links
 
+- CADGlance, an open-source RFQ workspace built on this model (drawing + 3D model, cross-check, quote mapped to the part): https://cadglance.vercel.app (source: https://github.com/Deepesh1024/cad-glance)
 - [Website](https://dimbench-rl.vercel.app/): results, 3D test parts coloured by what each model read, leaderboard
 - [Code and full results](https://github.com/Deepesh1024/DimBench-RL): generator, scorer, training, evaluation, pre-registrations
 - [Dataset on Hugging Face](https://huggingface.co/datasets/deep1024/dimbench-rfq)

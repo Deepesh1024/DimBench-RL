@@ -233,6 +233,35 @@ Reproduce: `python summarize.py --dir results_oshw2`, `python compare.py --dir r
 grpo4b_rfq2_tok512 --b base4b_tok1024`, and `python real_checks.py --dir results_oshw2 --split oshw2` (add
 `--relabel` for the corrected labels).
 
+## Exploratory: dropping plain dimensions from callouts (16 Dec 2026, no model run)
+
+Not registered. The rule was written after reading set 2's outputs, so the set 2 gain below is exploratory and
+counts only if it holds on a real set that played no part in writing it.
+
+Point 5 above found that the models list plain dimension values as callouts. `postprocess.py` drops answer strings
+that are only a number, with an optional `R`, unit, tolerance or degree sign (`.250`, `70.4`, `R5`, `18.80 ±0.1`).
+Strings with a diameter sign, thread, count, words or brackets are kept (`Ø6.35`, `[0.250]`, `4X Ø5.5`). It is
+applied to the saved outputs and rescored; nothing is rerun.
+
+| model | set 2, all (corrected labels) | set 2, `read_callouts` | set 1, all | synthetic `test` | synthetic `hard` |
+|---|---|---|---|---|---|
+| untrained 4B | 60.7% -> 63.8% | 49.4% -> 59.9% | 81.7% -> 81.9% | 79.6% -> 79.6% | 64.7% -> 64.7% |
+| untrained 8B | 60.4% -> 61.8% | 45.0% -> 49.7% | 80.9% -> 81.3% | 82.0% -> 82.0% | 71.8% -> 71.8% |
+| GRPO 4B, run 1 | 65.7% -> 68.2% | 49.9% -> 58.2% | 84.1% -> 84.3% | 89.8% -> 89.8% | 71.7% -> 71.7% |
+| **GRPO 4B, run 2** | **66.7% -> 69.5%** | **50.5% -> 59.9%** | 87.7% -> 87.8% | 90.0% -> 90.0% | 72.3% -> 72.3% |
+
+Synthetic columns are `results_rfq`; `results_rfq2` moves by at most 0.1 point. Across every set and model the rule
+dropped no string that was in an answer key (69 strings dropped from run 2's set 2 answers). It does not change the
+order of the models: run 2 still leads the untrained 8B on set 2, by 7.7 points instead of 6.3.
+
+Where run 2 still loses points on set 2 (corrected labels, before the rule): callouts 45% of the lost points,
+stock envelope 29%, hole tables 15%, title block 11%. On the envelope the model gives a feature's size as the
+part's (a pocket depth as the height, a bore as the largest diameter). CADGlance already takes the envelope from
+the STEP model when there is one.
+
+Reproduce: `python postprocess.py --dir results_oshw2 --split oshw2 --labels real/oshw2/labels.json`, and the same
+with `--dir results_real2 --split oshw --labels real/oshw/labels.json` and `--dir results_rfq --split test|hard`.
+
 ## What to change next
 
 1. ~~**Train `null`**~~: done in run 2, above. Still to do: keep the title field from going `null`, either with

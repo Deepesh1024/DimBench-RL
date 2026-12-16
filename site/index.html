@@ -291,7 +291,7 @@ footer a{font-weight:700}
      <figcaption class="chart-caption">Results across generated and real drawing tests. <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_RFQ.md">Generated-set details</a>.</figcaption>
     </figure>
     <aside class="pdf-card">
-     <div><div class="section-label">PDF text check</div><h3>CADGlance checks printed values against the PDF itself.</h3><p>On the clean real PDFs measured, it did not change the trained model's score: <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PDF_CHECK.md">87.7% before and after on set one, and 66.7% before and after on set two</a>.</p></div>
+     <div><div class="section-label">PDF text check</div><h3>CADGlance checks printed values against the PDF itself.</h3><p>On the clean real PDFs measured, it barely changed the trained model's score: <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PDF_CHECK.md">87.7% before and after on set one, and 66.7% to 67.2% on set two</a>.</p></div>
      <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PDF_CHECK.md">Read what the check measured ↗</a>
     </aside>
    </div>
@@ -389,7 +389,7 @@ footer a{font-weight:700}
     <li>It does not read GD&amp;T yet.</li>
     <li>Training covers generated milled blocks and turned shafts. Sheet metal and castings are outside that range.</li>
     <li>It reads drawing information. It does not judge whether a part can be made.</li>
-    <li>CADGlance checks values against PDF text; it did not improve scores in the measured clean-PDF test.</li>
+    <li>CADGlance checks values against PDF text; it raised scores by half a point at most in the measured clean-PDF test.</li>
    </ul>
   </div>
  </section>

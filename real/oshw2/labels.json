@@ -42,43 +42,43 @@
     },
     "oshw2_arcblue-clamping_block_p1": {
       "project": "ArcBlue HMT Lite telescope mount and focuser",
-      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-clamping_block.pdf",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/clamping_block.pdf",
       "licence": "CERN-OHL-S-2.0",
       "author": "ArcBlue-HMT-Lite contributors"
     },
     "oshw2_arcblue-focuser_mount_block_p1": {
       "project": "ArcBlue HMT Lite telescope mount and focuser",
-      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-focuser_mount_block.pdf",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/focuser_mount_block.pdf",
       "licence": "CERN-OHL-S-2.0",
       "author": "ArcBlue-HMT-Lite contributors"
     },
     "oshw2_arcblue-focuser_drawtube_p1": {
       "project": "ArcBlue HMT Lite telescope mount and focuser",
-      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-focuser_drawtube.pdf",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/focuser_drawtube.pdf",
       "licence": "CERN-OHL-S-2.0",
       "author": "ArcBlue-HMT-Lite contributors"
     },
     "oshw2_arcblue-m78_to_m56_adapter_ring_p1": {
       "project": "ArcBlue HMT Lite telescope mount and focuser",
-      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-m78_to_m56_adapter_ring.pdf",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/m78_to_m56_adapter_ring.pdf",
       "licence": "CERN-OHL-S-2.0",
       "author": "ArcBlue-HMT-Lite contributors"
     },
     "oshw2_arcblue-mirror_cell_base_p1": {
       "project": "ArcBlue HMT Lite telescope mount and focuser",
-      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-mirror_cell_base.pdf",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/mirror_cell_base.pdf",
       "licence": "CERN-OHL-S-2.0",
       "author": "ArcBlue-HMT-Lite contributors"
     },
     "oshw2_arcblue-ptfe_pad_block_p1": {
       "project": "ArcBlue HMT Lite telescope mount and focuser",
-      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-ptfe_pad_block.pdf",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/ptfe_pad_block.pdf",
       "licence": "CERN-OHL-S-2.0",
       "author": "ArcBlue-HMT-Lite contributors"
     },
     "oshw2_arcblue-spider_vane_support_block_p1": {
       "project": "ArcBlue HMT Lite telescope mount and focuser",
-      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/arcblue-spider_vane_support_block.pdf",
+      "url": "https://github.com/guansk/ArcBlue-HMT-Lite/blob/main/fabrication_drawings/spider_vane_support_block.pdf",
       "licence": "CERN-OHL-S-2.0",
       "author": "ArcBlue-HMT-Lite contributors"
     },
@@ -174,7 +174,7 @@
     },
     "oshw2_asimov_asv1_300_06b_p1": {
       "project": "Asimov v1 open-source humanoid robot",
-      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_300_06B.pdf",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_300_06B.PDF",
       "licence": "CERN-OHL-S-2.0",
       "author": "Asimov Inc. and contributors"
     },
@@ -192,7 +192,7 @@
     },
     "oshw2_asimov_asv1_500_17b_p1": {
       "project": "Asimov v1 open-source humanoid robot",
-      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_17B.pdf",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_17B.PDF",
       "licence": "CERN-OHL-S-2.0",
       "author": "Asimov Inc. and contributors"
     },
@@ -204,7 +204,7 @@
     },
     "oshw2_asimov_asv1_500_24a_ss_p1": {
       "project": "Asimov v1 open-source humanoid robot",
-      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_24A_SS.pdf",
+      "url": "https://github.com/menloresearch/asimov-1/tree/main/mechanical/ASV1/Docs/Drawing_thread_parts/ASV1_500_24A_SS.PDF",
       "licence": "CERN-OHL-S-2.0",
       "author": "Asimov Inc. and contributors"
     }

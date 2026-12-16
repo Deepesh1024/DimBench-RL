@@ -6,7 +6,8 @@ The check is the one in CADGlance (github.com/Deepesh1024/cad-glance); ingest.py
 
 No GPU: it takes replies the model already gave (eval_vllm.py outputs), snaps them to each sheet's PDF text, and
 scores before and after against the current labels in real/<set>/labels.json. Source PDFs: real/oshw/pdf/ (local),
-and for oshw2 the URLs in its labels, downloaded once to real/oshw2/pdf/.
+and for oshw2 real/oshw2/pdf/, where a copy named after the sheet is used first and the URL in the labels second. The
+Zenodo and Mendeley drawings (14 sheets) have no direct link: download them from the pages in the labels.
 """
 import collections
 import json
@@ -29,20 +30,25 @@ def _pdf_for(set_name, sheet, labels):
     d = os.path.join("real", set_name, "pdf")
     if set_name == "oshw":
         return os.path.join(d, base + ".pdf"), page
-    url = re.sub(r"^https://github\.com/([^/]+)/([^/]+)/(?:blob|tree)/", r"https://raw.githubusercontent.com/\1/\2/",
-                 labels["sources"][sheet]["url"])
-    name = os.path.basename(url.rstrip("/"))
-    path = os.path.join(d, name if name.lower().endswith(".pdf") else name + ".pdf")
-    if not os.path.exists(path):
-        os.makedirs(d, exist_ok=True)
-        try:
-            urllib.request.urlretrieve(url, path)
-        except OSError as e:
-            print(f"no PDF for {sheet} ({e}); its answers are scored unchecked")
-            return None, page
-        if open(path, "rb").read(5) != b"%PDF-":
-            os.remove(path)
-            print(f"{url} is not a PDF; {sheet} is scored unchecked")
+    plain = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+    local = {plain(f[:-4]): os.path.join(d, f) for f in (os.listdir(d) if os.path.isdir(d) else [])
+             if f.lower().endswith(".pdf")}
+    path = local.get(plain(base[len(set_name) + 1:]))  # a copy saved under the sheet's own name
+    if path is None:
+        url = re.sub(r"^https://github\.com/([^/]+)/([^/]+)/(?:blob|tree)/",
+                     r"https://raw.githubusercontent.com/\1/\2/", labels["sources"][sheet]["url"])
+        name = os.path.basename(url.rstrip("/"))
+        path = os.path.join(d, name if name.lower().endswith(".pdf") else name + ".pdf")
+        if not os.path.exists(path):
+            os.makedirs(d, exist_ok=True)
+            try:
+                urllib.request.urlretrieve(url, path)
+            except OSError as e:
+                print(f"no PDF for {sheet} ({e}); its answers are scored unchecked")
+                return None, page
+    with open(path, "rb") as f:  # checked on every run: a web page saved as .pdf once passed as a PDF without text
+        if f.read(5) != b"%PDF-":
+            print(f"{path} is not a PDF; {sheet} is scored unchecked")
             return None, page
     return path, page
 
@@ -95,6 +101,8 @@ def run(set_name, outputs, report=None):
                          f"{100 * s1 / n:.1f}% | {100 * s2 / n:.1f}% |")
         stats_lines.append(f"- `{name}`: checked strings {dict(st)}; items whose score changed with the PDF check: "
                            f"{moved['better']} better, {moved['worse']} worse, {moved['same']} unchanged.")
+    have = [ix for ix in index.values() if ix is not None]
+    stats_lines.append(f"- sheets with text strings to check: {len(index)}, of which {len(have)} had a readable PDF.")
     out = "\n".join(lines) + "\n\n" + "\n".join(stats_lines) + "\n"
     print(out)
     if report:

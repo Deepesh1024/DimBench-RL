@@ -9,7 +9,7 @@ drawing sets ([`RESULTS_REAL.md`](RESULTS_REAL.md)), applies the check, and scor
 against the same answer keys. The third column also sets title-block values that are not on the sheet to null.
 `pdf_check/ingest.py` and `pdf_check/snap.py` are copies of CADGlance's.
 
-## Result: half a point at most on clean CAD PDFs
+## Result: under a point on clean CAD PDFs
 
 Mean partial-credit score over all questions:
 

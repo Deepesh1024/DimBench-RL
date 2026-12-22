@@ -19,3 +19,13 @@ real/oshw2/pdf/
 
 # generated GD&T sheets (make_gdt.py): rebuilt from seeds
 real/gdtgen/
+
+# generator v3 and the run 2 splits fetched for its evaluation
+outrfq2/
+outrfq3/
+azure/.state/
+
+# Kaggle dry-run bundle (built by kaggle/make_bundle.py)
+kaggle/dist/
+# Local GPU bundle (built by local_gpu/make_bundle.sh)
+local_gpu/dist/

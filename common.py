@@ -7,7 +7,11 @@ from drawings import make
 
 MODEL = "Qwen/Qwen3-VL-2B-Instruct"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-DTYPE = torch.bfloat16 if DEVICE == "cuda" else torch.float32
+# bf16 needs compute capability 8 or more (A100, L40S, H100; ROCm's MI300X reports 9). Older GPUs such as Kaggle's
+# T4 (7.5) fall back to fp16; that is only for pipeline dry runs (kaggle/), every reported run used bf16.
+BF16 = DEVICE == "cuda" and torch.cuda.get_device_capability()[0] >= 8
+FP16 = DEVICE == "cuda" and not BF16
+DTYPE = torch.bfloat16 if BF16 else torch.float16 if FP16 else torch.float32
 
 
 def user_turn(q):

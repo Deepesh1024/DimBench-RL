@@ -19,7 +19,7 @@ import collections
 from datasets import Dataset, Image, List
 from trl import SFTConfig, SFTTrainer
 
-from common import DEVICE, MODEL, load, lora, maker, real_items
+from common import BF16, DEVICE, FP16, MODEL, load, lora, maker, real_items
 
 a = argparse.ArgumentParser()
 a.add_argument("--model", default=MODEL); a.add_argument("--out", default="out/sft")
@@ -48,7 +48,7 @@ print("images per item:", dict(collections.Counter(len(x) for x in data["images"
 m, p = load(c.model, bits=c.bits)
 print(f"bits={c.bits or 16}", flush=True)
 args = SFTConfig(output_dir=c.out, max_steps=c.steps, per_device_train_batch_size=c.batch // 4 if DEVICE == "cuda" else 1,
-                 gradient_accumulation_steps=4, learning_rate=c.lr, bf16=DEVICE == "cuda", use_cpu=DEVICE == "cpu",
+                 gradient_accumulation_steps=4, learning_rate=c.lr, bf16=BF16, fp16=FP16, use_cpu=DEVICE == "cpu",
                  gradient_checkpointing=DEVICE == "cuda", logging_steps=1, save_steps=100, save_total_limit=2,
                  report_to="none", seed=c.seed, max_length=None)  # never cut the image tokens
 t = SFTTrainer(model=m, processing_class=p, args=args, train_dataset=data, peft_config=lora())

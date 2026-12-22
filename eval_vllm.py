@@ -21,6 +21,7 @@ a.add_argument("--n", type=int, default=500)
 a.add_argument("--max-new", default="1024", help="one or more token budgets, e.g. 256,1024")
 a.add_argument("--dir", default="results_v2")
 a.add_argument("--gpu-util", type=float, default=0.85)
+a.add_argument("--dtype", default="bfloat16", help="float16 only for GPUs without bf16, such as Kaggle's T4 (dry runs)")
 a.add_argument("--max-len", type=int, default=0, help="prompt budget in tokens; default 4096, or 8192 for +tiles splits")
 c = a.parse_args()
 
@@ -44,7 +45,7 @@ else:
 
 budgets = [int(x) for x in c.max_new.split(",")]
 n_img = 5 if any("+tiles" in s for s in c.splits.split(",")) else 1  # +tiles: the sheet and its four quarters
-llm = LLM(model=c.model, dtype="bfloat16", max_model_len=(c.max_len or (8192 if n_img > 1 else 4096)) + max(budgets),
+llm = LLM(model=c.model, dtype=c.dtype, max_model_len=(c.max_len or (8192 if n_img > 1 else 4096)) + max(budgets),
           gpu_memory_utilization=c.gpu_util, limit_mm_per_prompt={"image": n_img}, seed=0)
 d = llm.get_default_sampling_params()  # keeps the model's own repetition_penalty, as transformers' generate does
 os.makedirs(c.dir, exist_ok=True)

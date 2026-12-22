@@ -27,7 +27,8 @@ if c.model and c.model != base:  # a warning, not an error: the same model can b
           f"loading fails with a shape mismatch if they are different models")
 c.model = c.model or base
 
-dev = "cuda" if torch.cuda.is_available() else "cpu"
+# merge on the GPU only if it has bf16 (compute capability 8+); on an older one such as a T4, merge on the CPU
+dev = "cuda" if torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8 else "cpu"
 m = AutoModelForImageTextToText.from_pretrained(c.model, dtype=torch.bfloat16).to(dev)
 m = PeftModel.from_pretrained(m, c.adapter).merge_and_unload()
 m.save_pretrained(c.out)

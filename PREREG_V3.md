@@ -53,3 +53,22 @@ version of this note, changes the loss (-0.3009 instead of -0.3045) and is not u
 
 The setting actually used, its peak memory and its time per step from `run_v3.sh trial` will be added here before the
 full run starts. The evaluations use `--gpu-util 0.92`, which only changes how many requests vLLM runs at once.
+
+## Hardware note 2 (22 Dec 2026, before any run 3 training)
+
+The 4090 cannot be reached for now, so run 3 trains on Kaggle's two T4s (16 GB each) with `kaggle/run3.sh`, in sessions of
+about 11 hours that end with a checkpoint and continue from it. What differs from the plan above:
+
+- **Precision: fp16 instead of bf16**, which the T4 lacks. This is a real difference from run 2, so a small gap between
+  the two runs cannot be put down to the data alone.
+- **Two GPUs.** Each generates and trains on 16 of the step's 32 answers, 8 at a time (`--gen-chunk 8`), 4 per
+  micro-batch. With the same fixed answers (Qwen3-VL-2B, 2 prompts × 4 answers), one and two GPUs give the same loss
+  (-0.304492) and gradients that differ by 0.3%; two runs on one GPU differ by 0.14%.
+- **Checkpoints** every 50 steps; the ones evaluated are still step 400 and the final step.
+- **Measured in the trial** (32 stand-in sheets, 3 steps): about 122 s per step, so about 34 hours for 1,000 steps, and
+  a 12.3 GiB peak. With every answer at the full 512 tokens it is 12.1 GiB for training and 11.7 GiB in a run with full
+  generation. Stopping on the time limit and resuming in a second session worked.
+
+The 4,000 training sheets are the original files, checked by hash: redrawn on Linux they would lose the Mac fonts. Data,
+order seed, steps, reward, loss, learning rate and evaluation plan are unchanged. All models compared in one test are
+evaluated on the same kind of GPU in the same precision.

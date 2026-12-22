@@ -1,3 +1,6 @@
+import functools
+import os
+
 import torch
 from datasets import Dataset, Image, List
 from peft import LoraConfig
@@ -7,6 +10,8 @@ from drawings import make
 
 MODEL = "Qwen/Qwen3-VL-2B-Instruct"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+if DEVICE == "cuda" and "LOCAL_RANK" in os.environ:  # started by torchrun: one process per GPU
+    torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
 # bf16 needs compute capability 8 or more (A100, L40S, H100; ROCm's MI300X reports 9). Older GPUs such as Kaggle's
 # T4 (7.5) fall back to fp16; that is only for pipeline dry runs (kaggle/), every reported run used bf16.
 BF16 = DEVICE == "cuda" and torch.cuda.get_device_capability()[0] >= 8
@@ -52,6 +57,8 @@ def dataset(split, n, gen="v1", real=None, real_frac=0.0):
     """n generated items; with real="nist@train", real sheets are added so they make up real_frac of the dataset
     (cycled, so a handful of sheets is repeated). The real items keep their own scorer."""
     mk = maker(gen)
+    if gen == "rfq" and not real:  # keep file paths and decode when a batch is built
+        mk = functools.partial(mk, lazy=True)
     ex = [mk(split, i) for i in range(n)]
     if real and real_frac > 0:
         ex += real_items(real, round(n * real_frac / (1 - real_frac)))

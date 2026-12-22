@@ -30,11 +30,15 @@ def count(split):
     return len(_index(split))
 
 
-def make(split, i):
+def make(split, i, lazy=False):
+    """lazy=True: "image" is the file's path instead of the decoded image (4,000 v3 sheets decode to 16.6 GB)."""
     rows = _index(split)
     if i not in rows:
         raise KeyError(f"DimBench-RFQ {split} item {i} not generated ({len(rows)} on disk in {ROOT}/{split})")
     x = dict(rows[i])
-    x["image"] = Image.open(os.path.join(ROOT, split, x["image"])).convert("RGB")
+    x["image"] = os.path.join(ROOT, split, x["image"])
+    with Image.open(x["image"]) as im:
+        if not lazy or im.mode != "RGB":
+            x["image"] = im.convert("RGB")
     x["group"] = x["kind"]
     return x

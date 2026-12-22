@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # DimBench-RFQ run 3: GRPO on generator v3 (PREREG_V3.md). Written for one 48 GB GPU; outrfq3/ is built beforehand.
-# On a 24 GB GPU (RTX 4090): GPU_UTIL=0.92 for the evals, and if training runs out of memory,
-# TRAIN_EXTRA="--gen-batch 16" (or 8). That changes how the loss is averaged, so note it in PREREG_V3.md first.
+# On a 24 GB GPU (RTX 4090): GPU_UTIL=0.92 for the evals and TRAIN_EXTRA="--gen-chunk 16" (or 8) for training. It only
+# generates a step's 32 answers in smaller groups; the loss is unchanged (see the hardware note in PREREG_V3.md).
 #
 #   bash run_v3.sh setup       # venvs, weights, run 2 test/hard splits from Hugging Face
 #   bash run_v3.sh trial       # 20 eval items and 20 training steps: prints the time per step

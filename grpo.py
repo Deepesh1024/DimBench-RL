@@ -1,8 +1,9 @@
 import argparse
 import collections
 import os
-from trl import GRPOConfig, GRPOTrainer
+from trl import GRPOConfig
 from common import BF16, DEVICE, FP16, MODEL, dataset, load, lora
+from gen_chunk import ChunkedGRPOTrainer
 from scoring import reward_correct, reward_format
 
 a = argparse.ArgumentParser()
@@ -26,8 +27,11 @@ a.add_argument("--real-frac", type=float, default=0.1, help="share of the traini
 a.add_argument("--loss-type", help='TRL GRPOConfig.loss_type, e.g. "dapo", "grpo", "dr_grpo"; default: TRL\'s')
 a.add_argument("--epsilon-high", type=float, help="upper clip bound (DAPO clip-higher, 0.28 in the paper)")
 a.add_argument("--mask-truncated", action="store_true", help="drop completions cut at --max-new from the loss (DAPO)")
-# Memory options for smaller GPUs (24 GB). Neither changes what one optimizer step sees: prompts x gens answers.
+# Memory options for smaller GPUs (24 GB). One optimizer step always sees prompts x gens answers. --accum and --gen-chunk
+# keep the loss as it is; --gen-batch changes how the dapo loss is averaged (see below), so prefer --gen-chunk.
 a.add_argument("--accum", type=int, default=4, help="gradient accumulation steps; the per-device batch is prompts*gens/accum")
+a.add_argument("--gen-chunk", type=int, help="answers generated together (gen_chunk.py), joined before the loss is "
+               "computed; default all prompts*gens of a step at once")
 a.add_argument("--gen-batch", type=int, help="answers generated together (TRL generation_batch_size); default all "
                "prompts*gens of a step at once. --gen-batch 8 with --gens 8 generates one prompt's group at a time")
 c = a.parse_args()
@@ -36,6 +40,7 @@ loss = {k: v for k, v in dict(loss_type=c.loss_type, epsilon_high=c.epsilon_high
 if c.mask_truncated:
     loss["mask_truncated_completions"] = True
 m, p = load(c.model, bits=c.bits)
+assert not (c.vllm and c.gen_chunk), "--gen-chunk is for generation with transformers, not --vllm"
 accum = c.accum if DEVICE == "cuda" else 1
 per_device = c.prompts * c.gens // accum if DEVICE == "cuda" else c.gens
 assert DEVICE != "cuda" or c.prompts * c.gens % accum == 0, "prompts*gens must be divisible by --accum"
@@ -52,12 +57,14 @@ args = GRPOConfig(output_dir=c.out, max_steps=c.steps, per_device_train_batch_si
                   **(dict(generation_batch_size=c.gen_batch) if c.gen_batch else {}))
 print(f"loss_type={args.loss_type} epsilon={args.epsilon} epsilon_high={args.epsilon_high} "
       f"mask_truncated_completions={args.mask_truncated_completions} bits={c.bits or 16} real={c.real} real_frac={c.real_frac if c.real else 0} "
-      f"per_device={args.per_device_train_batch_size} accum={args.gradient_accumulation_steps} gen_batch={args.generation_batch_size}",
+      f"per_device={args.per_device_train_batch_size} accum={args.gradient_accumulation_steps} gen_batch={args.generation_batch_size} "
+      f"gen_chunk={c.gen_chunk}",
       flush=True)
 data = dataset("train", c.n, c.gen, c.real, c.real_frac)
 print("images per item:", dict(collections.Counter(len(x) for x in data["images"])), flush=True)  # +tiles items: 5
-t = GRPOTrainer(model=m, processing_class=p, reward_funcs=[reward_correct, reward_format], args=args,
-                train_dataset=data, peft_config=lora())
+t = ChunkedGRPOTrainer(model=m, processing_class=p, reward_funcs=[reward_correct, reward_format], args=args,
+                       train_dataset=data, peft_config=lora())
+t.gen_chunk = c.gen_chunk
 last = None
 if c.resume:
     from transformers.trainer_utils import get_last_checkpoint

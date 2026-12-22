@@ -40,9 +40,16 @@ answered `null` where none is shown and where one is, and any task more than 2 p
 
 ## Hardware note (22 Dec 2026, before any run 3 training)
 
-Run 3 will run on an RTX 4090 (24 GB) instead of a 48 GB GPU. Nothing above changes. Training is tried first with
-exactly the settings above. If it runs out of memory, the fallback is `--gen-batch 16`, then `--gen-batch 8`: every
-optimizer step still sees 4 prompts × 8 answers sampled from the same weights, but TRL's `dapo` loss is then averaged over
-the tokens of each generation batch and those averages are averaged, instead of one token average over the whole step.
+Run 3 will run on an RTX 4090 (24 GB) instead of a 48 GB GPU. The settings above do not change. Generating a step's 32
+answers in one call is estimated to need about 23 GiB, so training uses `--gen-chunk 16` (then 8 if needed): the 32 answers
+are generated in smaller groups with the same weights and joined before rewards, advantages and the loss are computed.
+Only the order in which random numbers are drawn differs. If the training pass itself runs out of memory, `--accum 8`
+halves the per-device batch; TRL's `dapo` loss still divides by the tokens of the whole step.
+
+Checked on a Kaggle T4 with TRL 1.19.0 before any training: with the same fixed answers (Qwen3-VL-2B, 2 prompts × 4
+answers), every micro-batch loss is identical with and without `--gen-chunk`, and the gradients differ by 0.14%, the same
+as between two runs without it. TRL's own `generation_batch_size` (`--gen-batch`), the fallback named in an earlier
+version of this note, changes the loss (-0.3009 instead of -0.3045) and is not used.
+
 The setting actually used, its peak memory and its time per step from `run_v3.sh trial` will be added here before the
 full run starts. The evaluations use `--gpu-util 0.92`, which only changes how many requests vLLM runs at once.

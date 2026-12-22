@@ -15,7 +15,7 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CODE = ["common.py", "drawings.py", "scoring.py", "sft.py", "grpo.py", "eval_vllm.py", "compare.py",
+CODE = ["common.py", "drawings.py", "scoring.py", "sft.py", "grpo.py", "gen_chunk.py", "eval_vllm.py", "compare.py",
         "analyze_outputs.py", "ocr_sheets.py", "requirements.txt", "serve/merge_lora.py",
         "dimbench_rfq/__init__.py", "dimbench_rfq/real.py", "dimbench_rfq/questions.py"]
 

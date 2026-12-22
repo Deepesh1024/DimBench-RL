@@ -6,7 +6,7 @@
 # On the GPU machine (Linux, or WSL2 on Windows, with a recent NVIDIA driver):
 #   mkdir -p ~/dimbench && tar -xzf dimbench-v3.tar.gz -C ~/dimbench && cd ~/dimbench
 #   bash run_v3.sh setup                   # uv, two venvs, run 2's test/hard splits from Hugging Face
-#   GPU_UTIL=0.92 bash run_v3.sh trial     # 20 eval items + 20 training steps; prints time per step and peak memory
+#   GPU_UTIL=0.92 TRAIN_EXTRA="--gen-chunk 16" bash run_v3.sh trial   # 24 GB; 20 eval items + 20 training steps; prints time per step and peak memory
 # On 24 GB, see the header of run_v3.sh before the full run.
 set -euo pipefail
 cd "$(dirname "$0")/.."

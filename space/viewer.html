@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:#f3eee3;overflow:hidden;font:14px system-ui,sans-serif;color:#292b28}canvas{display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#m{position:absolute;left:12px;bottom:10px;color:#5c5e57}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head>
+<body><div id="m">Loading the 3D view...</div><script>setTimeout(()=>{if(!window.ready)document.getElementById('m').textContent='The 3D view could not load here. The STEP file below has the same part.'},15000)</script>
+<script type="module">
+import * as T from 'three';import{OrbitControls}from'three/addons/controls/OrbitControls.js';import{GLTFLoader}from'three/addons/loaders/GLTFLoader.js';
+const bytes=Uint8Array.from(atob('@@GLB@@'),c=>c.charCodeAt(0));
+const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(r.domElement);
+const s=new T.Scene();s.background=new T.Color('#f3eee3');s.add(new T.HemisphereLight(0xffffff,0xb9ac93,2.1));
+const cam=new T.PerspectiveCamera(32,1,.1,1e5);const key=new T.DirectionalLight(0xffffff,2.2);key.position.set(-.6,1.2,.9);cam.add(key);s.add(cam);
+const c=new OrbitControls(cam,r.domElement);c.enableDamping=true;c.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;c.autoRotateSpeed=1.4;c.addEventListener('start',()=>c.autoRotate=false);
+new GLTFLoader().parse(bytes.buffer,'',g=>{
+ const lines=[];g.scene.updateMatrixWorld(true);
+ g.scene.traverse(o=>{if(o.isMesh){o.material=new T.MeshStandardMaterial({color:'#f47a35',roughness:.62,metalness:.05,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});lines.push(o)}});
+ for(const o of lines)o.add(new T.LineSegments(new T.EdgesGeometry(o.geometry,30),new T.LineBasicMaterial({color:'#292b28'})));
+ const b=new T.Box3().setFromObject(g.scene),m=b.getCenter(new T.Vector3()),R=b.getSize(new T.Vector3()).length()/2;g.scene.position.sub(m);s.add(g.scene);
+ const fit=()=>{const w=innerWidth,h=innerHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};fit();addEventListener('resize',fit);
+ const a=Math.min(1,cam.aspect);cam.position.set(-.75,.85,1.1).normalize().multiplyScalar(R/Math.sin(16*Math.PI/180)/a*1.04);cam.near=R/50;cam.far=R*50;cam.updateProjectionMatrix();
+ window.ready=true;document.getElementById('m').textContent='Drag to turn, scroll to zoom';r.setAnimationLoop(()=>{c.update();r.render(s,cam)});
+},e=>{document.getElementById('m').textContent='The 3D view could not open this part. The STEP file below has it.'});
+</script></body></html>

@@ -2,9 +2,18 @@ torch
 torchvision
 transformers>=5.22
 accelerate
+peft>=0.22
 spaces
 pandas
 pyarrow
 pypdfium2
 pillow
 huggingface_hub
+# CADGlance workspace API
+cadquery>=2.4
+numpy
+fastapi
+uvicorn
+python-multipart
+pymupdf>=1.24
+gradio_client

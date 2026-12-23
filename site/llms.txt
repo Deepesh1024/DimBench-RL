@@ -44,7 +44,7 @@
 - [Drawing-to-CAD model on Hugging Face](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora)
 - [Drawing-to-CAD code, tests and answers](https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad)
 - [lmms-eval task](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq): added in [PR #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810)
-- [Online demo](https://huggingface.co/spaces/deep1024/dimbench-rl-demo): upload a drawing (PNG, JPG or PDF) and get JSON back, nothing to install
+- [Online demo](https://huggingface.co/spaces/deep1024/dimbench-rl-demo): upload a drawing (PNG, JPG or PDF) and get JSON back, or build the 3D part of a simple block or shaft in the second tab; nothing to install
 - [Colab notebook](https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb): upload a drawing and ask about it in your own session
 
 ## Optional

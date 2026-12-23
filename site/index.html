@@ -367,6 +367,7 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
    </div>
    <p class="lb-note">Detail is 100% for the right part and 0% for a plain block or cylinder. Version 1 misread numbers printed sideways, so version 2 also sees the drawing turned 90 degrees. It trained for longer too, and the two changes were not tested apart. The drawings are synthetic, of two part types, from the same generator as the training set. It has not been tested on real drawings.</p>
    <div class="resource-row">
+    <a class="d2c-try" href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">Try it: turn a drawing into a 3D part</a>
     <a href="https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora">Get the drawing-to-CAD model</a>
     <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad">Code, tests and every answer</a>
    </div>
@@ -377,18 +378,18 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
   <div class="workflow-intro">
    <div class="section-label">Start hands-on</div>
    <h2 id="workflow-title">Try it on a drawing</h2>
-   <p>Use the demo below: upload a drawing (PNG, JPG or PDF) or pick an example, and ask about its title block, dimensions, holes or callouts. The model returns a structured answer. Nothing to install.</p>
+   <p>Use the demo below: upload a drawing (PNG, JPG or PDF) or pick an example. The first tab reads its title block, dimensions, holes or callouts. The second tab, new, builds the 3D part of a simple block or shaft. Nothing to install.</p>
    <a class="button" href="https://huggingface.co/spaces/deep1024/dimbench-rl-demo">Open it full screen <span class="button-arrow" aria-hidden="true">↗</span></a>
    <p>The online demo runs on Hugging Face, so your drawing is uploaded there. For drawings you cannot share, run the <a href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb">Colab notebook</a> instead: the model runs in your own session and the drawing is not sent anywhere else.</p>
   </div>
   <div class="steps" aria-label="Steps to run the demo">
    <div class="step"><span class="step-mark">A</span><p>Scroll to the demo below, or try one of its example drawings.</p></div>
    <div class="step"><span class="step-mark">B</span><p>Upload the whole sheet as a PNG, JPG or PDF. Page 1 of a PDF is read.</p></div>
-   <div class="step"><span class="step-mark">C</span><p>Choose what to read: title block, hole table, stock size, callouts, dimensions or shaft profile.</p></div>
-   <div class="step"><span class="step-mark">D</span><p>Check the JSON against the drawing. Fields shown as null are not on the sheet.</p></div>
+   <div class="step"><span class="step-mark">C</span><p>Choose what to read, such as the title block, hole table or shaft profile. Or open the second tab and build the 3D part.</p></div>
+   <div class="step"><span class="step-mark">D</span><p>Check the answer against the drawing. Fields shown as null are not on the sheet, and a 3D part can be wrong without saying so.</p></div>
   </div>
   <div id="demo" class="demo-embed">
-   <iframe src="https://deep1024-dimbench-rl-demo.hf.space/?embed=1&amp;__theme=light" title="DimBench-RL online demo: read an engineering drawing into JSON" loading="lazy" allow="clipboard-write"></iframe>
+   <iframe id="demo-frame" src="https://deep1024-dimbench-rl-demo.hf.space/?embed=1&amp;__theme=light" title="DimBench-RL online demo: read an engineering drawing, or build its 3D part" loading="lazy" allow="clipboard-write"></iframe>
    <p class="demo-embed-note">Runs on a free shared GPU at Hugging Face. If nobody has used it for a while, the first answer waits a minute or two while it starts up. Box not loading? <a href="https://huggingface.co/spaces/deep1024/dimbench-rl-demo">Open the demo on Hugging Face</a>.</p>
   </div>
   <div id="workspace" class="workspace-card">
@@ -485,7 +486,7 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
    <li><time datetime="2026-12-14">14 Dec 2026</time>OCR text and full-resolution tiles together lift the untrained 8B to 55.3% on the 25 GD&amp;T test sheets, from 29.0% with the image alone (<a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">exploratory run</a>). The first GD&amp;T training run, the 8B on generated GD&amp;T sheets with OCR and tiles, was <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PREREG_GDT.md">pre-registered</a> before any model trained on GD&amp;T.</li>
    <li><time datetime="2026-12-15">15 Dec 2026</time><a href="https://cadglance.vercel.app">CADGlance</a> is live: an open-source RFQ workspace that puts this model next to the customer's 3D model, cross-checks the two and maps the quote onto the part.</li>
    <li><time datetime="2026-12-15">15 Dec 2026</time>Two additions to this page: <a href="#part">3D test shafts</a> coloured by what each model read off the drawing, and a <a href="#leaderboard">leaderboard</a> anyone can add a model to.</li>
-   <li><time datetime="2026-12-24">24 Dec 2026</time>A <a href="#drawing-to-cad">drawing-to-CAD model</a> is released: it writes the CadQuery program of a part and gets 78 of 120 new synthetic drawings exactly right. Its <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad">code, tests and answers</a> are on GitHub.</li>
+   <li><time datetime="2026-12-24">24 Dec 2026</time>A <a href="#drawing-to-cad">drawing-to-CAD model</a> is released: it writes the CadQuery program of a part and gets 78 of 120 new synthetic drawings exactly right. Its <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad">code, tests and answers</a> are on GitHub. You can <a href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">try it on a drawing</a> in the online demo.</li>
   </ul>
   <div class="resource-row" aria-label="Project resources">
    <a href="https://github.com/Deepesh1024/DimBench-RL">Source on GitHub</a>
@@ -499,5 +500,12 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
 </main>
 <footer><div class="wrap foot-inner"><span>Built by Deepesh Kumar Jha</span><a href="https://github.com/Deepesh1024/DimBench-RL">DimBench-RL source on GitHub ↗</a></div></footer>
 </div>
+<script>
+document.querySelectorAll('[data-demo-tab]').forEach(function(a){a.addEventListener('click',function(e){
+ var f=document.getElementById('demo-frame');if(!f||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();f.src='https://deep1024-dimbench-rl-demo.hf.space/?embed=1&__theme=light&tab='+a.dataset.demoTab;
+ document.getElementById('demo').scrollIntoView({block:'start'});
+})});
+</script>
 </body>
 </html>

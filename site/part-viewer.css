@@ -91,3 +91,5 @@
 .d2c-table td:nth-child(3){color:var(--ink);font-size:16px}
 @media(max-width:900px){.d2c{grid-template-columns:1fr}.d2c-sheet{grid-row:auto}}
 @media(max-width:680px){.d2c-results{padding:18px 14px}.d2c-table th,.d2c-table td{padding:11px 6px}}
+.resource-row a.d2c-try{background:var(--orange);border-color:var(--orange);color:#fff}
+.resource-row a.d2c-try:hover{background:#963b11;border-color:#963b11;color:#fff}

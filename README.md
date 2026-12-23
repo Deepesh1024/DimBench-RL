@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=A+4B+with+GRPO+beats+an+untrained+8B%3A+90.0%25+vs+82.0%25;Unseen+real+drawings%3A+63.9%25+vs+the+8B%27s+57.5%25;Real+drawings%3A+invented+fields+cut+from+32+to+4;New%3A+drawing+to+CadQuery%2C+78+of+120+parts+exact;Every+claim+checked+with+a+paired+test" alt="A 4B with GRPO beats an untrained 8B: 90.0% vs 82.0%. Unseen real drawings: 63.9% vs the 8B's 57.5%. Real drawings: invented fields cut from 32 to 4. New: drawing to CadQuery, 78 of 120 parts exact. Every claim checked with a paired test."/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=A+4B+with+GRPO+beats+an+untrained+8B%3A+90.0%25+vs+82.0%25;Unseen+real+drawings%3A+63.9%25+vs+the+8B%27s+57.5%25;Real+drawings%3A+invented+fields+cut+from+32+to+4;New%3A+drawing+to+CadQuery%2C+74+of+120+parts+exact;Every+claim+checked+with+a+paired+test" alt="A 4B with GRPO beats an untrained 8B: 90.0% vs 82.0%. Unseen real drawings: 63.9% vs the 8B's 57.5%. Real drawings: invented fields cut from 32 to 4. New: drawing to CadQuery, 74 of 120 parts exact. Every claim checked with a paired test."/>
 </p>
 
 <p align="center">
@@ -54,7 +54,7 @@ scored with one command.
 
 **New, 24 December 2026: from the drawing to the CAD part.** A second model writes the
 [CadQuery](https://github.com/CadQuery/cadquery) program that builds the part. On 120 new synthetic drawings of milled blocks and
-turned shafts it gets 78 parts exactly right, up from 42 for its first version, which saw each drawing only once. It has not been
+turned shafts it gets 74 parts exactly right, up from 40 for its first version, which saw each drawing only once. It has not been
 tested on real drawings. Code, tests and every answer are in [`drawing_to_cad/`](drawing_to_cad/README.md); the model is
 [`deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora`](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora).
 
@@ -128,7 +128,7 @@ nothing measurable over the first run. These drawings are much harder than the f
 dimensions as callouts, and on sheets with no projection symbol every model answers "first".
 
 **6. Showing the drawing twice helps it build the part.** The drawing-to-CAD model misread numbers printed sideways. Its second
-version also sees the drawing turned 90 degrees, and trained for longer: exact parts went from 42 to 78 of 120. The two changes
+version also sees the drawing turned 90 degrees, and trained for longer: exact parts went from 40 to 74 of 120. The two changes
 were not tested apart ([details](drawing_to_cad/README.md)).
 
 **7. It runs cheaply.** Served with vLLM on one L40S, the 2B model keeps its offline accuracy. At 16 parallel
@@ -193,7 +193,7 @@ Drawing to CAD is a different task with its own score, so it is not in this tabl
 | 🧪 | upstream | DimBench-RFQ added to lmms-eval as the `dimbench_rfq` task | [lmms-eval #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810) |
 | 👤 | user test | a SolidWorks-certified robotics engineer runs the public demo on his own sheet-metal drawing: 11 of 14 dimensions read, no shaft invented, small digits and isometric dimensions still wrong; his advice is to take CAD files as input | [`USER_TEST_1.md`](USER_TEST_1.md) |
 | 🔍 | software | [CADGlance](https://github.com/Deepesh1024/cad-glance): a one-page app that reads a drawing with the model and checks every printed value against the PDF's text; the check measured on both real sets | [`PDF_CHECK.md`](PDF_CHECK.md) |
-| 📦 | drawing to CAD | a LoRA on the reading model that writes the CadQuery program of a part; 78 of 120 new synthetic parts exactly right | [`drawing_to_cad/`](drawing_to_cad/README.md) |
+| 📦 | drawing to CAD | a LoRA on the reading model that writes the CadQuery program of a part; 74 of 120 new synthetic parts exactly right | [`drawing_to_cad/`](drawing_to_cad/README.md) |
 
 ## Running it
 

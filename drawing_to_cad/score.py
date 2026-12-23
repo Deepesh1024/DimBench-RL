@@ -3,7 +3,7 @@
     python score.py --set tests/set2 --codes results/codes_v2_set2.jsonl [--jobs 2] [--timeout 60]
 
 iou: overlap of the two solids. detail: 1 for the right part, 0 for its plain stock (box or cylinder), for nothing at all, or worse.
-exact: detail of at least 0.99.
+exact: the wrong material, extra plus missing, is less than 0.01% of the part.
 
 Runs each program in its own process with a time limit. That is a limit, not a sandbox: run code written
 by a model only on a throwaway machine such as a Colab session.
@@ -47,7 +47,7 @@ def judge(code, truth, stock, say):
         common = overlap(s, t, vs, vt, max(bt.xlen, bt.ylen, bt.zlen))[1]
         wrong = vs + vt - 2 * common  # material present in one solid and missing in the other
         say(dict(out, valid=bool(s.isValid() and vs > 0), iou=max(0.0, min(1.0, common / (vs + vt - common))),
-                 detail=max(0.0, min(1.0, 1 - wrong / min(stock - vt, vt))), vol=vs, vol_true=vt,
+                 detail=max(0.0, min(1.0, 1 - wrong / min(stock - vt, vt))), wrong=max(0.0, wrong) / vt, vol=vs, vol_true=vt,
                  bbox=[bs.xlen, bs.ylen, bs.zlen], bbox_true=[bt.xlen, bt.ylen, bt.zlen]))
     except BaseException as e:
         say(dict(out, error=f"{type(e).__name__}: {e}"[:200]))
@@ -119,7 +119,7 @@ if __name__ == "__main__":
         r["bbox_ok"] = bool(r.get("bbox")) and all(abs(p - q) <= 0.01 * q + 0.05 for p, q in zip(r["bbox"], r["bbox_true"]))
         if not r["valid"]:
             r["iou"] = r["detail"] = 0.0
-        r["exact"] = r["detail"] >= 0.99
+        r["exact"] = r["valid"] and r.get("wrong", 1) < 1e-4
     Path(a.codes.replace("codes_", "scores_")).write_text("".join(json.dumps(x) + "\n" for x in rows))
     mean = lambda k: round(sum(r[k] for r in rows) / len(rows), 4)
     print(json.dumps({"file": a.codes, "n": len(rows), **{k: mean(k) for k in ("ran", "valid", "bbox_ok", "iou", "detail", "exact")}}))

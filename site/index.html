@@ -84,7 +84,7 @@
    "@type": "SoftwareApplication",
    "@id": "https://dimbench-rl.vercel.app/#drawing-to-cad-model",
    "name": "dimbench-drawing-to-cad-qwen3-vl-4b-lora",
-   "description": "A LoRA for the DimBench Qwen3-VL-4B that writes the CadQuery program of a part from its drawing. 78 of 120 new synthetic drawings of milled blocks and turned shafts exactly right.",
+   "description": "A LoRA for the DimBench Qwen3-VL-4B that writes the CadQuery program of a part from its drawing. 74 of 120 new synthetic drawings of milled blocks and turned shafts exactly right.",
    "url": "https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora",
    "applicationCategory": "Machine learning model",
    "operatingSystem": "Any (PyTorch)",
@@ -342,7 +342,7 @@ footer a{font-weight:700}
  <section id="drawing-to-cad" class="section" aria-labelledby="d2c-title">
   <div class="section-heading">
    <div><div class="section-label">New, 24 Dec 2026</div><h2 id="d2c-title">From the drawing to the CAD part</h2></div>
-   <p class="section-intro">A second model writes the CadQuery program that builds the part. It gets 78 of 120 new synthetic drawings exactly right.</p>
+   <p class="section-intro">A second model writes the CadQuery program that builds the part. It gets 74 of 120 new synthetic drawings exactly right.</p>
   </div>
   <div class="d2c">
    <figure class="d2c-sheet"><img src="drawing-to-cad.jpg" width="1400" height="990" loading="lazy" alt="A machining drawing of a 160 by 80 by 40 mm block with three countersunk and two counterbored holes"><figcaption><b>1.</b> A test drawing goes in.</figcaption></figure>
@@ -358,14 +358,14 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
     <table class="lb-table d2c-table">
      <thead><tr><th scope="col">120 new drawings</th><th scope="col" class="lb-num"><span class="lb-split">version 2</span>sees each drawing twice</th><th scope="col" class="lb-num"><span class="lb-split">version 1</span>sees it once</th></tr></thead>
      <tbody>
-      <tr class="lb-top"><th scope="row">Exactly right</th><td class="lb-num"><b>78 of 120</b></td><td class="lb-num">42 of 120</td></tr>
+      <tr class="lb-top"><th scope="row">Exactly right</th><td class="lb-num"><b>74 of 120</b></td><td class="lb-num">40 of 120</td></tr>
       <tr><th scope="row">Milled blocks, exactly right</th><td class="lb-num"><b>42 of 80</b></td><td class="lb-num">18 of 80</td></tr>
-      <tr><th scope="row">Turned shafts, exactly right</th><td class="lb-num"><b>36 of 40</b></td><td class="lb-num">24 of 40</td></tr>
+      <tr><th scope="row">Turned shafts, exactly right</th><td class="lb-num"><b>32 of 40</b></td><td class="lb-num">22 of 40</td></tr>
       <tr><th scope="row">Detail score</th><td class="lb-num"><b>78.3%</b></td><td class="lb-num">50.6%</td></tr>
      </tbody>
     </table>
    </div>
-   <p class="lb-note">Detail is 100% for the right part and 0% for a plain block or cylinder. Version 1 misread numbers printed sideways, so version 2 also sees the drawing turned 90 degrees. It trained for longer too, and the two changes were not tested apart. The drawings are synthetic, of two part types, from the same generator as the training set. It has not been tested on real drawings.</p>
+   <p class="lb-note">Detail is 100% for the right part and 0% for a plain block or cylinder. Exactly right means less than 0.01% wrong material; a softer rule first counted 78 and 42, and was corrected on 24 December. Version 1 misread numbers printed sideways, so version 2 also sees the drawing turned 90 degrees. It trained for longer too, and the two changes were not tested apart. The drawings are synthetic, of two part types, from the same generator as the training set. It has not been tested on real drawings.</p>
    <div class="resource-row">
     <a class="d2c-try" href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">Try it: turn a drawing into a 3D part</a>
     <a href="https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora">Get the drawing-to-CAD model</a>
@@ -452,7 +452,7 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
    <div class="faq-item"><h3>How was it trained?</h3><p>GRPO on 4,000 generated drawings with a rule-based reward from the exact answer keys, on one NVIDIA L40S (48 GB): 400 steps, 4 prompts with 8 samples each, about four and a half hours.</p></div>
    <div class="faq-item"><h3>How do I score my own model?</h3><p>DimBench-RFQ is a built-in task in lmms-eval. Run <code class="lb-code">--tasks dimbench_rfq</code> with any supported model, then <a href="https://github.com/Deepesh1024/DimBench-RL/issues/new">open an issue</a> with the output to join the <a href="#leaderboard">leaderboard</a>.</p></div>
    <div class="faq-item"><h3>Can it read GD&amp;T?</h3><p>Not yet. On 30 NIST test-case sheets no model reads feature control frames well: tolerance values come through, GD&amp;T symbols mostly do not. The best result so far is 55.3% on the test sheets, by the untrained 8B with OCR text and full-resolution tiles. A GD&amp;T training run is pre-registered.</p></div>
-   <div class="faq-item"><h3>Can it turn a drawing into a CAD model?</h3><p>A second model does, for simple parts. It writes a CadQuery program from the drawing, and on 120 new synthetic drawings of milled blocks and turned shafts it gets 78 parts exactly right. It has not been tested on real drawings. <a href="#drawing-to-cad">See the results</a>.</p></div>
+   <div class="faq-item"><h3>Can it turn a drawing into a CAD model?</h3><p>A second model does, for simple parts. It writes a CadQuery program from the drawing, and on 120 new synthetic drawings of milled blocks and turned shafts it gets 74 parts exactly right. It has not been tested on real drawings. <a href="#drawing-to-cad">See the results</a>.</p></div>
    <div class="faq-item"><h3>Is it free to use?</h3><p>Yes. The code is MIT, the dataset CC BY 4.0 and both models Apache-2.0. The <a href="https://huggingface.co/spaces/deep1024/dimbench-rl-demo">online demo</a> is free to try, and the <a href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb">Colab notebook</a> runs the model in your own session.</p></div>
   </div>
   <script type="application/ld+json">
@@ -462,7 +462,7 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
    {"@type":"Question","name":"How was it trained?","acceptedAnswer":{"@type":"Answer","text":"GRPO on 4,000 generated drawings with a rule-based reward from the exact answer keys, on one NVIDIA L40S (48 GB): 400 steps, 4 prompts with 8 samples each, about four and a half hours."}},
    {"@type":"Question","name":"How do I score my own model?","acceptedAnswer":{"@type":"Answer","text":"DimBench-RFQ is a built-in task in lmms-eval. Run --tasks dimbench_rfq with any supported model, then open an issue on github.com/Deepesh1024/DimBench-RL with the output to join the leaderboard."}},
    {"@type":"Question","name":"Can it read GD&T?","acceptedAnswer":{"@type":"Answer","text":"Not yet. On 30 NIST test-case sheets no model reads feature control frames well: tolerance values come through, GD&T symbols mostly do not. The best result so far is 55.3% on the test sheets, by the untrained 8B with OCR text and full-resolution tiles. A GD&T training run is pre-registered."}},
-   {"@type":"Question","name":"Can it turn a drawing into a CAD model?","acceptedAnswer":{"@type":"Answer","text":"A second model does, for simple parts. It writes a CadQuery program from the drawing, and on 120 new synthetic drawings of milled blocks and turned shafts it gets 78 parts exactly right. It has not been tested on real drawings."}},
+   {"@type":"Question","name":"Can it turn a drawing into a CAD model?","acceptedAnswer":{"@type":"Answer","text":"A second model does, for simple parts. It writes a CadQuery program from the drawing, and on 120 new synthetic drawings of milled blocks and turned shafts it gets 74 parts exactly right. It has not been tested on real drawings."}},
    {"@type":"Question","name":"Is it free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is MIT, the dataset CC BY 4.0 and both models Apache-2.0. The online demo on Hugging Face is free to try, and the Colab notebook runs the model in your own session."}}
   ]}
   </script>
@@ -486,7 +486,7 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
    <li><time datetime="2026-12-14">14 Dec 2026</time>OCR text and full-resolution tiles together lift the untrained 8B to 55.3% on the 25 GD&amp;T test sheets, from 29.0% with the image alone (<a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">exploratory run</a>). The first GD&amp;T training run, the 8B on generated GD&amp;T sheets with OCR and tiles, was <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PREREG_GDT.md">pre-registered</a> before any model trained on GD&amp;T.</li>
    <li><time datetime="2026-12-15">15 Dec 2026</time><a href="https://cadglance.vercel.app">CADGlance</a> is live: an open-source RFQ workspace that puts this model next to the customer's 3D model, cross-checks the two and maps the quote onto the part.</li>
    <li><time datetime="2026-12-15">15 Dec 2026</time>Two additions to this page: <a href="#part">3D test shafts</a> coloured by what each model read off the drawing, and a <a href="#leaderboard">leaderboard</a> anyone can add a model to.</li>
-   <li><time datetime="2026-12-24">24 Dec 2026</time>A <a href="#drawing-to-cad">drawing-to-CAD model</a> is released: it writes the CadQuery program of a part and gets 78 of 120 new synthetic drawings exactly right. Its <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad">code, tests and answers</a> are on GitHub. You can <a href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">try it on a drawing</a> in the online demo.</li>
+   <li><time datetime="2026-12-24">24 Dec 2026</time>A <a href="#drawing-to-cad">drawing-to-CAD model</a> is released: it writes the CadQuery program of a part and gets 74 of 120 new synthetic drawings exactly right. Its <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad">code, tests and answers</a> are on GitHub. You can <a href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">try it on a drawing</a> in the online demo.</li>
   </ul>
   <div class="resource-row" aria-label="Project resources">
    <a href="https://github.com/Deepesh1024/DimBench-RL">Source on GitHub</a>

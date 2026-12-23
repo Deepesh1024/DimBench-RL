@@ -1,120 +1,120 @@
-{"id": 0, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 1, "detail": 0.7763, "iou": 0.9807, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 2, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 3, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 4, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 5, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 6, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 7, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 8, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 9, "detail": 0.7638, "iou": 0.9897, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 10, "detail": 0.0, "iou": 0.8402, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 11, "detail": 0.0366, "iou": 0.3374, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 12, "detail": 0.9081, "iou": 0.9779, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 13, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 14, "detail": 0.9933, "iou": 0.9933, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 15, "detail": 0.0, "iou": 0.0, "ran": false, "valid": false, "bbox_ok": false, "exact": false}
-{"id": 16, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 17, "detail": 0.9979, "iou": 0.9981, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 18, "detail": 0.7036, "iou": 0.9718, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 19, "detail": 0.7041, "iou": 0.9966, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 20, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 21, "detail": 0.0, "iou": 0.8801, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 22, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 23, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 24, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 25, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 26, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 27, "detail": 0.0, "iou": 0.4907, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 28, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 29, "detail": 0.9932, "iou": 0.9932, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 30, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 31, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 32, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 33, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 34, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 35, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 36, "detail": 0.9562, "iou": 0.9998, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 37, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 38, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 39, "detail": 0.0002, "iou": 0.9732, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 40, "detail": 0.4637, "iou": 0.9697, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 41, "detail": 0.1553, "iou": 0.7021, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 42, "detail": 0.0, "iou": 0.8808, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 43, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 44, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 45, "detail": 0.0, "iou": 0.9734, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 46, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 47, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 48, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 49, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 50, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 51, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 52, "detail": 0.0, "iou": 0.8333, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 53, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 54, "detail": 0.0, "iou": 0.9522, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 55, "detail": 0.8722, "iou": 0.9929, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 56, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 57, "detail": 0.7474, "iou": 0.9883, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 58, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 59, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 60, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 61, "detail": 0.4908, "iou": 0.9939, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 62, "detail": 0.736, "iou": 0.972, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 63, "detail": 0.0, "iou": 0.7648, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 64, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 65, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 66, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 67, "detail": 0.8052, "iou": 0.9793, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 68, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 69, "detail": 0.8371, "iou": 0.9938, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 70, "detail": 0.3269, "iou": 0.9586, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 71, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 72, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 73, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 74, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 75, "detail": 0.2393, "iou": 0.9611, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 76, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 77, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 78, "detail": 0.7555, "iou": 0.995, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 79, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 80, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 81, "detail": 0.2, "iou": 0.9221, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 82, "detail": 0.6057, "iou": 0.9523, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 83, "detail": 0.7701, "iou": 0.8652, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 84, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 85, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 86, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 87, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 88, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 89, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 90, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 91, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 92, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 93, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 94, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 95, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 96, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 97, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 98, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 99, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 100, "detail": 0.0, "iou": 0.9778, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 101, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 102, "detail": 0.9044, "iou": 0.9959, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 103, "detail": 0.3944, "iou": 0.9502, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 104, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 105, "detail": 0.0, "iou": 0.8933, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 106, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 107, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 108, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 109, "detail": 0.9834, "iou": 0.9994, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 110, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 111, "detail": 0.0, "iou": 0.2859, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 112, "detail": 0.0007, "iou": 0.6999, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 113, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 114, "detail": 0.8859, "iou": 0.9982, "ran": true, "valid": true, "bbox_ok": true, "exact": false}
-{"id": 115, "detail": 0.0, "iou": 0.8314, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 116, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
-{"id": 117, "detail": 0.0, "iou": 0.841, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 118, "detail": 0.0, "iou": 0.7908, "ran": true, "valid": true, "bbox_ok": false, "exact": false}
-{"id": 119, "detail": 0.995, "iou": 0.9978, "ran": true, "valid": true, "bbox_ok": true, "exact": true}
+{"id": 0, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.17e-14}
+{"id": 1, "detail": 0.7763, "iou": 0.9807, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0193}
+{"id": 2, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.54e-14}
+{"id": 3, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.26e-14}
+{"id": 4, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 9.36e-16}
+{"id": 5, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.23e-14}
+{"id": 6, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.32e-15}
+{"id": 7, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.57e-15}
+{"id": 8, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.34e-14}
+{"id": 9, "detail": 0.7638, "iou": 0.9897, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0103}
+{"id": 10, "detail": 0.0, "iou": 0.8402, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.161}
+{"id": 11, "detail": 0.0366, "iou": 0.3374, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.963}
+{"id": 12, "detail": 0.9081, "iou": 0.9779, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0221}
+{"id": 13, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.25e-16}
+{"id": 14, "detail": 0.9933, "iou": 0.9933, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0067}
+{"id": 15, "detail": 0.0, "iou": 0.0, "ran": false, "valid": false, "bbox_ok": false, "exact": false, "wrong": null}
+{"id": 16, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 0.0}
+{"id": 17, "detail": 0.9979, "iou": 0.9981, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00187}
+{"id": 18, "detail": 0.7036, "iou": 0.9718, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0286}
+{"id": 19, "detail": 0.7041, "iou": 0.9966, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00337}
+{"id": 20, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.08e-07}
+{"id": 21, "detail": 0.0, "iou": 0.8801, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.136}
+{"id": 22, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 4.27e-15}
+{"id": 23, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 7.05e-14}
+{"id": 24, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.14e-15}
+{"id": 25, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 9.75e-16}
+{"id": 26, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 7.57e-08}
+{"id": 27, "detail": 0.0, "iou": 0.4907, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.509}
+{"id": 28, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.67e-16}
+{"id": 29, "detail": 0.9932, "iou": 0.9932, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00678}
+{"id": 30, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.25e-15}
+{"id": 31, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 9.97e-16}
+{"id": 32, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.88e-06}
+{"id": 33, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.23e-15}
+{"id": 34, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.66e-15}
+{"id": 35, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.79e-14}
+{"id": 36, "detail": 0.9562, "iou": 0.9998, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.000203}
+{"id": 37, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.14e-15}
+{"id": 38, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.87e-06}
+{"id": 39, "detail": 0.0002, "iou": 0.9732, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0272}
+{"id": 40, "detail": 0.4637, "iou": 0.9697, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0309}
+{"id": 41, "detail": 0.1553, "iou": 0.7021, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.321}
+{"id": 42, "detail": 0.0, "iou": 0.8808, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.127}
+{"id": 43, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 4.25e-15}
+{"id": 44, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.12e-14}
+{"id": 45, "detail": 0.0, "iou": 0.9734, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.027}
+{"id": 46, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.32e-15}
+{"id": 47, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.69e-14}
+{"id": 48, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.76e-15}
+{"id": 49, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.32e-15}
+{"id": 50, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.16e-13}
+{"id": 51, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.55e-16}
+{"id": 52, "detail": 0.0, "iou": 0.8333, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.167}
+{"id": 53, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.91e-06}
+{"id": 54, "detail": 0.0, "iou": 0.9522, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0489}
+{"id": 55, "detail": 0.8722, "iou": 0.9929, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00713}
+{"id": 56, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.4e-14}
+{"id": 57, "detail": 0.7474, "iou": 0.9883, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0117}
+{"id": 58, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.2e-15}
+{"id": 59, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.47e-07}
+{"id": 60, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.76e-15}
+{"id": 61, "detail": 0.4908, "iou": 0.9939, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00609}
+{"id": 62, "detail": 0.736, "iou": 0.972, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0284}
+{"id": 63, "detail": 0.0, "iou": 0.7648, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.235}
+{"id": 64, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.45e-15}
+{"id": 65, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 7.56e-07}
+{"id": 66, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.61e-15}
+{"id": 67, "detail": 0.8052, "iou": 0.9793, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0211}
+{"id": 68, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 6.5e-14}
+{"id": 69, "detail": 0.8371, "iou": 0.9938, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00627}
+{"id": 70, "detail": 0.3269, "iou": 0.9586, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0419}
+{"id": 71, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.61e-06}
+{"id": 72, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.04e-15}
+{"id": 73, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.15e-15}
+{"id": 74, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.83e-14}
+{"id": 75, "detail": 0.2393, "iou": 0.9611, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0395}
+{"id": 76, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.19e-15}
+{"id": 77, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.03e-07}
+{"id": 78, "detail": 0.7555, "iou": 0.995, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00497}
+{"id": 79, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 6.3e-15}
+{"id": 80, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.75e-07}
+{"id": 81, "detail": 0.2, "iou": 0.9221, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0831}
+{"id": 82, "detail": 0.6057, "iou": 0.9523, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0488}
+{"id": 83, "detail": 0.7701, "iou": 0.8652, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.135}
+{"id": 84, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 7.18e-15}
+{"id": 85, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.99e-15}
+{"id": 86, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 9.67e-14}
+{"id": 87, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.01e-14}
+{"id": 88, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 5.18e-15}
+{"id": 89, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.11e-07}
+{"id": 90, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.1e-15}
+{"id": 91, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 8.8e-15}
+{"id": 92, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 4.7e-14}
+{"id": 93, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.33e-15}
+{"id": 94, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.23e-16}
+{"id": 95, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 4.81e-06}
+{"id": 96, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 4.21e-16}
+{"id": 97, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.51e-15}
+{"id": 98, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.78e-14}
+{"id": 99, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.23e-16}
+{"id": 100, "detail": 0.0, "iou": 0.9778, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0225}
+{"id": 101, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.27e-08}
+{"id": 102, "detail": 0.9044, "iou": 0.9959, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00412}
+{"id": 103, "detail": 0.3944, "iou": 0.9502, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.0518}
+{"id": 104, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.2e-14}
+{"id": 105, "detail": 0.0, "iou": 0.8933, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.113}
+{"id": 106, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.29e-15}
+{"id": 107, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 1.67e-05}
+{"id": 108, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 4.9e-15}
+{"id": 109, "detail": 0.9834, "iou": 0.9994, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.000637}
+{"id": 110, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.27e-08}
+{"id": 111, "detail": 0.0, "iou": 0.2859, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.985}
+{"id": 112, "detail": 0.0007, "iou": 0.6999, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.429}
+{"id": 113, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 2.52e-14}
+{"id": 114, "detail": 0.8859, "iou": 0.9982, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00183}
+{"id": 115, "detail": 0.0, "iou": 0.8314, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.203}
+{"id": 116, "detail": 1.0, "iou": 1.0, "ran": true, "valid": true, "bbox_ok": true, "exact": true, "wrong": 3.5e-14}
+{"id": 117, "detail": 0.0, "iou": 0.841, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.188}
+{"id": 118, "detail": 0.0, "iou": 0.7908, "ran": true, "valid": true, "bbox_ok": false, "exact": false, "wrong": 0.211}
+{"id": 119, "detail": 0.995, "iou": 0.9978, "ran": true, "valid": true, "bbox_ok": true, "exact": false, "wrong": 0.00221}

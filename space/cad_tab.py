@@ -110,7 +110,7 @@ def tab(ask):
         "**Research preview.** A second model looks at the drawing and writes a [CadQuery](https://github.com/CadQuery/cadquery) program, "
         "which is then built into a 3D part you can turn around and download.\n\n"
         "It knows two kinds of part: **milled blocks** (holes, one pocket, corner chamfers or fillets) and **turned shafts** (steps, a groove, "
-        "a cross hole). It was trained on computer-made drawings and gets 78 of 120 new ones exactly right. It has not been tested on real "
+        "a cross hole). It was trained on computer-made drawings and gets 74 of 120 new ones exactly right. It has not been tested on real "
         f"drawings, so expect many of those to come out wrong. [Model]({MODEL}) · [Code and tests]({CODE})")
     with gr.Row():
         with gr.Column():

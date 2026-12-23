@@ -1,7 +1,7 @@
 # Drawing to CAD
 
 A 4B model that looks at a machining drawing and writes the [CadQuery](https://github.com/CadQuery/cadquery) program that builds
-the part. On 120 new synthetic drawings it gets 78 parts exactly right. It has not been tested on real drawings.
+the part. On 120 new synthetic drawings it gets 74 parts exactly right. It has not been tested on real drawings.
 
 Model: [deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora),
 a LoRA adapter for the [DimBench reading model](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo). The model page has
@@ -19,15 +19,15 @@ program was run and its solid compared with the true one.
 | program builds a solid | **99%** | 98% |
 | overall size right | **90%** | 72% |
 | detail (95% range) | **78.3%** (71 to 85) | 50.6% (42 to 59) |
-| exactly right | **78 of 120** | 42 of 120 |
+| exactly right | **74 of 120** | 40 of 120 |
 | exactly right, blocks | **42 of 80** | 18 of 80 |
-| exactly right, shafts | **36 of 40** | 24 of 40 |
+| exactly right, shafts | **32 of 40** | 22 of 40 |
 
-On the first 60 test drawings, whose mistakes led to version 2, it went from 13 to 28 exact parts (detail 35.9% to 68.6%). The
+On the first 60 test drawings, whose mistakes led to version 2, it went from 13 to 27 exact parts (detail 35.9% to 68.6%). The
 reading model it starts from and the untrained Qwen3-VL-4B get none of those 60 right.
 
 **Detail** is 1 for the right part and 0 for its plain stock, a block or cylinder with no features. It is also 0 for an empty answer.
-**Exact** means a detail of at least 0.99. Plain overlap is misleading here: the stock alone already overlaps the true parts by 82%.
+**Exact** means that the wrong material, extra plus missing, is less than 0.01% of the part. Plain overlap is misleading here: the stock alone already overlaps the true parts by 82%.
 
 `python table.py` prints these numbers from the saved scores, without running any model-written code.
 
@@ -51,6 +51,9 @@ Version 2 was also trained for longer, so part of the gain comes from that. The 
 - The correct programs score 100% on all 120 parts, and plain stock scores 0%.
 - For two nearly identical solids the geometry kernel sometimes says they have nothing in common. `solids.py` therefore checks its
   answer against 600 random points.
+- Correction, 24 December 2026: "exact" first meant a detail of at least 0.99, and this page said 78 of 120 for version 2 and 42 for version 1.
+  That rule was too soft: it passed four shafts of version 2 with one small mistake each, such as a missing cross hole or a groove 2 mm off. With
+  the strict rule the counts are 74 and 40. On the first 60 drawings version 2 goes from 28 to 27. The detail scores do not change.
 - Correction: detail was first compared with plain stock only, so on thin shafts an almost empty answer could earn points. With that
   fixed, version 1 went from 37.4% to 35.9% on the first 60 drawings. The exact parts did not change.
 

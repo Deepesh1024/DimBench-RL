@@ -23,7 +23,7 @@
 ## Drawing to CAD (24 December 2026)
 
 - A LoRA on the reading model (Qwen3-VL-4B, supervised fine-tuning) that writes the CadQuery program that builds the part in a drawing.
-- 120 new synthetic drawings (80 milled blocks, 40 turned shafts), one answer each: 78 parts exactly right with version 2, 42 with version 1. Detail score 78.3% against 50.6%, where 100% is the right part and 0% is a plain block or cylinder.
+- 120 new synthetic drawings (80 milled blocks, 40 turned shafts), one answer each: 74 parts exactly right with version 2, 40 with version 1. Detail score 78.3% against 50.6%, where 100% is the right part and 0% is a plain block or cylinder.
 - Version 2 sees each drawing twice, the second time turned 90 degrees, and trained for longer. The two changes were not tested apart.
 - Two part types, synthetic drawings from the same generator as the training set. Not tested on real drawings.
 

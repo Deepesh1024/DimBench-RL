@@ -3,13 +3,14 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=A+4B+with+GRPO+beats+an+untrained+8B%3A+90.0%25+vs+82.0%25;Unseen+real+drawings%3A+63.9%25+vs+the+8B%27s+57.5%25;Real+drawings%3A+invented+fields+cut+from+32+to+4;Every+claim+checked+with+a+paired+test" alt="A 4B with GRPO beats an untrained 8B: 90.0% vs 82.0%. Unseen real drawings: 63.9% vs the 8B's 57.5%. Real drawings: invented fields cut from 32 to 4. Every claim checked with a paired test."/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=A+4B+with+GRPO+beats+an+untrained+8B%3A+90.0%25+vs+82.0%25;Unseen+real+drawings%3A+63.9%25+vs+the+8B%27s+57.5%25;Real+drawings%3A+invented+fields+cut+from+32+to+4;New%3A+drawing+to+CadQuery%2C+78+of+120+parts+exact;Every+claim+checked+with+a+paired+test" alt="A 4B with GRPO beats an untrained 8B: 90.0% vs 82.0%. Unseen real drawings: 63.9% vs the 8B's 57.5%. Real drawings: invented fields cut from 32 to 4. New: drawing to CadQuery, 78 of 120 parts exact. Every claim checked with a paired test."/>
 </p>
 
 <p align="center">
   <a href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb"><img src="https://img.shields.io/badge/Try%20it%20free-Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Try the model free in Google Colab"/></a>
   <a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-dimbench--rfq--qwen3--vl--4b--grpo-FF9D00?style=for-the-badge" alt="Model on Hugging Face: dimbench-rfq-qwen3-vl-4b-grpo"/></a>
   <a href="https://huggingface.co/datasets/deep1024/dimbench-rfq"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-dimbench--rfq-FFD21E?style=for-the-badge" alt="Dataset on Hugging Face: dimbench-rfq"/></a>
+  <a href="https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-drawing--to--cad-FF9D00?style=for-the-badge" alt="Model on Hugging Face: dimbench-drawing-to-cad-qwen3-vl-4b-lora"/></a>
   <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq"><img src="https://img.shields.io/badge/lmms--eval-dimbench__rfq-2563EB?style=for-the-badge" alt="Task in lmms-eval: dimbench_rfq"/></a>
   <a href="https://dimbench-rl.vercel.app"><img src="https://img.shields.io/badge/website-dimbench--rl.vercel.app-111827?style=for-the-badge" alt="Website: dimbench-rl.vercel.app"/></a>
   <a href="https://cadglance.vercel.app"><img src="https://img.shields.io/badge/app-CADGlance%20workspace-F47A35?style=for-the-badge" alt="App: CADGlance RFQ workspace"/></a>
@@ -50,6 +51,12 @@ exact answer keys, a held-out `hard` split, and baselines. It is also a task in
 [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq)
 ([merged in #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810)), so any model it supports can be
 scored with one command.
+
+**New, 24 December 2026: from the drawing to the CAD part.** A second model writes the
+[CadQuery](https://github.com/CadQuery/cadquery) program that builds the part. On 120 new synthetic drawings of milled blocks and
+turned shafts it gets 78 parts exactly right, up from 42 for its first version, which saw each drawing only once. It has not been
+tested on real drawings. Code, tests and every answer are in [`drawing_to_cad/`](drawing_to_cad/README.md); the model is
+[`deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora`](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora).
 
 ## How it works
 
@@ -120,7 +127,11 @@ tables (68% vs. 36-41%); title, callout and envelope scores barely move, and the
 nothing measurable over the first run. These drawings are much harder than the first 12: every model lists plain
 dimensions as callouts, and on sheets with no projection symbol every model answers "first".
 
-**6. It runs cheaply.** Served with vLLM on one L40S, the 2B model keeps its offline accuracy. At 16 parallel
+**6. Showing the drawing twice helps it build the part.** The drawing-to-CAD model misread numbers printed sideways. Its second
+version also sees the drawing turned 90 degrees, and trained for longer: exact parts went from 42 to 78 of 120. The two changes
+were not tested apart ([details](drawing_to_cad/README.md)).
+
+**7. It runs cheaply.** Served with vLLM on one L40S, the 2B model keeps its offline accuracy. At 16 parallel
 requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 
 ## Results at a glance
@@ -150,6 +161,8 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 
 </details>
 
+Drawing to CAD is a different task with its own score, so it is not in this table. See [`drawing_to_cad/`](drawing_to_cad/README.md).
+
 ## What's next
 
 - [x] **A real test set labelled before any model sees it:** set 2, 113 questions from 34 drawings.
@@ -162,6 +175,7 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 - [ ] **Real drawing habits in the generator:** ordinate dimensions, one callout per hole instead of `4X`, depth
   symbols, and dimensions on jogged leaders. These caused the callout and hole-table errors on the real set.
 - [ ] **The flange gap:** round bored parts in training, or a question that asks for the centre bore outright.
+- [ ] **Drawing to CAD beyond two part types:** other parts, other drawing styles and real drawings.
 - [ ] **Later stages of the quoting workflow,** after reading: checking a drawing against its CAD file, choosing
   the process and its risks, then sequencing operations and estimating cycle time
   ([`docs/ROADMAP_R2.md`](docs/ROADMAP_R2.md)).
@@ -179,6 +193,7 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 | 🧪 | upstream | DimBench-RFQ added to lmms-eval as the `dimbench_rfq` task | [lmms-eval #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810) |
 | 👤 | user test | a SolidWorks-certified robotics engineer runs the public demo on his own sheet-metal drawing: 11 of 14 dimensions read, no shaft invented, small digits and isometric dimensions still wrong; his advice is to take CAD files as input | [`USER_TEST_1.md`](USER_TEST_1.md) |
 | 🔍 | software | [CADGlance](https://github.com/Deepesh1024/cad-glance): a one-page app that reads a drawing with the model and checks every printed value against the PDF's text; the check measured on both real sets | [`PDF_CHECK.md`](PDF_CHECK.md) |
+| 📦 | drawing to CAD | a LoRA on the reading model that writes the CadQuery program of a part; 78 of 120 new synthetic parts exactly right | [`drawing_to_cad/`](drawing_to_cad/README.md) |
 
 ## Running it
 
@@ -209,12 +224,13 @@ The charts above are drawn by `python make_charts.py docs/assets`.
 
 </details>
 
-Everything was run on one NVIDIA L40S (48 GB). A 4B GRPO run of 400 steps takes about 4 hours. Every model answer
+Everything except drawing to CAD (a shared A100) was run on one NVIDIA L40S (48 GB). A 4B GRPO run of 400 steps takes about 4 hours. Every model answer
 is saved next to its score in `results_*/outputs_*.jsonl`, so any number here can be checked against what the
 model actually wrote.
 
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The [dataset](https://huggingface.co/datasets/deep1024/dimbench-rfq) is
-CC BY 4.0, and the [model](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo) is Apache 2.0, like the
-Qwen3-VL model it is trained from.
+CC BY 4.0, and the [model](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo) and the
+[drawing-to-CAD model](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora) are Apache 2.0, like the
+Qwen3-VL model they are trained from.

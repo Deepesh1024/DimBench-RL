@@ -1,0 +1,13 @@
+__pycache__/
+train/
+train_more/
+data_v2/
+lora_v*/
+state_v2.pt
+trained_v2.txt
+part_*.jsonl
+codes_target.jsonl
+tests/set*/*.png
+tests/set*/*.step
+STOP
+YIELD

@@ -1,6 +1,6 @@
 # DimBench-RL
 
-> DimBench-RL is an open benchmark (DimBench-RFQ) and a vision-language model trained with reinforcement learning to read engineering drawings for manufacturing quotes: title blocks, dimensions, tolerances and fits, hole and thread callouts, hole tables, stock envelopes and turned-shaft profiles. A Qwen3-VL-4B trained with GRPO on generated drawings scores 90.0% on held-out drawings against 82.0% for the untrained Qwen3-VL-8B, twice its size. Built by Deepesh Kumar Jha. Code MIT, dataset CC BY 4.0, model Apache-2.0.
+> DimBench-RL is an open benchmark (DimBench-RFQ) and a vision-language model trained with reinforcement learning to read engineering drawings for manufacturing quotes: title blocks, dimensions, tolerances and fits, hole and thread callouts, hole tables, stock envelopes and turned-shaft profiles. A Qwen3-VL-4B trained with GRPO on generated drawings scores 90.0% on held-out drawings against 82.0% for the untrained Qwen3-VL-8B, twice its size. Built by Deepesh Kumar Jha. A second model writes the CadQuery program of a part from its drawing. Code MIT, dataset CC BY 4.0, models Apache-2.0.
 
 ## What it is
 
@@ -20,6 +20,13 @@
 - GD&T on 30 NIST PMI test-case sheets (219 frame lines): no model reads GD&T well yet. Best pre-registered result 48% (untrained 8B with full-resolution tiles); with OCR text and tiles together the untrained 8B reaches 55.3% on the 25 test sheets (exploratory). Digits and tolerance values are read; GD&T symbols mostly are not.
 - An engineer's own sheet-metal enclosure (outside the training range): 11 of 14 dimensions read correctly from a low-resolution screen capture.
 
+## Drawing to CAD (24 December 2026)
+
+- A LoRA on the reading model (Qwen3-VL-4B, supervised fine-tuning) that writes the CadQuery program that builds the part in a drawing.
+- 120 new synthetic drawings (80 milled blocks, 40 turned shafts), one answer each: 78 parts exactly right with version 2, 42 with version 1. Detail score 78.3% against 50.6%, where 100% is the right part and 0% is a plain block or cylinder.
+- Version 2 sees each drawing twice, the second time turned 90 degrees, and trained for longer. The two changes were not tested apart.
+- Two part types, synthetic drawings from the same generator as the training set. Not tested on real drawings.
+
 ## Limits
 
 - It does not read GD&T yet; a GD&T training run is pre-registered.
@@ -34,6 +41,8 @@
 - [Code and full results](https://github.com/Deepesh1024/DimBench-RL): generator, scorer, training, evaluation, pre-registrations
 - [Dataset on Hugging Face](https://huggingface.co/datasets/deep1024/dimbench-rfq)
 - [Model on Hugging Face](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo)
+- [Drawing-to-CAD model on Hugging Face](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora)
+- [Drawing-to-CAD code, tests and answers](https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad)
 - [lmms-eval task](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq): added in [PR #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810)
 - [Online demo](https://huggingface.co/spaces/deep1024/dimbench-rl-demo): upload a drawing (PNG, JPG or PDF) and get JSON back, nothing to install
 - [Colab notebook](https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb): upload a drawing and ask about it in your own session

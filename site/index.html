@@ -366,6 +366,7 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
     </table>
    </div>
    <p class="lb-note">Detail is 100% for the right part and 0% for a plain block or cylinder. Exactly right means less than 0.01% wrong material; a softer rule first counted 78 and 42, and was corrected on 24 December. Version 1 misread numbers printed sideways, so version 2 also sees the drawing turned 90 degrees. It trained for longer too, and the two changes were not tested apart. The drawings are synthetic, of two part types, from the same generator as the training set. It has not been tested on real drawings.</p>
+   <p class="lb-note"><b>Known problem:</b> on first-angle sheets the generator drew the top view of blocks as a mirror image, and the model learned to read it that way. On a real first-angle drawing it can put holes on the wrong side. 43 of the 120 test drawings have the mirrored view. <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad#mirrored-top-views">What it means for the scores ↗</a></p>
    <div class="resource-row">
     <a class="d2c-try" href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">Try it: turn a drawing into a 3D part</a>
     <a href="https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora">Get the drawing-to-CAD model</a>

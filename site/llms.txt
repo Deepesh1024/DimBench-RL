@@ -26,6 +26,7 @@
 - 120 new synthetic drawings (80 milled blocks, 40 turned shafts), one answer each: 74 parts exactly right with version 2, 40 with version 1. Detail score 78.3% against 50.6%, where 100% is the right part and 0% is a plain block or cylinder.
 - Version 2 sees each drawing twice, the second time turned 90 degrees, and trained for longer. The two changes were not tested apart.
 - Two part types, synthetic drawings from the same generator as the training set. Not tested on real drawings.
+- Known problem (found 24 December 2026): on first-angle sheets the generator drew the top view of blocks as a mirror image, and the model learned to read it that way, so on a real first-angle drawing it can put holes on the wrong side. 43 of the 120 test drawings have the mirrored view; version 2 gets 23 of those exactly right as drawn, and 51 of the other 77.
 
 ## Limits
 

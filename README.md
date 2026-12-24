@@ -57,6 +57,8 @@ scored with one command.
 turned shafts it gets 74 parts exactly right, up from 40 for its first version, which saw each drawing only once. It has not been
 tested on real drawings. Code, tests and every answer are in [`drawing_to_cad/`](drawing_to_cad/README.md); the model is
 [`deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora`](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora).
+Known problem: its training sheets showed the top view of first-angle blocks as a mirror image, so on a real first-angle drawing it
+can put holes on the wrong side ([details](drawing_to_cad/README.md#mirrored-top-views)).
 
 ## How it works
 

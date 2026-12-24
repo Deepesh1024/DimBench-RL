@@ -111,7 +111,9 @@ def tab(ask):
         "which is then built into a 3D part you can turn around and download.\n\n"
         "It knows two kinds of part: **milled blocks** (holes, one pocket, corner chamfers or fillets) and **turned shafts** (steps, a groove, "
         "a cross hole). It was trained on computer-made drawings and gets 74 of 120 new ones exactly right. It has not been tested on real "
-        f"drawings, so expect many of those to come out wrong. [Model]({MODEL}) · [Code and tests]({CODE})")
+        "drawings, so expect many of those to come out wrong.\n\n"
+        "**Known problem:** its training sheets showed the top view of first-angle blocks as a mirror image. If your drawing is first-angle, "
+        f"check which side the holes are on ([details]({CODE}#mirrored-top-views)).\n\n[Model]({MODEL}) · [Code and tests]({CODE})")
     with gr.Row():
         with gr.Column():
             image = gr.Image(type="pil", label="Drawing (PNG or JPG): the whole sheet, sizes in mm", height=330)

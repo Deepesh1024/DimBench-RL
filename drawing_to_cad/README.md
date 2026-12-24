@@ -7,6 +7,10 @@ Model: [deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora](https://huggingface.c
 a LoRA adapter for the [DimBench reading model](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo). The model page has
 the code to use it.
 
+**Known problem, found on 24 December 2026: blocks on first-angle drawings can come out mirrored.** The training sheets showed their
+top view as a mirror image, so on a real first-angle drawing the model can put holes and pockets on the wrong side.
+[Details below](#mirrored-top-views).
+
 ![A test drawing that the model got exactly right](example.png)
 
 ## Results (24 December 2026)
@@ -57,6 +61,22 @@ Version 2 was also trained for longer, so part of the gain comes from that. The 
 - Correction: detail was first compared with plain stock only, so on thin shafts an almost empty answer could earn points. With that
   fixed, version 1 went from 37.4% to 35.9% on the first 60 drawings. The exact parts did not change.
 
+## Mirrored top views
+
+On first-angle sheets the top view lies under the front view, with the front edge of the part at the bottom. The generator drew it
+flipped, with the front edge next to the front view, which is a mirror image. The side view was right, so these sheets contradict
+themselves. Third-angle sheets and turned shafts were drawn correctly.
+
+- It concerns about half of the training blocks, 43 of the 120 test drawings and 22 of the first 60. On all 43 the mirror image is a
+  different part.
+- Version 2 gets 23 of those 43 exactly right, and 51 of the other 77. The 23 match the part that the sheet was made from. Someone who
+  reads the top view by the standard would build its mirror image.
+- The scores have not been measured again on corrected sheets.
+- The code here still draws the sheets this way, so that the test sets can be redrawn exactly. The sheets for the next version are
+  drawn correctly.
+- The first-angle block and flange sheets of DimBench-RFQ have the same mirrored view. Its questions ask for printed text, sizes and
+  counts, never for the side a hole is on, so its answers and scores do not change.
+
 ## Run it
 
 ```bash
@@ -88,6 +108,7 @@ shared NVIDIA A100. No test part was used in training.
 
 - Two part types only: milled blocks (holes, one pocket, corner chamfers or fillets) and turned shafts (steps, one groove, one cross
   hole).
+- Blocks on first-angle drawings can come out [mirrored](#mirrored-top-views).
 - Training and test drawings come from the same generator. The scores say nothing about real drawings, scans or other drawing styles.
 - 180 test drawings in all, one training run, one seed.
 

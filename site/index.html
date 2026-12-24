@@ -84,7 +84,7 @@
    "@type": "SoftwareApplication",
    "@id": "https://dimbench-rl.vercel.app/#drawing-to-cad-model",
    "name": "dimbench-drawing-to-cad-qwen3-vl-4b-lora",
-   "description": "A LoRA for the DimBench Qwen3-VL-4B that writes the CadQuery program of a part from its drawing. 74 of 120 new synthetic drawings of milled blocks and turned shafts exactly right.",
+   "description": "A LoRA for the DimBench Qwen3-VL-4B that writes the CadQuery program of a part from its drawing. 235 of 360 new synthetic drawings of eight part types exactly right.",
    "url": "https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora",
    "applicationCategory": "Machine learning model",
    "operatingSystem": "Any (PyTorch)",
@@ -139,6 +139,11 @@ h1 em:after{position:absolute;left:0;right:0;bottom:1px;height:8px;background:va
 .caption-tag{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-weight:700}
 .caption-tag:before{width:8px;height:8px;border-radius:50%;background:var(--lime);content:"";box-shadow:0 0 12px rgba(216,255,79,.65)}
 .visual-caption span:last-child{color:#c7c6bf}
+.hero-film{width:100%;max-width:470px;justify-self:center}
+.hero-film .visual-caption{flex-direction:column;align-items:flex-start;gap:3px}
+.hero-film video{width:100%;height:auto;aspect-ratio:4/5;display:block;border-radius:11px;border:1px solid rgba(255,255,255,.18);background:#0b0f16}
+.film-today{margin:12px 3px 2px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);color:#e2dfd5;font-size:16px;line-height:1.5}
+.film-today b{color:var(--white)}.film-today a{color:var(--lime)}
 .section{padding:56px 0}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
 .section-label{color:var(--orange);font-size:16px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
@@ -249,9 +254,13 @@ footer a{font-weight:700}
    </div>
    <p class="hero-note">A real-drawing test and an engineer's hands-on review are included below. <a href="#field-notes">Jump to field notes</a></p>
   </div>
-  <div class="hero-visual">
-   <img src="hero-results.png" alt="DimBench-RL overview graphic pairing an annotated NIST GD&amp;T drawing with charts for generated, real-drawing, and GD&amp;T baseline results" width="1080" height="607" fetchpriority="high">
-   <div class="visual-caption"><span class="caption-tag">Drawing and benchmark results</span><span>Project overview</span></div>
+  <div class="hero-visual hero-film">
+   <video controls playsinline preload="none" poster="film.jpg" width="1080" height="1350" aria-label="A 75-second film with captions: a request for a quote arrives, AI reads the drawing, builds the 3D part and plans the cutting, and a simulated machine makes it">
+    <source src="film.mp4" type="video/mp4">
+    <a href="film.mp4">Watch the film (75 seconds)</a>
+   </video>
+   <div class="visual-caption"><span class="caption-tag">Where this is going, in 75 seconds</span><span>Made with version 2, on a synthetic drawing. The cutting is simulated.</span></div>
+   <p class="film-today"><b>What works today:</b> on synthetic drawings of eight part types, the CAD model gets <a href="#drawing-to-cad">235 of 360 exactly right</a>. It is not ready for real drawings.</p>
   </div>
  </section>
 
@@ -341,36 +350,37 @@ footer a{font-weight:700}
 
  <section id="drawing-to-cad" class="section" aria-labelledby="d2c-title">
   <div class="section-heading">
-   <div><div class="section-label">New, 24 Dec 2026</div><h2 id="d2c-title">From the drawing to the CAD part</h2></div>
-   <p class="section-intro">A second model writes the CadQuery program that builds the part. It gets 74 of 120 new synthetic drawings exactly right.</p>
+   <div><div class="section-label">Version 3, 24 Dec 2026</div><h2 id="d2c-title">From the drawing to the CAD part</h2></div>
+   <p class="section-intro">A second model writes the CadQuery program that builds the part. It now knows eight part types and gets 235 of 360 new synthetic drawings exactly right.</p>
   </div>
   <div class="d2c">
-   <figure class="d2c-sheet"><img src="drawing-to-cad.jpg" width="1400" height="990" loading="lazy" alt="A machining drawing of a 160 by 80 by 40 mm block with three countersunk and two counterbored holes"><figcaption><b>1.</b> A test drawing goes in.</figcaption></figure>
+   <figure class="d2c-sheet"><img src="drawing-to-cad.jpg" width="1400" height="990" loading="lazy" alt="A drawing of an L-bracket with a rib, four holes in the base and four in the wall"><figcaption><b>1.</b> A test drawing goes in.</figcaption></figure>
    <div class="d2c-code"><pre tabindex="0" aria-label="The program the model wrote"><code>import cadquery as cq
-result = cq.Workplane("XY").box(160, 80, 40, centered=False)
-result = result.edges("|Z").fillet(3)
-result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(13 + 23 * i, 30.5) for i in range(3)]).cskHole(5.5, 11.4, 90)
-result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40.5 * i, 15) for i in range(2)]).cboreHole(11, 18, 10.8)</code></pre><p><b>2.</b> The model writes this program.</p></div>
-   <figure class="d2c-part"><img src="drawing-to-cad-part.png" width="1200" height="760" loading="lazy" alt="The finished block in 3D, with three countersunk and two counterbored holes"><figcaption><b>3.</b> It builds exactly this part.</figcaption></figure>
+result = cq.Workplane("XY").box(65, 90, 6, centered=False)
+result = result.union(cq.Workplane("XY").box(10, 90, 60, centered=False))
+result = result.union(cq.Workplane("XZ", origin=(0, 90 / 2 + 6 / 2, 0)).polyline([(10, 6), (10 + 21, 6), (10, 6 + 32)]).close().extrude(6))
+result = result.cut(cq.Workplane("XY").pushPoints([(28 + 16 * i, 90 / 2 + 39 * (j - 0.5)) for i in range(2) for j in range(2)]).circle(3.3 / 2).extrude(6))
+result = result.cut(cq.Workplane("YZ").pushPoints([(90 / 2 + 40 * (i - 0.5), 14 + 38.5 * j) for i in range(2) for j in range(2)]).circle(6.8 / 2).extrude(10))</code></pre><p><b>2.</b> The model writes this program.</p></div>
+   <figure class="d2c-part"><img src="drawing-to-cad-part.png" width="1200" height="760" loading="lazy" alt="The finished L-bracket in 3D, with its rib and eight holes"><figcaption><b>3.</b> It builds exactly this part.</figcaption></figure>
   </div>
   <div class="lb d2c-results">
    <div class="lb-scroll">
     <table class="lb-table d2c-table">
-     <thead><tr><th scope="col">120 new drawings</th><th scope="col" class="lb-num"><span class="lb-split">version 2</span>sees each drawing twice</th><th scope="col" class="lb-num"><span class="lb-split">version 1</span>sees it once</th></tr></thead>
+     <thead><tr><th scope="col">New drawings, exactly right</th><th scope="col" class="lb-num"><span class="lb-split">version 3</span>eight part types</th><th scope="col" class="lb-num"><span class="lb-split">version 2</span>two part types</th></tr></thead>
      <tbody>
-      <tr class="lb-top"><th scope="row">Exactly right</th><td class="lb-num"><b>74 of 120</b></td><td class="lb-num">40 of 120</td></tr>
-      <tr><th scope="row">Milled blocks, exactly right</th><td class="lb-num"><b>42 of 80</b></td><td class="lb-num">18 of 80</td></tr>
-      <tr><th scope="row">Turned shafts, exactly right</th><td class="lb-num"><b>32 of 40</b></td><td class="lb-num">22 of 40</td></tr>
-      <tr><th scope="row">Detail score</th><td class="lb-num"><b>78.3%</b></td><td class="lb-num">50.6%</td></tr>
+      <tr class="lb-top"><th scope="row">Blocks and shafts</th><td class="lb-num"><b>77 of 120</b></td><td class="lb-num">69 of 120</td></tr>
+      <tr><th scope="row">Slotted plates, flanges, bushings, L-brackets, stepped blocks</th><td class="lb-num"><b>125 of 200</b></td><td class="lb-num">0 of 200</td></tr>
+      <tr><th scope="row">Small hubs</th><td class="lb-num"><b>33 of 40</b></td><td class="lb-num">0 of 40</td></tr>
+      <tr><th scope="row">U-brackets, never trained</th><td class="lb-num">0 of 40</td><td class="lb-num">0 of 40</td></tr>
      </tbody>
     </table>
    </div>
-   <p class="lb-note">Detail is 100% for the right part and 0% for a plain block or cylinder. Exactly right means less than 0.01% wrong material; a softer rule first counted 78 and 42, and was corrected on 24 December. Version 1 misread numbers printed sideways, so version 2 also sees the drawing turned 90 degrees. It trained for longer too, and the two changes were not tested apart. The drawings are synthetic, of two part types, from the same generator as the training set. It has not been tested on real drawings.</p>
-   <p class="lb-note"><b>Known problem:</b> on first-angle sheets the generator drew the top view of blocks as a mirror image, and the model learned to read it that way. On a real first-angle drawing it can put holes on the wrong side. 43 of the 120 test drawings have the mirrored view. <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad#mirrored-top-views">What it means for the scores ↗</a></p>
+   <p class="lb-note">Exactly right means less than 0.01% wrong material. Version 2 was never trained on the new types, so its zeros are expected; on the older sheets it was made for, it gets 74 of the 120 blocks and shafts. The questions and test drawings were fixed before training. With eight tries and a check that needs no answer key, version 3 goes from 202 to 219 of the 320 blocks, shafts and five new types. The drawings are synthetic, from the same generator as the training set.</p>
+   <p class="lb-note"><b>Not ready for real drawings:</b> on the one real drawing that was tried, a pulley hub, version 3 builds the right disc but puts four holes in the wrong place. Versions 1 and 2 also mirrored blocks on first-angle sheets; version 3 was trained on corrected ones. <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad/version3">All results, by part type ↗</a></p>
    <div class="resource-row">
-    <a class="d2c-try" href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">Try it: turn a drawing into a 3D part</a>
     <a href="https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora">Get the drawing-to-CAD model</a>
     <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad">Code, tests and every answer</a>
+    <a class="d2c-try" href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">Try it online (the demo still runs version 2)</a>
    </div>
   </div>
  </section>
@@ -437,7 +447,7 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
     <li>It does not read GD&amp;T yet.</li>
     <li>Training covers generated milled blocks and turned shafts. Sheet metal and castings are outside that range.</li>
     <li>It reads drawing information. It does not judge whether a part can be made.</li>
-    <li>Drawing to CAD covers two part types on synthetic drawings. It has not been tested on real ones.</li>
+    <li>Drawing to CAD covers eight part types on synthetic drawings. It is still wrong on the one real drawing that was tried, and it gets none of 40 exactly right on the one part type it was not trained on.</li>
     <li>CADGlance checks values against PDF text; it raised scores by under a point in the measured clean-PDF test.</li>
    </ul>
   </div>
@@ -488,6 +498,8 @@ result = result.faces("&gt;Z").workplane(origin=(0, 0, 0)).pushPoints([(102 + 40
    <li><time datetime="2026-12-15">15 Dec 2026</time><a href="https://cadglance.vercel.app">CADGlance</a> is live: an open-source RFQ workspace that puts this model next to the customer's 3D model, cross-checks the two and maps the quote onto the part.</li>
    <li><time datetime="2026-12-15">15 Dec 2026</time>Two additions to this page: <a href="#part">3D test shafts</a> coloured by what each model read off the drawing, and a <a href="#leaderboard">leaderboard</a> anyone can add a model to.</li>
    <li><time datetime="2026-12-24">24 Dec 2026</time>A <a href="#drawing-to-cad">drawing-to-CAD model</a> is released: it writes the CadQuery program of a part and gets 74 of 120 new synthetic drawings exactly right. Its <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad">code, tests and answers</a> are on GitHub. You can <a href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">try it on a drawing</a> in the online demo.</li>
+   <li><time datetime="2026-12-24">24 Dec 2026</time>A <a href="#top">75-second film</a> shows where the project is going: from the request for a quote to the finished part. The drawing is synthetic and the cutting is simulated.</li>
+   <li><time datetime="2026-12-24">24 Dec 2026</time><a href="#drawing-to-cad">Version 3 of drawing to CAD</a>: six more part types, 235 of 360 new synthetic drawings exactly right. The <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/drawing_to_cad/version3/PREREG.md">tests were set before training</a>. A real pulley drawing is still wrong.</li>
   </ul>
   <div class="resource-row" aria-label="Project resources">
    <a href="https://github.com/Deepesh1024/DimBench-RL">Source on GitHub</a>

@@ -317,6 +317,11 @@ def _stack(want, sizes, lo, hi, gap=2.2):
     return [pos[i] for i in range(len(want))]
 
 
+# Up to 24 December 2026 the plan view of first-angle sheets was drawn as a mirror image: the front edge of the part lay next to the front view,
+# where the standard puts it at the bottom, away from the front view. The published sheets were made that way, so it stays the default here.
+MIRRORED_FIRST = True
+
+
 def draw_block(part, solid, projection, c):
     """Milled block. Returns (sheet, scale, hole records as printed), or None if the callouts do not fit."""
     p, sh, r = part.p, Sheet3(c), c.r
@@ -328,11 +333,14 @@ def draw_block(part, solid, projection, c):
     gap = (16 + 7 * ng) if chain else 30
     rcol = (10 + 9 * ng) if chain else 18
     s = min((AREA[2] - AREA[0] - left - gap - rcol - 40) / (L + W), (AREA[3] - AREA[1] - gap - 34) / (W + H)) * r.uniform(0.8, 1)
-    front_v, top_v = View((0, -1, 0), (1, 0, 0)), View((0, 0, 1), (1, 0, 0), flip=first)
+    front_v, top_v = View((0, -1, 0), (1, 0, 0)), View((0, 0, 1), (1, 0, 0), flip=first and MIRRORED_FIRST)
     side_v = View((-1, 0, 0), (0, -1, 0)) if first else View((1, 0, 0), (0, 1, 0))
     box = [(x, y, z) for x in (0, L) for y in (0, W) for z in (0, H)]
     ox = AREA[0] + left - 14
-    if first:
+    if first and not MIRRORED_FIRST:  # the position sizes are under the plan view, the length is between the views
+        top = Placed(top_v, box, ox, AREA[1] + gap - 6, s)
+        front = Placed(front_v, box, ox, top.oy + W * s + 22, s)
+    elif first:
         top = Placed(top_v, box, ox, AREA[1] + 16, s)
         front = Placed(front_v, box, ox, top.oy + W * s + gap, s)
     else:
@@ -342,8 +350,9 @@ def draw_block(part, solid, projection, c):
     for pl in (front, top, side):
         sh.view(pl, solid)
 
-    out = 1 if not first else -1
-    near, far = (top.oy, top.oy + top.h) if not first else (top.oy + top.h, top.oy)
+    flipped = first and MIRRORED_FIRST
+    out = 1 if not flipped else -1
+    near, far = (top.oy, top.oy + top.h) if not flipped else (top.oy + top.h, top.oy)
     xr = top.ox + top.w
     tol = lambda: r.choice((" ±0.05", " ±0.1", " ±0.2")) if r.random() < 0.25 else ""
     sh.hdim(top.ox, xr, far, far + out * 12, fmt(L) + tol())

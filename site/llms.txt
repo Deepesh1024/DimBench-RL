@@ -20,13 +20,17 @@
 - GD&T on 30 NIST PMI test-case sheets (219 frame lines): no model reads GD&T well yet. Best pre-registered result 48% (untrained 8B with full-resolution tiles); with OCR text and tiles together the untrained 8B reaches 55.3% on the 25 test sheets (exploratory). Digits and tolerance values are read; GD&T symbols mostly are not.
 - An engineer's own sheet-metal enclosure (outside the training range): 11 of 14 dimensions read correctly from a low-resolution screen capture.
 
-## Drawing to CAD (24 December 2026)
+## Drawing to CAD (version 3, 24 December 2026)
 
-- A LoRA on the reading model (Qwen3-VL-4B, supervised fine-tuning) that writes the CadQuery program that builds the part in a drawing.
-- 120 new synthetic drawings (80 milled blocks, 40 turned shafts), one answer each: 74 parts exactly right with version 2, 40 with version 1. Detail score 78.3% against 50.6%, where 100% is the right part and 0% is a plain block or cylinder.
-- Version 2 sees each drawing twice, the second time turned 90 degrees, and trained for longer. The two changes were not tested apart.
-- Two part types, synthetic drawings from the same generator as the training set. Not tested on real drawings.
-- Known problem (found 24 December 2026): on first-angle sheets the generator drew the top view of blocks as a mirror image, and the model learned to read it that way, so on a real first-angle drawing it can put holes on the wrong side. 43 of the 120 test drawings have the mirrored view; version 2 gets 23 of those exactly right as drawn, and 51 of the other 77.
+- A LoRA on the reading model (Qwen3-VL-4B, supervised fine-tuning) that writes the CadQuery program that builds the part in a drawing. It sees each drawing twice, the second time turned 90 degrees.
+- Eight part types: milled blocks, turned shafts, slotted plates, flanges, bushings, L-brackets, stepped blocks and small hubs. 235 of 360 new synthetic drawings exactly right with one answer each: blocks and shafts 77 of 120, five new types 125 of 200, hubs 33 of 40.
+- Version 2, trained on blocks and shafts only: 69 of the same 120 blocks and shafts, 74 on the older sheets it was made for, none of the new types.
+- U-brackets, a type it was never trained on: 0 of 40 exactly right.
+- Eight tries with a check that needs no answer key: 219 of 320 (blocks, shafts and five new types) instead of 202, p = 0.0076.
+- Synthetic drawings from the same generator as the training set. On the one real drawing that was tried, a pulley hub, it is still wrong.
+- Versions 1 and 2 learned a mirrored top view of blocks on first-angle sheets. Version 3 was trained on corrected sheets.
+- The online demo still runs version 2.
+- A 75-second film (https://dimbench-rl.vercel.app/film.mp4) shows the goal: request for a quote, reading, 3D model, toolpath, machining, part. It was made with version 2 on one synthetic drawing, and the cutting is simulated.
 
 ## Limits
 

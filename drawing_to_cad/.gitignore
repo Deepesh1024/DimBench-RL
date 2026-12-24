@@ -11,3 +11,11 @@ tests/set*/*.png
 tests/set*/*.step
 STOP
 YIELD
+version3/tests/*/*.png
+version3/tests/*/*.step
+version3/tests/*/meta/
+version3/train4*/
+version3/data4/
+version3/lora_*/
+version3/state4.pt
+version3/trained4.txt

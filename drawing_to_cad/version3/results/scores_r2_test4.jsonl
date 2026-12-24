@@ -1,0 +1,240 @@
+{"id": 0, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 1, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 2, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 3, "family": "angle", "detail": 0.31178900587738345, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 4, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 5, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 6, "family": "slotplate", "detail": 0.2630798708952232, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 7, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 8, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 9, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 10, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 11, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 12, "family": "slotplate", "detail": 0.13838995723721959, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 13, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: origin is not on the list of allowed steps"}
+{"id": 14, "family": "bushing", "detail": 0.5272877618522097, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 15, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 16, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 17, "family": "ubracket", "detail": 0.0, "exact": false, "built": false, "why": "refused: cslot is not on the list of allowed steps"}
+{"id": 18, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 19, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 20, "family": "bushing", "detail": 0.34369308675245525, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 21, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 22, "family": "step", "detail": 0.013214862082746137, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 23, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 24, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 25, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 26, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 27, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 28, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 29, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 30, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 31, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 32, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 33, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 34, "family": "step", "detail": 0.09646376249278554, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 35, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 36, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 37, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 38, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 39, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 40, "family": "step", "detail": 0.12564734271596056, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 41, "family": "ubracket", "detail": 0.0, "exact": false, "built": false, "why": "refused: the program is cut off or not valid Python (line 5)"}
+{"id": 42, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 43, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 44, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 45, "family": "angle", "detail": 0.04381305369624655, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 46, "family": "step", "detail": 0.254250752161157, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 47, "family": "ubracket", "detail": 0.06878932301839569, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 48, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 49, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 50, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 51, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 52, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 53, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 54, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 55, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 56, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 57, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 58, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 59, "family": "ubracket", "detail": 0.012400276682215772, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 60, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 61, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 62, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 63, "family": "angle", "detail": 0.4754371299127984, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 64, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 65, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 66, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 67, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: faces is used in a way that is not on the list"}
+{"id": 68, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 69, "family": "angle", "detail": 0.40981172421904777, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 70, "family": "step", "detail": 0.12149459280756914, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 71, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 72, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 73, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 74, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 75, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 76, "family": "step", "detail": 0.1461078310320344, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 77, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 78, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 79, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 80, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 81, "family": "angle", "detail": 0.23577588667382832, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 82, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 83, "family": "ubracket", "detail": 0.11716372683574972, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 84, "family": "slotplate", "detail": 0.2931086563873979, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 85, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 86, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 87, "family": "angle", "detail": 0.0, "exact": false, "built": false, "why": "refused: pop is not on the list of allowed steps"}
+{"id": 88, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 89, "family": "ubracket", "detail": 0.470229981295047, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 90, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 91, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 92, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 93, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 94, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 95, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 96, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 97, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 98, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 99, "family": "angle", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 100, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 101, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 102, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: a size is missing, not a number or far too large"}
+{"id": 103, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 104, "family": "bushing", "detail": 0.4271084985519168, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 105, "family": "angle", "detail": 0.3220760822139941, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 106, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 107, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 108, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 109, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 110, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 111, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 112, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 113, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 114, "family": "slotplate", "detail": 0.0694196845743198, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 115, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 116, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 117, "family": "angle", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 118, "family": "step", "detail": 0.11807332338775911, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 119, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 120, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 121, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 122, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 123, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 124, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 125, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 126, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 127, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: the program is cut off or not valid Python (line 22)"}
+{"id": 128, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 129, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 130, "family": "step", "detail": 0.013864518416660365, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 131, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 132, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 133, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: line 6 has something that is not a drawing step"}
+{"id": 134, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 135, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 136, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 137, "family": "ubracket", "detail": 0.31515148077764, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 138, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 139, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 140, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 141, "family": "angle", "detail": 0.3433531542061222, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 142, "family": "step", "detail": 0.0, "exact": false, "built": false, "why": "refused: face is not on the list of allowed steps"}
+{"id": 143, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 144, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 145, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 146, "family": "bushing", "detail": 0.3422998959074769, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 147, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 148, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 149, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 150, "family": "slotplate", "detail": 0.2495394759691898, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 151, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 152, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 153, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 154, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 155, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 156, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 157, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 158, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 159, "family": "angle", "detail": 0.396718557442965, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 160, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 161, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 162, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 163, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: origin is not on the list of allowed steps"}
+{"id": 164, "family": "bushing", "detail": 0.32795323388047504, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 165, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 166, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 167, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 168, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 169, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: origin is not on the list of allowed steps"}
+{"id": 170, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 171, "family": "angle", "detail": 0.0, "exact": false, "built": false, "why": "refused: cboreHole is used in a way that is not on the list"}
+{"id": 172, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 173, "family": "ubracket", "detail": 0.09553180735532629, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 174, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 175, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "geometry: Standard_Failure"}
+{"id": 176, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 177, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 178, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 179, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 180, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: rounded is not on the list of allowed steps"}
+{"id": 181, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: the program is cut off or not valid Python (line 20)"}
+{"id": 182, "family": "bushing", "detail": 0.034113467337947845, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 183, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 184, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 185, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 186, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 187, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 188, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 189, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 190, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 191, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 192, "family": "slotplate", "detail": 0.08342088838133244, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 193, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 194, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 195, "family": "angle", "detail": 0.2345939248692801, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 196, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 197, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 198, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 199, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: the program is cut off or not valid Python (line 17)"}
+{"id": 200, "family": "bushing", "detail": 0.3218077265296314, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 201, "family": "angle", "detail": 0.24520341347637986, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 202, "family": "step", "detail": 0.07156101445113161, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 203, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 204, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 205, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 206, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 207, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 208, "family": "step", "detail": 0.0, "exact": false, "built": false, "why": "refused: face is not on the list of allowed steps"}
+{"id": 209, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 210, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cboreHole is used in a way that is not on the list"}
+{"id": 211, "family": "flange", "detail": 0.10905645060239677, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 212, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 213, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 214, "family": "step", "detail": 0.040203847233001966, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 215, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 216, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: a size is missing, not a number or far too large"}
+{"id": 217, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 218, "family": "bushing", "detail": 0.9215437632143607, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 219, "family": "angle", "detail": 0.3201842358962965, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 220, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 221, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 222, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 223, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: faces is used in a way that is not on the list"}
+{"id": 224, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 225, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 226, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 227, "family": "ubracket", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 228, "family": "slotplate", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 229, "family": "flange", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 230, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 231, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 232, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": true}
+{"id": 233, "family": "ubracket", "detail": 0.21542545217119247, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 234, "family": "slotplate", "detail": 0.0, "exact": false, "built": false, "why": "refused: cskHole is used in a way that is not on the list"}
+{"id": 235, "family": "flange", "detail": 0.0, "exact": false, "built": false, "why": "refused: the program is cut off or not valid Python (line 20)"}
+{"id": 236, "family": "bushing", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 237, "family": "angle", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 238, "family": "step", "detail": 0.0, "exact": false, "built": true, "why": "", "size_ok": false}
+{"id": 239, "family": "ubracket", "detail": 0.016340715705481124, "exact": false, "built": true, "why": "", "size_ok": false}

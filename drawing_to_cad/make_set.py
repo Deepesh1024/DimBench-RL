@@ -17,6 +17,9 @@ import matplotlib.pyplot as plt
 from dimbench_rfq import v3
 from programs import program
 
+if "--fixed" in sys.argv:  # the sheets of version 3; without it the first-angle top view is mirrored, as in the sets of versions 1 and 2
+    v3.MIRRORED_FIRST = False
+
 SEED = 77_000_000
 
 
@@ -64,6 +67,7 @@ if __name__ == "__main__":
     a = argparse.ArgumentParser()
     a.add_argument("--n", type=int, default=60)
     a.add_argument("--out", default="tests/set1")
+    a.add_argument("--fixed", action="store_true", help="draw the top view of first-angle sheets as the standard says")
     a.add_argument("--seed", type=int, default=SEED)
     a.add_argument("--train", action="store_true")
     a.add_argument("--jobs", type=int, default=5)

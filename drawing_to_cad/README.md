@@ -1,19 +1,39 @@
 # Drawing to CAD
 
 A 4B model that looks at a machining drawing and writes the [CadQuery](https://github.com/CadQuery/cadquery) program that builds
-the part. On 120 new synthetic drawings it gets 74 parts exactly right. It has not been tested on real drawings.
+the part. Version 3 knows eight part types and gets 235 of 360 new synthetic drawings exactly right (65%). It does not work on real drawings yet.
 
 Model: [deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora),
 a LoRA adapter for the [DimBench reading model](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo). The model page has
 the code to use it.
 
-**Known problem, found on 24 December 2026: blocks on first-angle drawings can come out mirrored.** The training sheets showed their
-top view as a mirror image, so on a real first-angle drawing the model can put holes and pockets on the wrong side.
+![A test drawing that version 3 got exactly right](version3/example.png)
+
+## Version 3 (24 December 2026)
+
+| | drawings | version 3, exact | version 2, exact |
+|---|---|---|---|
+| blocks and shafts | 120 | **77** | 69 |
+| five new types: slotted plates, flanges, bushings, L-brackets, stepped blocks | 200 | **125** | 0 |
+| small hubs, also new | 40 | **33** | 0 |
+| U-brackets, never trained | 40 | 0 | 0 |
+
+Version 2 was never trained on the new types. On the older sheets it was made for, it gets 74 of the 120 blocks and shafts. With eight tries and a check that
+needs no answer key, version 3 goes from 202 to 219 of the 320 blocks, shafts and five new types.
+
+On the one real drawing that was tried, a pulley hub, version 3 is still wrong: the right disc, with four holes in the wrong place.
+
+All results by type, the tests set before training, the code and every answer: [`version3/`](version3/README.md).
+
+The rest of this page is about versions 1 and 2.
+
+## Versions 1 and 2: results
+
+**Known problem of versions 1 and 2, found on 24 December 2026: blocks on first-angle drawings can come out mirrored.** Their training sheets showed the
+top view as a mirror image, so on a real first-angle drawing they can put holes and pockets on the wrong side. Version 3 was trained on corrected sheets.
 [Details below](#mirrored-top-views).
 
-![A test drawing that the model got exactly right](example.png)
-
-## Results (24 December 2026)
+![A test drawing that version 2 got exactly right](example.png)
 
 120 drawings that neither version was trained on or tuned with: 80 milled blocks and 40 turned shafts. One greedy answer each. Every
 program was run and its solid compared with the true one.
@@ -71,9 +91,9 @@ themselves. Third-angle sheets and turned shafts were drawn correctly.
   different part.
 - Version 2 gets 23 of those 43 exactly right, and 51 of the other 77. The 23 match the part that the sheet was made from. Someone who
   reads the top view by the standard would build its mirror image.
-- The scores have not been measured again on corrected sheets.
-- The code here still draws the sheets this way, so that the test sets can be redrawn exactly. The sheets for the next version are
-  drawn correctly.
+- On corrected sheets of the same 120 parts version 2 gets 69 exactly right instead of 74.
+- `make_set.py` still draws the sheets this way, so that these test sets can be redrawn exactly. With `--fixed` it draws them as the standard says; version 3
+  was trained and tested on such sheets.
 - The first-angle block and flange sheets of DimBench-RFQ have the same mirrored view. Its questions ask for printed text, sizes and
   counts, never for the side a hole is on, so its answers and scores do not change.
 
@@ -104,7 +124,7 @@ session. If you did not draw the test sets yourself, unpack the true parts first
 Version 1 trained for 187 steps on 1,496 drawings (41 minutes) and version 2 for 408 more on 3,264 new ones (115 minutes), on one
 shared NVIDIA A100. No test part was used in training.
 
-## Limits
+## Limits of versions 1 and 2
 
 - Two part types only: milled blocks (holes, one pocket, corner chamfers or fillets) and turned shafts (steps, one groove, one cross
   hole).
@@ -118,6 +138,7 @@ Do not make parts from its output without checking them against the drawing.
 
 | | |
 |---|---|
+| `version3/` | everything for version 3 |
 | `make_set.py`, `programs.py` | draw the sheets and write the program for each part |
 | `make_data_v2.py` | puts together the training data of version 2 |
 | `prompt.py` | the question and the two views |

@@ -16,7 +16,7 @@ new GLTFLoader().parse(bytes.buffer,'',g=>{
  for(const o of lines)o.add(new T.LineSegments(new T.EdgesGeometry(o.geometry,30),new T.LineBasicMaterial({color:'#292b28'})));
  const b=new T.Box3().setFromObject(g.scene),m=b.getCenter(new T.Vector3()),R=b.getSize(new T.Vector3()).length()/2;g.scene.position.sub(m);s.add(g.scene);
  const fit=()=>{const w=innerWidth,h=innerHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()};fit();addEventListener('resize',fit);
- const a=Math.min(1,cam.aspect);cam.position.set(-.75,.85,1.1).normalize().multiplyScalar(R/Math.sin(16*Math.PI/180)/a*1.04);cam.near=R/50;cam.far=R*50;cam.updateProjectionMatrix();
+ const a=Math.min(1,cam.aspect);cam.position.set(1.0,.8,1.0).normalize().multiplyScalar(R/Math.sin(16*Math.PI/180)/a*1.04);cam.near=R/50;cam.far=R*50;cam.updateProjectionMatrix();
  window.ready=true;document.getElementById('m').textContent='Drag to turn, scroll to zoom';r.setAnimationLoop(()=>{c.update();r.render(s,cam)});
 },e=>{document.getElementById('m').textContent='The 3D view could not open this part. The STEP file below has it.'});
 </script></body></html>

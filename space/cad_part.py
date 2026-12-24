@@ -19,7 +19,7 @@ SELECT = {">X", "<X", ">Y", "<Y", ">Z", "<Z", "|X", "|Y", "|Z", "<X or >X", ">X 
 STEPS = {"box": (3, 3, {"centered"}), "faces": (1, 1, set()), "edges": (0, 1, set()), "workplane": (0, 0, {"origin"}),
          "circle": (1, 1, set()), "rect": (2, 2, set()), "extrude": (1, 1, {"both"}), "pushPoints": (1, 1, set()),
          "hole": (1, 2, set()), "cboreHole": (3, 4, set()), "cskHole": (3, 4, set()), "chamfer": (1, 2, set()),
-         "fillet": (1, 1, set()), "cut": (1, 1, set()), "union": (1, 1, set()), "translate": (1, 1, set())}
+         "fillet": (1, 1, set()), "slot2D": (2, 3, set()), "polarArray": (4, 4, set()), "polyline": (1, 1, set()), "close": (0, 0, set()), "cut": (1, 1, set()), "union": (1, 1, set()), "translate": (1, 1, set())}
 MAX_SIZE, MAX_POINTS, MAX_LINES, MAX_TEXT = 5000.0, 200, 40, 6000
 
 
@@ -142,14 +142,17 @@ class Builder:
                 raise Refused(f"{f.attr} needs a second part")
         elif f.attr == "translate":
             args = [self.coords(args[0], 3)]
-        elif f.attr == "pushPoints":
+        elif f.attr in ("pushPoints", "polyline"):
             if not isinstance(args[0], list) or not args[0]:
                 raise Refused("it places no holes")
             args = [[self.coords(p, 2) for p in args[0]]]
         else:
             args = [self.number(a) for a in args]
-            if f.attr != "extrude" and any(a <= 0 for a in args):
+            free = {"extrude": (0,), "slot2D": (2,), "polarArray": (1,)}.get(f.attr, ())  # may be zero or negative
+            if any(a <= 0 for i, a in enumerate(args) if i not in free):
                 raise Refused(f"{f.attr} has a size of zero or less")
+            if f.attr == "polarArray" and not (isinstance(args[3], int) and args[3] <= MAX_POINTS):
+                raise Refused("it places too many holes")
         if "origin" in kw:
             kw["origin"] = self.coords(kw["origin"], 3)
         if any(not isinstance(kw[k], bool) for k in kw if k != "origin"):

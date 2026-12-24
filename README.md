@@ -56,7 +56,7 @@ scored with one command.
 [CadQuery](https://github.com/CadQuery/cadquery) program that builds the part. Version 3 knows eight part types and gets 235 of 360 new synthetic drawings exactly right. On the one
 part type it was not trained on it gets none of 40 exactly right, and it is still wrong on the one real drawing that was tried. Code, tests and every answer are in [`drawing_to_cad/`](drawing_to_cad/README.md); the model is
 [`deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora`](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora).
-The live demo still runs version 2.
+You can [try it on a drawing](https://deep1024-dimbench-rl-demo.hf.space/?tab=3d) in the online demo.
 
 ## How it works
 

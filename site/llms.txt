@@ -29,7 +29,7 @@
 - Eight tries with a check that needs no answer key: 219 of 320 (blocks, shafts and five new types) instead of 202, p = 0.0076.
 - Synthetic drawings from the same generator as the training set. On the one real drawing that was tried, a pulley hub, it is still wrong.
 - Versions 1 and 2 learned a mirrored top view of blocks on first-angle sheets. Version 3 was trained on corrected sheets.
-- The online demo still runs version 2.
+- Online demo with version 3: https://deep1024-dimbench-rl-demo.hf.space/?tab=3d
 - A 75-second film (https://dimbench-rl.vercel.app/film.mp4) shows the goal: request for a quote, reading, 3D model, toolpath, machining, part. It was made with version 2 on one synthetic drawing, and the cutting is simulated.
 
 ## Limits

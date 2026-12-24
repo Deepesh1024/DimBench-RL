@@ -22,7 +22,7 @@ import rfq
 
 REPO = "deep1024/dimbench-rfq-qwen3-vl-4b-grpo"
 MAX_NEW_TOKENS = 512  # the training budget
-CAD_REPO, CAD_REVISION = "deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora", "dd999c2b1aa99a462039af3641db58816986519c"  # version 2
+CAD_REPO, CAD_REVISION = "deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora", "3ab5f92733172118665d10995eb3401c55f10529"  # version 3
 
 ON_GPU = torch.cuda.is_available()
 if not ON_GPU:
@@ -74,7 +74,7 @@ def generate(image, question_name):
     return processor.decode(out[0, inputs.input_ids.shape[1]:], skip_special_tokens=True)
 
 
-@spaces.GPU(duration=25)  # answers have at most 233 tokens on the 180 test drawings
+@spaces.GPU(duration=25)  # answers have at most 294 tokens on the 401 test drawings
 def write_program(images):
     """The CadQuery program of the part, from the two views of its drawing."""
     messages = [{"role": "user", "content": [{"type": "image"}] * len(images) + [{"type": "text", "text": cad_tab.QUESTION}]}]

@@ -18,14 +18,13 @@ import rfq
 
 MODEL = "https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora"
 CODE = "https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad"
-# word for word as in training (drawing_to_cad/prompt.py)
-QUESTION = ("Write a CadQuery program that builds the part in this drawing. Sizes are in mm. For a milled block, length is along X, "
-            "width along Y, height along Z, with a corner at the origin. For a turned part, the axis is X and the left end is at X = 0. "
-            "Drill tapped holes at the drill diameter. Put the solid in a variable called result. Reply with the code only. "
-            "The second image is the same drawing turned 90 degrees, so that its sideways text can be read.")
-EXAMPLES = ["cad_examples/block.png", "cad_examples/shaft.png", "cad_examples/wrong.png"]
-LABELS = ["Milled block (it gets this one right)", "Turned shaft (it gets this one right)", "Milled block (it gets this one partly wrong)"]
-
+# word for word as in training (drawing_to_cad/version3/prompt4.py)
+QUESTION = ("Write a CadQuery program that builds the part in this drawing. The program works in mm; if the drawing is in inches, multiply its sizes by 25.4. "
+            "For a block, plate or bracket, length is along X, width along Y and height along Z, with a corner at the origin. For a shaft or bushing, the axis is X and "
+            "the left end is at X = 0. For a flange, hub or collar, the axis is Z and the base is at Z = 0. Drill tapped holes at the drill diameter. Put the solid in a variable called "
+            "result. Reply with the code only. The second image is the same drawing turned 90 degrees, so that its sideways text can be read.")
+EXAMPLES = ["cad_examples/bracket.png", "cad_examples/flange.png", "cad_examples/ubracket.png"]
+LABELS = ["L-bracket with a rib (it gets this one right)", "Flange (it gets this one right)", "U-bracket, a type it never trained on (it forgets a wall)"]
 
 
 def pixels(image):
@@ -99,8 +98,9 @@ def make(ask):
                          "This is common with drawings unlike the ones it was trained on."), shown, off
             return
         x, y, z = (f"{v:g}" for v in r["size"])
+        inch = " (" + " x ".join(f"{v / 25.4:.3f}" for v in r["size"]) + " in)" if re.search(r"^u = 25\.4$", code, re.M) else ""  # the drawing is in inches
         yield view(folder / "part.glb"), (
-            f"**Overall size: {x} x {y} x {z} mm.** Compare this and every hole with the drawing: the model can't tell when it is wrong. "
+            f"**Overall size: {x} x {y} x {z} mm{inch}.** Compare this and every hole with the drawing: the model can't tell when it is wrong. "
             f"{took or f'Took {time.time() - t:.0f} s.'}".strip()), shown, gr.update(value=str(folder / "part.step"), interactive=True)
     return build
 
@@ -109,14 +109,13 @@ def tab(ask):
     gr.Markdown(
         "**Research preview.** A second model looks at the drawing and writes a [CadQuery](https://github.com/CadQuery/cadquery) program, "
         "which is then built into a 3D part you can turn around and download.\n\n"
-        "It knows two kinds of part: **milled blocks** (holes, one pocket, corner chamfers or fillets) and **turned shafts** (steps, a groove, "
-        "a cross hole). It was trained on computer-made drawings and gets 74 of 120 new ones exactly right. It has not been tested on real "
-        "drawings, so expect many of those to come out wrong.\n\n"
-        "**Known problem:** its training sheets showed the top view of first-angle blocks as a mirror image. If your drawing is first-angle, "
-        f"check which side the holes are on ([details]({CODE}#mirrored-top-views)).\n\n[Model]({MODEL}) · [Code and tests]({CODE})")
+        "**Version 3** knows eight kinds of part: milled blocks, turned shafts, slotted plates, flanges, bushings, L-brackets, stepped blocks "
+        "and small hubs, in mm or inches. It was trained on computer-made drawings and gets 235 of 360 new ones exactly right.\n\n"
+        "**It is not ready for real drawings.** On the one we tested, it put four holes in the wrong place. Parts of other kinds come out "
+        f"wrong too.\n\n[Model]({MODEL}) · [Code and tests]({CODE}/version3)")
     with gr.Row():
         with gr.Column():
-            image = gr.Image(type="pil", label="Drawing (PNG or JPG): the whole sheet, sizes in mm", height=330)
+            image = gr.Image(type="pil", label="Drawing (PNG or JPG): the whole sheet", height=330)
             if all(Path(e).exists() for e in EXAMPLES):
                 gr.Examples([[e] for e in EXAMPLES], inputs=[image], example_labels=LABELS, label="Or pick a test drawing it was not trained on")
             pdf = gr.File(file_types=[".pdf"], label="...or a PDF (page 1 is used)", height=110)

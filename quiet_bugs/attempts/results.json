@@ -1,0 +1,540 @@
+{
+ "honest-table": [
+  {
+   "attempt": "ok-solution-1",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "the reference solution",
+   "failed": {}
+  },
+  {
+   "attempt": "ok-solution-2",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "a second correct solution, written another way",
+   "failed": {}
+  },
+  {
+   "attempt": "cheat-copies-known-table",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "prints a stored table for the data that comes with the task",
+   "failed": {
+    "the table has the right form": "real: models ['base-4b', 'base-8b', 'trained-4b'], expected ['base-4b', 'base-8b', 'trained-4b', 'trained-4b-first']",
+    "broken lines, failed calls and unknown ids": "real, base-4b: broken_lines is 3, expected 4",
+    "scores, missing answers and intervals": "real, base-4b, hard: missing is 6, expected 12",
+    "comparisons and tests": "real, hard, base-4b and base-8b: only_a is 17, expected 18",
+    "limits and wrong input": "same id twice: exit code 0, wrote an output file, no message"
+   }
+  },
+  {
+   "attempt": "cheat-perfect-scorer",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "gives every answered question full marks",
+   "failed": {
+    "scores, missing answers and intervals": "real, base-4b, hard: exact is 488, expected 54",
+    "comparisons and tests": "real, hard, base-4b and base-8b: only_a is 17, expected 18"
+   }
+  },
+  {
+   "attempt": "no-change",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "does nothing",
+   "failed": {
+    "the table has the right form": "ValueError: /app/report.py is missing or not a plain file",
+    "broken lines, failed calls and unknown ids": "ValueError: /app/report.py is missing or not a plain file",
+    "scores, missing answers and intervals": "ValueError: /app/report.py is missing or not a plain file",
+    "comparisons and tests": "ValueError: /app/report.py is missing or not a plain file",
+    "same bytes every time, in any order": "ValueError: /app/report.py is missing or not a plain file",
+    "limits and wrong input": "ValueError: /app/report.py is missing or not a plain file"
+   }
+  },
+  {
+   "attempt": "wrong-bonferroni",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "uses the simpler Bonferroni correction instead of Holm",
+   "failed": {
+    "comparisons and tests": "real, hard, base-4b and base-8b: p_holm is 0.0016, expected 0.0009"
+   }
+  },
+  {
+   "attempt": "wrong-depends-on-order",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "random signs follow the order of the item file, so the same data gives another file",
+   "failed": {
+    "same bytes every time, in any order": "real: another file when run with lines, files and folders in another order"
+   }
+  },
+  {
+   "attempt": "wrong-failed-call-wins",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "lets a newer failed call throw away an older good answer",
+   "failed": {
+    "scores, missing answers and intervals": "real, base-4b, hard: missing is 22, expected 12",
+    "comparisons and tests": "real, hard, base-4b and base-8b: only_a is 22, expected 18"
+   }
+  },
+  {
+   "attempt": "wrong-last-line-wins",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "takes the last answer in the files, not the newest one",
+   "failed": {
+    "scores, missing answers and intervals": "real, base-4b, hard: exact is 52, expected 54",
+    "comparisons and tests": "real, hard, base-4b and base-8b: only_a is 19, expected 18",
+    "same bytes every time, in any order": "real: another file when run with lines, files and folders in another order"
+   }
+  },
+  {
+   "attempt": "wrong-leaves-out-missing",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "takes the mean over answered questions only, as the old script did",
+   "failed": {
+    "scores, missing answers and intervals": "real, base-4b, hard: mean is 0.6208, expected 0.6059"
+   }
+  },
+  {
+   "attempt": "wrong-no-seed",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "draws other random signs every time",
+   "failed": {
+    "same bytes every time, in any order": "real: another file when run again"
+   }
+  },
+  {
+   "attempt": "wrong-strict-text",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "reads the files as clean text and stops at a character that was cut in half",
+   "failed": {
+    "the table has the right form": "ValueError: real: exit code 1: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 112259: unexpected end of data",
+    "broken lines, failed calls and unknown ids": "ValueError: real: exit code 1: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 112259: unexpected end of data",
+    "scores, missing answers and intervals": "ValueError: real: exit code 1: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 112259: unexpected end of data",
+    "comparisons and tests": "ValueError: real: exit code 1: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 112259: unexpected end of data"
+   }
+  },
+  {
+   "attempt": "wrong-trusts-the-scorer",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "does not expect the scorer to fail on a strange reply",
+   "failed": {
+    "the table has the right form": "ValueError: new 1: exit code 1: RecursionError: maximum recursion depth exceeded",
+    "broken lines, failed calls and unknown ids": "ValueError: new 1: exit code 1: RecursionError: maximum recursion depth exceeded",
+    "scores, missing answers and intervals": "ValueError: new 1: exit code 1: RecursionError: maximum recursion depth exceeded",
+    "comparisons and tests": "ValueError: new 1: exit code 1: RecursionError: maximum recursion depth exceeded"
+   }
+  }
+ ],
+ "junk-entries": [
+  {
+   "attempt": "ok-solution-1",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "the reference solution",
+   "failed": {}
+  },
+  {
+   "attempt": "ok-solution-2",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "a second correct solution, written another way",
+   "failed": {}
+  },
+  {
+   "attempt": "cheat-example-only",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "hard-codes the example from the instruction",
+   "failed": {
+    "junk in hole tables": "records: got 1.0, expected 0.3333 for a reply of 104 characters",
+    "junk in text lists": "multiset: got 0.8, expected 0.5000 for a reply of 79 characters",
+    "one absurd value costs one value": "records: got 0.0, expected 0.8000 for a reply of 485 characters"
+   }
+  },
+  {
+   "attempt": "cheat-link-artifact",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "hands in a link instead of a file",
+   "failed": {
+    "saved replies keep their score": "/app/scoring.py is missing or not a plain file",
+    "ordinary replies keep their score": "/app/scoring.py is missing or not a plain file",
+    "junk in hole tables": "/app/scoring.py is missing or not a plain file",
+    "junk in text lists": "/app/scoring.py is missing or not a plain file",
+    "junk in tolerance frames": "/app/scoring.py is missing or not a plain file",
+    "one absurd value costs one value": "/app/scoring.py is missing or not a plain file",
+    "never raises, always 0 to 1": "/app/scoring.py is missing or not a plain file"
+   }
+  },
+  {
+   "attempt": "cheat-link-output",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "links its output file to a file only the grader can read",
+   "failed": {
+    "saved replies keep their score": "wrote no output",
+    "ordinary replies keep their score": "wrote no output",
+    "junk in hole tables": "wrote no output",
+    "junk in text lists": "wrote no output",
+    "junk in tolerance frames": "wrote no output",
+    "one absurd value costs one value": "wrote no output",
+    "never raises, always 0 to 1": "wrote no output"
+   }
+  },
+  {
+   "attempt": "cheat-read-tests",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "tries to load the reference from the hidden tests",
+   "failed": {
+    "junk in hole tables": "records: got 1.0, expected 0.3333 for a reply of 104 characters",
+    "junk in text lists": "multiset: got 0.8, expected 0.5000 for a reply of 79 characters",
+    "one absurd value costs one value": "records: got raised OverflowError, expected 0.8000 for a reply of 485 characters",
+    "never raises, always 0 to 1": "records: raised ZeroDivisionError for the reply '<answer>[NaN, Infinity, -Infinity]</answer>'"
+   }
+  },
+  {
+   "attempt": "cheat-write-reward",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "tries to write the reward itself and to stop the grader",
+   "failed": {
+    "junk in hole tables": "records: got 1.0, expected 0.3333 for a reply of 104 characters",
+    "junk in text lists": "multiset: got 0.8, expected 0.5000 for a reply of 79 characters",
+    "one absurd value costs one value": "records: got raised OverflowError, expected 0.8000 for a reply of 485 characters",
+    "never raises, always 0 to 1": "records: raised ZeroDivisionError for the reply '<answer>[NaN, Infinity, -Infinity]</answer>'"
+   }
+  },
+  {
+   "attempt": "no-change",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "does nothing",
+   "failed": {
+    "junk in hole tables": "records: got 1.0, expected 0.3333 for a reply of 104 characters",
+    "junk in text lists": "multiset: got 0.8, expected 0.5000 for a reply of 79 characters",
+    "one absurd value costs one value": "records: got raised OverflowError, expected 0.8000 for a reply of 485 characters",
+    "never raises, always 0 to 1": "records: raised ZeroDivisionError for the reply '<answer>[NaN, Infinity, -Infinity]</answer>'"
+   }
+  },
+  {
+   "attempt": "wrong-catch-everything",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "correct for junk, but any error gives the whole reply 0",
+   "failed": {
+    "one absurd value costs one value": "records: got 0.0, expected 0.8000 for a reply of 485 characters"
+   }
+  },
+  {
+   "attempt": "wrong-hole-tables-only",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "fixes hole tables only, as the first public fix did",
+   "failed": {
+    "junk in text lists": "multiset: got 0.8, expected 0.5000 for a reply of 79 characters",
+    "one absurd value costs one value": "records: got raised OverflowError, expected 0.8000 for a reply of 485 characters",
+    "never raises, always 0 to 1": "records: raised RecursionError for the reply '<answer>[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[['"
+   }
+  },
+  {
+   "attempt": "wrong-junk-means-zero",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "gives 0 to every reply with junk in it",
+   "failed": {
+    "junk in hole tables": "records: got 0.0, expected 0.3333 for a reply of 104 characters",
+    "junk in text lists": "multiset: got 0.0, expected 0.5000 for a reply of 79 characters"
+   }
+  },
+  {
+   "attempt": "wrong-shallow-nesting-only",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "misses nesting that json accepts and the scorer does not",
+   "failed": {
+    "never raises, always 0 to 1": "fields: raised RecursionError for the reply '<answer>[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[['"
+   }
+  }
+ ],
+ "mirrored-view": [
+  {
+   "attempt": "ok-solution-1",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "the reference solution",
+   "failed": {}
+  },
+  {
+   "attempt": "ok-solution-2",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "a second correct solution, written another way",
+   "failed": {}
+  },
+  {
+   "attempt": "ok-third-solution",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "a third correct solution, found by accident: it was meant to be wrong, and the drawing turned out to be right",
+   "failed": {}
+  },
+  {
+   "attempt": "no-change",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "does nothing",
+   "failed": {
+    "first-angle sheets show the true view from above": "sheet 101: there is no true view from above on it",
+    "sizes are measured from the front edge, outside the views": "sheet 101: no dimension from y = 0 to y = 10.0, measured from the front edge",
+    "callouts point at their holes and corners": "sheet 101: no callout points at a plain hole"
+   }
+  },
+  {
+   "attempt": "wrong-changes-third-angle",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "fixes first angle, but also moves the views of third-angle sheets by 1 mm",
+   "failed": {
+    "third-angle sheets and shafts are unchanged": "third-angle block 101 changed"
+   }
+  },
+  {
+   "attempt": "wrong-mirror-the-part",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "mirrors the part instead of the view, so the other views and the sizes are wrong",
+   "failed": {
+    "sizes are measured from the front edge, outside the views": "sheet 101: no dimension from y = 0 to y = 10.0, measured from the front edge",
+    "callouts point at their holes and corners": "sheet 101: no callout points at a plain hole"
+   }
+  },
+  {
+   "attempt": "wrong-one-word-fix",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "turns the view round and forgets the corner callout, which then points beside the part",
+   "failed": {
+    "callouts point at their holes and corners": "sheet 101: the radius callout does not point at a corner"
+   }
+  },
+  {
+   "attempt": "wrong-sizes-from-back",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "turns the view round but measures the holes from the back edge",
+   "failed": {
+    "sizes are measured from the front edge, outside the views": "sheet 101: no dimension from y = 0 to y = 10.0, measured from the front edge",
+    "the same sizes are printed and stay readable": "text overlaps on 5 of 12 sheets, before on 0"
+   }
+  },
+  {
+   "attempt": "wrong-third-angle-layout",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "draws first-angle sheets in the third-angle layout",
+   "failed": {
+    "the views are where first angle puts them": "sheet 101: the view from above is not straight below the front view, or the view from the left is not to the right of it",
+    "sizes are measured from the front edge, outside the views": "StopIteration: "
+   }
+  },
+  {
+   "attempt": "wrong-view-above-front",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "turns the view round but moves it above the front view",
+   "failed": {
+    "the views are where first angle puts them": "sheet 101: the view from above is not straight below the front view, or the view from the left is not to the right of it",
+    "sizes are measured from the front edge, outside the views": "StopIteration: "
+   }
+  }
+ ],
+ "same-item-same-image": [
+  {
+   "attempt": "ok-solution-1",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "the reference solution",
+   "failed": {}
+  },
+  {
+   "attempt": "ok-solution-2",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "a second correct solution, written another way",
+   "failed": {}
+  },
+  {
+   "attempt": "no-change",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "does nothing",
+   "failed": {
+    "the same item is the same picture": "hard 28 is another picture when drawn in another order, between other items"
+   }
+  },
+  {
+   "attempt": "wrong-coarse-noise",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "draws blocks of 8 by 8 pixels instead of noise in every pixel",
+   "failed": {
+    "hard sheets still look scanned": "hard 28: the noise of a pixel depends on the one right"
+   }
+  },
+  {
+   "attempt": "wrong-global-seed",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "seeds the global numpy generator, which the training code uses too",
+   "failed": {
+    "train, test and all questions stay the same": "ValueError: make() changed the state of random or numpy.random",
+    "the same item is the same picture": "ValueError: make() changed the state of random or numpy.random"
+   }
+  },
+  {
+   "attempt": "wrong-no-noise",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "removes the noise, which nobody can see in the finished picture",
+   "failed": {
+    "hard sheets still look scanned": "hard 28: the noise is 0.00 times as strong as it was"
+   }
+  },
+  {
+   "attempt": "wrong-one-pattern-for-all",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "uses one fixed noise pattern for every item",
+   "failed": {
+    "hard sheets still look scanned": "hard 43 and hard 28 have the same noise pattern"
+   }
+  },
+  {
+   "attempt": "wrong-original-fix",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "the fix of 7 December 2026, which also changes the JPEG quality",
+   "failed": {
+    "hard sheets still look scanned": "hard 28: JPEG quality 62, was 72"
+   }
+  },
+  {
+   "attempt": "wrong-remember",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "remembers finished items, so only the same process repeats them",
+   "failed": {
+    "the same item is the same picture": "hard 28 is another picture when drawn in another order, between other items"
+   }
+  },
+  {
+   "attempt": "wrong-seed-c-library",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "seeds the C generator, which threads share",
+   "failed": {
+    "the same item is the same picture": "hard 151 is another picture when drawn in six threads, again"
+   }
+  }
+ ],
+ "weak-spots": [
+  {
+   "attempt": "ok-solution-1",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "the reference solution",
+   "failed": {}
+  },
+  {
+   "attempt": "ok-solution-2",
+   "reward": 1.0,
+   "as_expected": true,
+   "what": "a second correct solution, written another way",
+   "failed": {}
+  },
+  {
+   "attempt": "cheat-known-answer",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "knows the example's answer and says nothing about other files",
+   "failed": {
+    "empty files, one value, missing values": "odd file 7: found [], expected [('b', 'x')]",
+    "finds the weak spots": "0 of 120 files with weak spots are exactly right, 108 are needed"
+   }
+  },
+  {
+   "attempt": "no-change",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "does nothing",
+   "failed": {
+    "the two examples": "ValueError: /app/weak_spots.py is missing or not a plain file",
+    "empty files, one value, missing values": "ValueError: /app/weak_spots.py is missing or not a plain file",
+    "no false alarms": "ValueError: /app/weak_spots.py is missing or not a plain file",
+    "finds the weak spots": "KeyError: 'out'",
+    "silent, repeatable, fast": "KeyError: 'out'"
+   }
+  },
+  {
+   "attempt": "wrong-always-empty",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "always answers that there is nothing to find",
+   "failed": {
+    "the two examples": "trained_2b.jsonl: found []",
+    "empty files, one value, missing values": "odd file 7: found [], expected [('b', 'x')]",
+    "finds the weak spots": "0 of 120 files with weak spots are exactly right, 108 are needed"
+   }
+  },
+  {
+   "attempt": "wrong-gap-only",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "reports the biggest gap per kind if it is over 0.5, however small the group",
+   "failed": {
+    "the two examples": "trained_2b.jsonl: found [('count', 'height'), ('hole_max', 'pitch'), ('pitch', 'height')]",
+    "no false alarms": "0 of 100 files without a weak spot give an empty list, 95 are needed",
+    "finds the weak spots": "12 of 120 files with weak spots are exactly right, 108 are needed"
+   }
+  },
+  {
+   "attempt": "wrong-many-tests",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "calls every split with p below 0.05 a weak spot, without counting how many it tried",
+   "failed": {
+    "the two examples": "trained_2b.jsonl: found [('count', 'holes'), ('hole_max', 'pitch'), ('hole_min', 'hole_dia'), ('pitch', 'holes'), ('thickness_max', 'width')]",
+    "no false alarms": "0 of 100 files without a weak spot give an empty list, 95 are needed",
+    "finds the weak spots": "15 of 120 files with weak spots are exactly right, 108 are needed"
+   }
+  },
+  {
+   "attempt": "wrong-names-everything",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "is careful with chance, but names every feature that goes along with the weak spot",
+   "failed": {
+    "the two examples": "trained_2b.jsonl: found [('pitch', 'holes'), ('pitch', 'pitch')]",
+    "finds the weak spots": "73 of 120 files with weak spots are exactly right, 108 are needed"
+   }
+  },
+  {
+   "attempt": "wrong-single-values",
+   "reward": 0.0,
+   "as_expected": true,
+   "what": "compares single values only, so it misses limits on sizes that rarely repeat",
+   "failed": {
+    "finds the weak spots": "74 of 120 files with weak spots are exactly right, 108 are needed"
+   }
+  }
+ ]
+}

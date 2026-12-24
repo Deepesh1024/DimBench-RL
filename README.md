@@ -58,6 +58,10 @@ part type it was not trained on it gets none of 40 exactly right, and it is stil
 [`deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora`](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora).
 You can [try it on a drawing](https://deep1024-dimbench-rl-demo.hf.space/?tab=3d) in the online demo.
 
+**New, 25 December 2026: five coding tasks for AI agents.** In [`quiet_bugs/`](quiet_bugs/README.md) nothing crashes and the result is wrong. The first
+four come from real mistakes made in this project. They use the [Harbor](https://github.com/harbor-framework/harbor) format and have hidden tests, and
+54 right and wrong attempts were run to check the grading.
+
 ## How it works
 
 ```mermaid

@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/drawings2.py"]
+
+[task]
+name = "deepesh/same-item-same-image"
+description = "A benchmark draws a different picture for the same item on every call. Make it repeatable without changing anything else."
+keywords = ["python", "debugging", "reproducibility", "images"]
+authors = [{ name = "Deepesh Kumar Jha" }]
+
+[metadata]
+difficulty = "medium"
+category = "debugging"
+origin = "A bug in the author's own drawing generator, found and fixed on 7 December 2026. The fix from that day changes the JPEG quality of each sheet and does not pass this task."
+
+[agent]
+user = "agent"
+timeout_sec = 1200.0
+network_mode = "allowlist"
+allowed_hosts = []
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 300.0
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1536
+
+[environment]
+cpus = 1
+memory_mb = 1536
+build_timeout_sec = 600.0
+
+[metadata.harbor.lint]
+extend-select = ["root-agent", "unpinned-image"]

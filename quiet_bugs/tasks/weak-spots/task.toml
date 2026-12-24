@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/weak_spots.py"]
+
+[task]
+name = "deepesh/weak-spots"
+description = "Write a tool that finds hidden weak spots in a model's results. It is graded on result files it has not seen, for hits and for false alarms."
+keywords = ["python", "statistics", "evaluation", "writing-a-checker"]
+authors = [{ name = "Deepesh Kumar Jha" }]
+
+[metadata]
+difficulty = "hard"
+category = "data-analysis"
+origin = "A shortcut that the author's first trained model had learned: 37 of 50 plates with three holes right, and 1 of 81 with four or more."
+
+[agent]
+user = "agent"
+timeout_sec = 2400.0
+network_mode = "allowlist"
+allowed_hosts = []
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1500.0
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1536
+
+[environment]
+cpus = 1
+memory_mb = 1536
+build_timeout_sec = 600.0
+
+[metadata.harbor.lint]
+extend-select = ["root-agent", "unpinned-image"]

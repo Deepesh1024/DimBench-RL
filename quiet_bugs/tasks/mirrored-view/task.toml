@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/dimbench_rfq/v3.py"]
+
+[task]
+name = "deepesh/mirrored-view"
+description = "First-angle drawings show the view from above as a mirror image. Fix the view and everything that depends on it."
+keywords = ["python", "debugging", "cad", "engineering-drawings", "geometry"]
+authors = [{ name = "Deepesh Kumar Jha" }]
+
+[metadata]
+difficulty = "hard"
+category = "debugging"
+origin = "A bug in the author's own drawing generator, found on 24 December 2026 after two models had been trained on mirrored sheets."
+
+[agent]
+user = "agent"
+timeout_sec = 2400.0
+network_mode = "allowlist"
+allowed_hosts = []
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 900.0
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[environment]
+cpus = 1
+memory_mb = 2048
+build_timeout_sec = 1200.0
+
+[metadata.harbor.lint]
+extend-select = ["root-agent", "unpinned-image"]

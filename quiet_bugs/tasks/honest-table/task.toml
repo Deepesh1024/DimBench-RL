@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = ["/app/report.py"]
+
+[task]
+name = "deepesh/honest-table"
+description = "Write the program that turns the files of crashed runs into one results table with paired tests, following a specification."
+keywords = ["python", "evaluation", "statistics", "data-cleaning", "specification"]
+authors = [{ name = "Deepesh Kumar Jha" }]
+
+[metadata]
+difficulty = "hard"
+category = "feature"
+origin = "The author's own comparison scripts and the saved answers of four models. Files from crashed runs are made by the task."
+
+[agent]
+user = "agent"
+timeout_sec = 3600.0
+network_mode = "allowlist"
+allowed_hosts = []
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1200.0
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1536
+
+[environment]
+cpus = 1
+memory_mb = 1536
+build_timeout_sec = 600.0
+
+[metadata.harbor.lint]
+extend-select = ["root-agent", "unpinned-image"]

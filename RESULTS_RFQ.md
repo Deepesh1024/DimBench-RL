@@ -132,3 +132,36 @@ seems to have learned "a bore in a rectangular block", not "every hole on the pa
 round parts in training (bushings or bored discs, which would still keep the bolt-circle flange unseen) or a
 hole-table question that says outright to include the centre bore. Either needs its own addendum before it
 runs.
+
+## A second score that gives nothing for blanks (25 Dec 2026)
+
+Son Dao VT, RMIT University ([SonDaoRM](https://github.com/SonDaoRM)), pointed out that the benchmark's score counts `null`
+on a blank field as right, so part of it can be had without looking at the drawing. With the right number of rows and every value `null`, an answer scores 54% on
+`extract_holes`, 27% on `extract_profile` and 19% on `read_title` (new `test`); over all questions that is 15.6% on
+the new `test`, 17.1% on the new `hard` and 31.9% on real set 2. The score also does not show whether a value was
+left out or misread.
+
+[`filled_score.py`](filled_score.py) scores the same saved answers a second way: F1 over the values printed on the
+drawing. A blank earns nothing, a value left out costs once, a wrong value costs twice, an invented one costs once.
+The benchmark's score is unchanged.
+
+| set | trained 4B (run 2) | untrained 4B | untrained 8B | 4B − 8B | benchmark score, 4B − 8B |
+|---|---|---|---|---|---|
+| old `test` | **88.7%** | 78.2% | 80.8% | +7.9, p = 1e-05 | +8.1 |
+| old `hard` | 70.0% | 60.7% | 70.0% | 0.0, p = 0.99 | +0.5 |
+| new `test` | **88.1%** | 77.0% | 81.1% | +7.0, p = 1e-05 | +7.2 |
+| new `hard` | 68.2% | 58.3% | 69.2% | −1.0, p = 0.38 | −0.9 |
+| real drawings, 35 questions | 85.6% | 80.7% | 80.0% | +5.6, p = 0.17 | +6.8 |
+| real drawings set 2 | **59.7%** | 54.5% | 53.2% | +6.5, p = 0.015 | +6.4 |
+
+No conclusion changes. What it adds is how the models fail, here on the new `hard` (2,437 values on the drawings):
+
+| model | wrong | left out | invented | precision | recall |
+|---|---|---|---|---|---|
+| untrained 8B | 515 | 79 | 648 | 61.3% | 75.6% |
+| trained 4B (run 2) | 590 | 302 | 128 | 68.3% | 63.4% |
+
+The 8B finds more and invents more; the trained 4B leaves more out. The flange bore is a large part of that: its
+diameter is missing from 29 of the 34 flange hole tables, and those rows hold about 134 of the 302 values left out.
+
+    python filled_score.py --dir results_rfq2 --test

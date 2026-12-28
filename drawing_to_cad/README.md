@@ -3,8 +3,8 @@
 A 4B model that looks at a machining drawing and writes the [CadQuery](https://github.com/CadQuery/cadquery) program that builds
 the part. Version 3 knows eight part types and gets 235 of 360 new synthetic drawings exactly right (65%). It does not work on real drawings yet.
 
-Model: [deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora),
-a LoRA adapter for the [DimBench reading model](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo). The model page has
+Model: [deep1024/DimReader-CAD-4B](https://huggingface.co/deep1024/DimReader-CAD-4B),
+a LoRA adapter for the [DimBench reading model, DimReader-4B](https://huggingface.co/deep1024/DimReader-4B). The model page has
 the code to use it.
 
 ![A test drawing that version 3 got exactly right](version3/example.png)
@@ -110,11 +110,11 @@ python make_set.py --n 2400 --out train_more --seed 78100000 --train
 python make_data_v2.py
 
 # training: version 1 with one view, then version 2 with two
-python train_v1.py --model deep1024/dimbench-rfq-qwen3-vl-4b-grpo --out lora_v1 --hours 1 --no-merge
+python train_v1.py --model deep1024/DimReader-4B --out lora_v1 --hours 1 --no-merge
 python train_v2.py --lora lora_v1 --data data_v2 --out lora_v2 --hours 2.5
 
 # answers, then scores
-python answer.py --model deep1024/dimbench-rfq-qwen3-vl-4b-grpo --lora lora_v2 --views 2 --name v2_set2 --set tests/set2
+python answer.py --model deep1024/DimReader-4B --lora lora_v2 --views 2 --name v2_set2 --set tests/set2
 python score.py --set tests/set2 --codes results/codes_v2_set2.jsonl
 ```
 

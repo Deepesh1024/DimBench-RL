@@ -17,8 +17,13 @@
 - Real drawings, set 2 (34 new drawings from 6 projects, 113 questions, labelled and registered before any model saw them): trained 4B 63.9%, untrained 8B 57.5% (p = 0.019).
 - Invented title-block values on real set 1, out of 53 empty fields: 32 with the original question, 11 after asking for null, 4 after training on blank fields and decoys. On the unseen set 2 that extra training did not carry over.
 - Turned-shaft profiles, 80 test questions: trained 4B 81.3%, untrained 8B 73.1%; the 4B is ahead on 44, behind on 24, level on 12.
-- GD&T on 30 NIST PMI test-case sheets (219 frame lines): no model reads GD&T well yet. Best pre-registered result 48% (untrained 8B with full-resolution tiles); with OCR text and tiles together the untrained 8B reaches 55.3% on the 25 test sheets (exploratory). Digits and tolerance values are read; GD&T symbols mostly are not.
+- GD&T on 30 NIST PMI test-case sheets (219 frame lines): before training, no model read GD&T well. Best pre-registered result 48% (untrained 8B with full-resolution tiles); with OCR text and tiles together the untrained 8B reaches 55.3% on the 25 test sheets (exploratory). Digits and tolerance values are read; GD&T symbols mostly are not.
 - An engineer's own sheet-metal enclosure (outside the training range): 11 of 14 dimensions read correctly from a low-resolution screen capture.
+
+## GD&T model (29 December 2026)
+
+- DimReader-GDT-8B, a LoRA on Qwen3-VL-8B-Instruct trained with SFT and then GRPO, lists the feature control frames on a drawing as JSON.
+- On the same 25 real NIST test sheets, with OCR text and tiles: 79.1% against 55.3% for the untrained 8B (p = 0.0002, test fixed before training). 55% of the 179 frame lines are completely right, against 19%.
 
 ## Drawing to CAD (version 3, 24 December 2026)
 
@@ -34,7 +39,7 @@
 
 ## Limits
 
-- It does not read GD&T yet; a GD&T training run is pre-registered.
+- DimReader-4B does not read GD&T. DimReader-GDT-8B does: 3 of its 25 real test sheets are completely right, and all of them share NIST's own drawing style.
 - Training covers milled blocks and turned shafts. Sheet metal and castings are outside that range.
 - It reads drawing information. It does not judge whether a part can be made, and it is not a quoting system.
 - It sometimes answers null for a part title that is present (2 of 34 filled title fields on real set 1, 4 of 104 on set 2).
@@ -45,8 +50,9 @@
 - [Website](https://dimbench-rl.vercel.app/): results, 3D test parts coloured by what each model read, leaderboard
 - [Code and full results](https://github.com/Deepesh1024/DimBench-RL): generator, scorer, training, evaluation, pre-registrations
 - [Dataset on Hugging Face](https://huggingface.co/datasets/deep1024/dimbench-rfq)
-- [Model on Hugging Face](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo)
-- [Drawing-to-CAD model on Hugging Face](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora)
+- [DimReader-4B on Hugging Face](https://huggingface.co/deep1024/DimReader-4B)
+- [DimReader-CAD-4B on Hugging Face, drawing to CAD](https://huggingface.co/deep1024/DimReader-CAD-4B)
+- [DimReader-GDT-8B on Hugging Face, GD&T](https://huggingface.co/deep1024/DimReader-GDT-8B)
 - [Drawing-to-CAD code, tests and answers](https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad)
 - [lmms-eval task](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq): added in [PR #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810)
 - [Online demo](https://huggingface.co/spaces/deep1024/dimbench-rl-demo): upload a drawing (PNG, JPG or PDF) and get JSON back, or build the 3D part of a simple block or shaft in the second tab; nothing to install
@@ -56,6 +62,7 @@
 
 - [Generated-drawing results](https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_RFQ.md)
 - [Real-drawing results](https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_REAL.md)
-- [GD&T results](https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md)
+- [GD&T results before training](https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md)
+- [GD&T results of DimReader-GDT-8B](https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT8B.md)
 - [Engineer user test](https://github.com/Deepesh1024/DimBench-RL/blob/main/USER_TEST_1.md)
 - Related work: MechVQA (ICML 2026) is a mechanical-drawing QA benchmark that also trains Qwen3-VL-4B with SFT then RL. DimBench differs in its CAD-derived answer keys scored field by field, its focus on the reading tasks a quote needs, and its lmms-eval integration.

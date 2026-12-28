@@ -71,9 +71,9 @@
   {
    "@type": "SoftwareApplication",
    "@id": "https://dimbench-rl.vercel.app/#model",
-   "name": "dimbench-rfq-qwen3-vl-4b-grpo",
+   "name": "DimReader-4B",
    "description": "Qwen3-VL-4B-Instruct trained with GRPO on DimBench-RFQ to read engineering drawings. Scores 90.0% on the held-out test split against 82.0% for the untrained Qwen3-VL-8B.",
-   "url": "https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo",
+   "url": "https://huggingface.co/deep1024/DimReader-4B",
    "applicationCategory": "Machine learning model",
    "operatingSystem": "Any (PyTorch, vLLM)",
    "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -83,11 +83,23 @@
   {
    "@type": "SoftwareApplication",
    "@id": "https://dimbench-rl.vercel.app/#drawing-to-cad-model",
-   "name": "dimbench-drawing-to-cad-qwen3-vl-4b-lora",
+   "name": "DimReader-CAD-4B",
    "description": "A LoRA for the DimBench Qwen3-VL-4B that writes the CadQuery program of a part from its drawing. 235 of 360 new synthetic drawings of eight part types exactly right.",
-   "url": "https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora",
+   "url": "https://huggingface.co/deep1024/DimReader-CAD-4B",
    "applicationCategory": "Machine learning model",
    "operatingSystem": "Any (PyTorch)",
+   "license": "https://www.apache.org/licenses/LICENSE-2.0",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "author": {"@id": "https://dimbench-rl.vercel.app/#author"}
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://dimbench-rl.vercel.app/#gdt-model",
+   "name": "DimReader-GDT-8B",
+   "description": "A LoRA for Qwen3-VL-8B-Instruct that lists the GD&T feature control frames on a drawing as JSON. 79.1% on 25 real NIST test sheets against 55.3% for the untrained model.",
+   "url": "https://huggingface.co/deep1024/DimReader-GDT-8B",
+   "applicationCategory": "Machine learning model",
+   "operatingSystem": "Any (PyTorch, vLLM)",
    "license": "https://www.apache.org/licenses/LICENSE-2.0",
    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
    "author": {"@id": "https://dimbench-rl.vercel.app/#author"}
@@ -250,7 +262,7 @@ footer a{font-weight:700}
    <p class="lead">DimBench-RL is for the shops, estimators and buyers who read incoming engineering drawings to prepare a quote. It trains Qwen3-VL to extract printed information, using answer keys from the CAD model.</p>
    <div class="hero-actions">
     <a class="button primary" href="#demo">Try it on your drawing <span class="button-arrow" aria-hidden="true">↓</span></a>
-    <a class="button" href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo">Get the model <span class="button-arrow" aria-hidden="true">↗</span></a>
+    <a class="button" href="https://huggingface.co/deep1024/DimReader-4B">Get the model <span class="button-arrow" aria-hidden="true">↗</span></a>
    </div>
    <p class="hero-note">A real-drawing test and an engineer's hands-on review are included below. <a href="#field-notes">Jump to field notes</a></p>
   </div>
@@ -330,7 +342,7 @@ footer a{font-weight:700}
     <table class="lb-table">
      <thead><tr><th scope="col">#</th><th scope="col">Model</th><th scope="col">Training</th><th scope="col" class="lb-num"><span class="lb-split">test</span>same parts, new drawings</th><th scope="col" class="lb-num"><span class="lb-split">hard</span>unseen part family and sheet style</th></tr></thead>
      <tbody>
-      <tr class="lb-top"><td>1</td><th scope="row"><a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo">Qwen3-VL-4B, DimBench GRPO run 2</a><span class="lb-tag">released</span></th><td>GRPO on 4,000 generated drawings</td><td class="lb-num"><b>89.2%</b> <span>(52.2%)</span></td><td class="lb-num">69.7% <span>(18.0%)</span></td></tr>
+      <tr class="lb-top"><td>1</td><th scope="row"><a href="https://huggingface.co/deep1024/DimReader-4B">DimReader-4B</a><span class="lb-tag">released</span></th><td>Qwen3-VL-4B, GRPO on 4,000 generated drawings (run 2)</td><td class="lb-num"><b>89.2%</b> <span>(52.2%)</span></td><td class="lb-num">69.7% <span>(18.0%)</span></td></tr>
       <tr><td>2</td><th scope="row">Qwen3-VL-4B, DimBench GRPO run 1</th><td>GRPO, before empty title cells were added</td><td class="lb-num">88.2% <span>(48.2%)</span></td><td class="lb-num">68.9% <span>(15.0%)</span></td></tr>
       <tr><td>3</td><th scope="row">Qwen3-VL-8B-Instruct</th><td>none</td><td class="lb-num">81.9% <span>(36.8%)</span></td><td class="lb-num"><b>70.6%</b> <span>(17.6%)</span></td></tr>
       <tr><td>4</td><th scope="row">Qwen3-VL-4B-Instruct</th><td>none</td><td class="lb-num">78.5% <span>(30.2%)</span></td><td class="lb-num">62.0% <span>(10.8%)</span></td></tr>
@@ -378,7 +390,7 @@ result = result.cut(cq.Workplane("YZ").pushPoints([(90 / 2 + 40 * (i - 0.5), 14 
    <p class="lb-note">Exactly right means less than 0.01% wrong material. Version 2 was never trained on the new types, so its zeros are expected; on the older sheets it was made for, it gets 74 of the 120 blocks and shafts. The questions and test drawings were fixed before training. With eight tries and a check that needs no answer key, version 3 goes from 202 to 219 of the 320 blocks, shafts and five new types. The drawings are synthetic, from the same generator as the training set.</p>
    <p class="lb-note"><b>Not ready for real drawings:</b> on the one real drawing that was tried, a pulley hub, version 3 builds the right disc but puts four holes in the wrong place. Versions 1 and 2 also mirrored blocks on first-angle sheets; version 3 was trained on corrected ones. <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad/version3">All results, by part type ↗</a></p>
    <div class="resource-row">
-    <a href="https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora">Get the drawing-to-CAD model</a>
+    <a href="https://huggingface.co/deep1024/DimReader-CAD-4B">Get the model, DimReader-CAD-4B</a>
     <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad">Code, tests and every answer</a>
     <a class="d2c-try" href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">Try it: turn a drawing into a 3D part</a>
    </div>
@@ -430,12 +442,12 @@ result = result.cut(cq.Workplane("YZ").pushPoints([(90 / 2 + 40 * (i - 0.5), 14 
     <img src="user_test.png" alt="SolidWorks drawing of a sheet-metal enclosure used in the engineer's user test" width="846" height="753" loading="lazy" style="display:block;width:100%;height:auto;margin-top:22px;border-radius:10px;border:1px solid var(--line)">
    </article>
    <article class="note-card gdt">
-    <div class="section-label">Next benchmark</div>
-    <h3>GD&amp;T: the baseline is in</h3>
-    <p>Engineers pointed out that real drawings include geometric tolerances, while the generator draws no feature control frames. A test set was labelled and pre-registered before any model was run, then run twice on 13 Dec.</p>
-    <div class="metric"><a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PREREG_GDT.md">30 sheets · 219 frames</a></div>
-    <p>The set uses NIST's PMI test-case drawings. The best model scored 48% (the untrained 8B with full-resolution tiles). The main failure: about half the 4B answers repeat the same frame until they run out of tokens. Tolerance values are read best; symbols, modifiers and datums about half the time.</p>
-    <a class="text-link" href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT.md">Read the GD&amp;T results ↗</a>
+    <div class="section-label">Tolerance frames</div>
+    <h3>GD&amp;T: from 55.3% to 79.1%</h3>
+    <p>Engineers pointed out that real drawings include geometric tolerances. DimReader-GDT-8B is trained to read those frames, and its test was fixed before training. The untrained 8B scores 55.3% on the same sheets.</p>
+    <div class="metric"><a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/PREREG_GDT.md">25 test sheets · 179 frames</a></div>
+    <p>The test uses NIST's PMI test-case drawings, which all share one style. 55% of the frame lines are completely right, up from 19%, but only 3 of the 25 sheets have no mistake. It has not been tested on normal workshop drawings.</p>
+    <a class="text-link" href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT8B.md">Read the GD&amp;T results ↗</a>
    </article>
   </div>
  </section>
@@ -444,7 +456,7 @@ result = result.cut(cq.Workplane("YZ").pushPoints([(90 / 2 + 40 * (i - 0.5), 14 
   <div class="scope">
    <div><div class="section-label">Clear boundaries</div><h2 id="scope-title">What it does not do yet</h2></div>
    <ul class="scope-list">
-    <li>It does not read GD&amp;T yet.</li>
+    <li>DimReader-4B does not read GD&amp;T. DimReader-GDT-8B does, but only 3 of its 25 test sheets are completely right.</li>
     <li>Training covers generated milled blocks and turned shafts. Sheet metal and castings are outside that range.</li>
     <li>It reads drawing information. It does not judge whether a part can be made.</li>
     <li>Drawing to CAD covers eight part types on synthetic drawings. It is still wrong on the one real drawing that was tried, and it gets none of 40 exactly right on the one part type it was not trained on.</li>
@@ -462,7 +474,7 @@ result = result.cut(cq.Workplane("YZ").pushPoints([(90 / 2 + 40 * (i - 0.5), 14 
    <div class="faq-item"><h3>How well does the trained model read drawings?</h3><p>Qwen3-VL-4B trained with GRPO scores 90.0% on held-out generated drawings against 82.0% for the untrained Qwen3-VL-8B, twice its size. On 34 unseen real drawings it scores 63.9% against 57.5%. On the hard split, with an unseen part family and a scanned DIN-style sheet, the two are level.</p></div>
    <div class="faq-item"><h3>How was it trained?</h3><p>GRPO on 4,000 generated drawings with a rule-based reward from the exact answer keys, on one NVIDIA L40S (48 GB): 400 steps, 4 prompts with 8 samples each, about four and a half hours.</p></div>
    <div class="faq-item"><h3>How do I score my own model?</h3><p>DimBench-RFQ is a built-in task in lmms-eval. Run <code class="lb-code">--tasks dimbench_rfq</code> with any supported model, then <a href="https://github.com/Deepesh1024/DimBench-RL/issues/new">open an issue</a> with the output to join the <a href="#leaderboard">leaderboard</a>.</p></div>
-   <div class="faq-item"><h3>Can it read GD&amp;T?</h3><p>Not yet. On 30 NIST test-case sheets no model reads feature control frames well: tolerance values come through, GD&amp;T symbols mostly do not. The best result so far is 55.3% on the test sheets, by the untrained 8B with OCR text and full-resolution tiles. A GD&amp;T training run is pre-registered.</p></div>
+   <div class="faq-item"><h3>Can it read GD&amp;T?</h3><p>DimReader-4B can't. A separate model, DimReader-GDT-8B, lists the feature control frames on a drawing. On 25 real NIST test sheets it scores 79.1%, against 55.3% for the untrained 8B, and 55% of the frame lines are completely right. Only 3 of the 25 sheets have no mistake, and all of them share NIST's own drawing style, so a person has to check every frame.</p></div>
    <div class="faq-item"><h3>Can it turn a drawing into a CAD model?</h3><p>A second model does, for simple parts. It writes a CadQuery program from the drawing, and on 120 new synthetic drawings of milled blocks and turned shafts it gets 74 parts exactly right. It has not been tested on real drawings. <a href="#drawing-to-cad">See the results</a>.</p></div>
    <div class="faq-item"><h3>Is it free to use?</h3><p>Yes. The code is MIT, the dataset CC BY 4.0 and both models Apache-2.0. The <a href="https://huggingface.co/spaces/deep1024/dimbench-rl-demo">online demo</a> is free to try, and the <a href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb">Colab notebook</a> runs the model in your own session.</p></div>
   </div>
@@ -472,7 +484,7 @@ result = result.cut(cq.Workplane("YZ").pushPoints([(90 / 2 + 40 * (i - 0.5), 14 
    {"@type":"Question","name":"How well does the trained model read drawings?","acceptedAnswer":{"@type":"Answer","text":"Qwen3-VL-4B trained with GRPO scores 90.0% on held-out generated drawings against 82.0% for the untrained Qwen3-VL-8B, twice its size. On 34 unseen real drawings it scores 63.9% against 57.5%. On the hard split, with an unseen part family and a scanned DIN-style sheet, the two are level."}},
    {"@type":"Question","name":"How was it trained?","acceptedAnswer":{"@type":"Answer","text":"GRPO on 4,000 generated drawings with a rule-based reward from the exact answer keys, on one NVIDIA L40S (48 GB): 400 steps, 4 prompts with 8 samples each, about four and a half hours."}},
    {"@type":"Question","name":"How do I score my own model?","acceptedAnswer":{"@type":"Answer","text":"DimBench-RFQ is a built-in task in lmms-eval. Run --tasks dimbench_rfq with any supported model, then open an issue on github.com/Deepesh1024/DimBench-RL with the output to join the leaderboard."}},
-   {"@type":"Question","name":"Can it read GD&T?","acceptedAnswer":{"@type":"Answer","text":"Not yet. On 30 NIST test-case sheets no model reads feature control frames well: tolerance values come through, GD&T symbols mostly do not. The best result so far is 55.3% on the test sheets, by the untrained 8B with OCR text and full-resolution tiles. A GD&T training run is pre-registered."}},
+   {"@type":"Question","name":"Can it read GD&T?","acceptedAnswer":{"@type":"Answer","text":"DimReader-4B can't. A separate model, DimReader-GDT-8B, lists the feature control frames on a drawing. On 25 real NIST test sheets it scores 79.1%, against 55.3% for the untrained 8B, and 55% of the frame lines are completely right. Only 3 of the 25 sheets have no mistake, and all of them share NIST's own drawing style, so a person has to check every frame."}},
    {"@type":"Question","name":"Can it turn a drawing into a CAD model?","acceptedAnswer":{"@type":"Answer","text":"A second model does, for simple parts. It writes a CadQuery program from the drawing, and on 120 new synthetic drawings of milled blocks and turned shafts it gets 74 parts exactly right. It has not been tested on real drawings."}},
    {"@type":"Question","name":"Is it free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The code is MIT, the dataset CC BY 4.0 and both models Apache-2.0. The online demo on Hugging Face is free to try, and the Colab notebook runs the model in your own session."}}
   ]}
@@ -500,12 +512,15 @@ result = result.cut(cq.Workplane("YZ").pushPoints([(90 / 2 + 40 * (i - 0.5), 14 
    <li><time datetime="2026-12-24">24 Dec 2026</time>A <a href="#drawing-to-cad">drawing-to-CAD model</a> is released: it writes the CadQuery program of a part and gets 74 of 120 new synthetic drawings exactly right. Its <a href="https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad">code, tests and answers</a> are on GitHub. You can <a href="https://deep1024-dimbench-rl-demo.hf.space/?tab=3d" data-demo-tab="3d">try it on a drawing</a> in the online demo.</li>
    <li><time datetime="2026-12-24">24 Dec 2026</time>A <a href="#top">75-second film</a> shows where the project is going: from the request for a quote to the finished part. The drawing is synthetic and the cutting is simulated.</li>
    <li><time datetime="2026-12-24">24 Dec 2026</time><a href="#drawing-to-cad">Version 3 of drawing to CAD</a>: six more part types, 235 of 360 new synthetic drawings exactly right. The <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/drawing_to_cad/version3/PREREG.md">tests were set before training</a>. A real pulley drawing is still wrong. The online demo runs version 3 too.</li>
+   <li><time datetime="2026-12-29">29 Dec 2026</time><a href="https://huggingface.co/deep1024/DimReader-GDT-8B">DimReader-GDT-8B</a> is released: it lists the GD&amp;T frames on a drawing and scores 79.1% on 25 real NIST test sheets, against 55.3% for the untrained 8B. 3 of the 25 sheets are completely right, and all share NIST's drawing style. <a href="https://github.com/Deepesh1024/DimBench-RL/blob/main/RESULTS_GDT8B.md">Results and limits</a>.</li>
+   <li><time datetime="2026-12-29">29 Dec 2026</time>The models have new names: DimReader-4B reads drawings, DimReader-CAD-4B turns them into CAD. Old links still work.</li>
   </ul>
   <div class="resource-row" aria-label="Project resources">
    <a href="https://github.com/Deepesh1024/DimBench-RL">Source on GitHub</a>
    <a href="https://huggingface.co/datasets/deep1024/dimbench-rfq">Dataset on Hugging Face</a>
-   <a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo">Model on Hugging Face</a>
-   <a href="https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora">Drawing-to-CAD model</a>
+   <a href="https://huggingface.co/deep1024/DimReader-4B">DimReader-4B</a>
+   <a href="https://huggingface.co/deep1024/DimReader-CAD-4B">DimReader-CAD-4B</a>
+   <a href="https://huggingface.co/deep1024/DimReader-GDT-8B">DimReader-GDT-8B</a>
    <a href="https://cadglance.vercel.app">CADGlance workspace</a>
    <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq">Task in lmms-eval</a>
   </div>

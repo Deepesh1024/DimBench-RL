@@ -12,6 +12,11 @@ tags:
   - cad
   - benchmark
   - synthetic
+  - ocr
+  - document-understanding
+  - vlm-benchmark
+  - rfq
+  - technical-drawings
 size_categories:
   - 1K<n<10K
 configs:
@@ -36,6 +41,12 @@ configs:
 
 # DimBench-RFQ: reading machining drawings for quotation
 
+A benchmark for testing whether a vision-language model can extract dimensions, tolerances, hole callouts and
+title-block fields from engineering drawings. Results, worked examples and a leaderboard are at
+[dimbench-rl.vercel.app](https://dimbench-rl.vercel.app); code is at
+[github.com/Deepesh1024/DimBench-RL](https://github.com/Deepesh1024/DimBench-RL); a model trained on it is
+[deep1024/DimReader-4B](https://huggingface.co/deep1024/DimReader-4B).
+
 DimBench-RFQ asks a vision-language model to read a 2D machining drawing the way a quotation engineer does.
 The questions cover the title block, every printed dimension, every hole and thread callout, the hole table, the
 stock envelope and a shaft's turned profile, and each answer is JSON.
@@ -47,7 +58,10 @@ invents.
 
 Code, generator, scorer and results: [github.com/Deepesh1024/DimBench-RL](https://github.com/Deepesh1024/DimBench-RL).
 A model trained on the `rfq2` training split:
-[deep1024/dimbench-rfq-qwen3-vl-4b-grpo](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo).
+[deep1024/DimReader-4B](https://huggingface.co/deep1024/DimReader-4B).
+
+A model trained on this benchmark is used in [CADGlance](https://cadglance.vercel.app), an open-source RFQ
+workspace that reads the drawing, checks it against the customer's 3D model and maps the quote onto the part.
 
 ## Splits and configs
 

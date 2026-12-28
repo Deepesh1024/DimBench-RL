@@ -251,3 +251,49 @@ is the result.
 Intermediate checkpoints may be scored on the generated test sheets only. There are no reruns with other seeds or
 steps chosen after the NIST scores are seen. If a run fails for a technical reason (out of memory, a crash), it
 restarts with the same settings, and the failure is reported.
+
+### Hardware note, 26 Dec 2026, written before this run started
+
+The run moves from an L40S (48 GB) to an A100 (80 GB) that other people use at the same time
+(`a100_8b/dRL_run8.sh`). The data, seeds, steps, losses, learning rates, token limits, test sheets and T1 are
+unchanged. What differs:
+
+- **Interruptions.** The run steps aside when the others need the card. It is then killed and carries on from its last
+  complete checkpoint, saved every 10 steps, so up to 10 steps are computed again. The runner's log keeps every stop.
+- **No merged copy on the disk before RL.** `grpo.py --merge` adds the SFT adapter into the 8B's weights in memory.
+  This gives the same weights as `serve/merge_lora.py` (checked on a tiny model of the same architecture).
+- **Memory fallback, fixed now.** If the RL stage runs out of its share of the memory (at most 44 GB), it carries on
+  with `--gen-chunk 4`: a step's 8 answers are generated in two groups and joined before the loss, which is unchanged.
+  No other setting may change.
+- **OCR of the generated sheets, made again.** The files from the first GPU machine were not kept. They were made on a
+  Mac with RapidOCR 1.4.4 and onnxruntime 1.32.0. On a check of 6 NIST sheets this gives the committed OCR exactly
+  (199 of 199 boxes with the same text and place). The committed NIST OCR is still used for NIST.
+- **A check of the scoring.** The untrained 8B is scored again on `nist@test+ocr+tiles` and `nist@test` on this
+  machine, before training. T1 still uses the committed outputs, as registered. If the new score differs from the
+  committed 55.3% by more than 2 points, the comparison with the new outputs is reported next to T1.
+
+### Second note, 27 Dec 2026, written after the scoring software failed to start and before any score or training step
+
+The first start on the A100 ended after the setup, at 13:34. The scoring software (vLLM 0.34.0) is only built for CUDA 13, and this server's
+driver has CUDA 12.4. No answer was scored and nothing was trained. The data, seeds, steps, losses, learning rates, token limits, test sheets
+and T1 are unchanged. What differs from the note above:
+
+- **Scoring with vLLM 0.32.0, built for CUDA 12.9.** It uses the same torch (2.13.0) as the training. The committed answers of the untrained
+  8B were made on another GPU, so the check of the scoring above (within 2 points of 55.3%) now also covers the version.
+- **More memory allowed:** at most 66 GB instead of 44, because the card is empty. This changes only when the fallback `--gen-chunk 4` is needed
+  and how many sheets are scored at once.
+- **The untrained 8B may be scored after the training** if the scoring software fails again, so that the training does not wait for it.
+
+### Third note, 27 Dec 2026, 21:15, written before any answer was scored and before any training step was saved
+
+Part 1 was started four times between 19:58 and 20:55 and stopped each time for other people's jobs. It reached step 4 once; nothing was saved.
+Changes, all technical. The data, seeds, steps, losses, learning rates, token limits, test sheets and T1 stay as they are.
+
+- **Training pictures are made once and kept on the disk** (`KEEP_DATA`, `common.kept`). Making them took 13 minutes at every start. Checked on
+  144 items of both parts: every picture and every text is identical, and two training steps of a tiny model give the same weights.
+- **A checkpoint every 5 steps** instead of 10.
+- **At most 45 GB in training and 40 GB in scoring**, so that dRL run 9 fits next to it. The scoring had failed because both runs took the empty card
+  at the same moment, and because vLLM tried out the largest possible video at the start (`skip_mm_profiling`, no video allowed now).
+- **The run steps aside only for a script or training run that is still there 10 seconds later**, and the log names it.
+- **21:35, still before any answer was scored:** the scoring failed three more times, now because vLLM's helper for random sampling (FlashInfer) has to be
+  compiled and the server's CUDA compiler is too old for it. It is switched off (`VLLM_USE_FLASHINFER_SAMPLER=0`). Answers are greedy and never use it.

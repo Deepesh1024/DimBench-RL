@@ -16,7 +16,7 @@ from PIL import Image
 import cad_part
 import rfq
 
-MODEL = "https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora"
+MODEL = "https://huggingface.co/deep1024/DimReader-CAD-4B"
 CODE = "https://github.com/Deepesh1024/DimBench-RL/tree/main/drawing_to_cad"
 # word for word as in training (drawing_to_cad/version3/prompt4.py)
 QUESTION = ("Write a CadQuery program that builds the part in this drawing. The program works in mm; if the drawing is in inches, multiply its sizes by 25.4. "

@@ -20,9 +20,9 @@ from transformers import AutoModelForImageTextToText, AutoProcessor
 import cad_tab
 import rfq
 
-REPO = "deep1024/dimbench-rfq-qwen3-vl-4b-grpo"
+REPO = "deep1024/DimReader-4B"
 MAX_NEW_TOKENS = 512  # the training budget
-CAD_REPO, CAD_REVISION = "deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora", "3ab5f92733172118665d10995eb3401c55f10529"  # version 3
+CAD_REPO, CAD_REVISION = "deep1024/DimReader-CAD-4B", "3ab5f92733172118665d10995eb3401c55f10529"  # version 3
 
 ON_GPU = torch.cuda.is_available()
 if not ON_GPU:
@@ -106,8 +106,8 @@ SPEED = ("Runs on a GPU: an answer takes a few seconds." if ON_GPU else
 with gr.Blocks(title="DimBench-RL: read an engineering drawing") as demo:
     intro = gr.Markdown(
         "# Read an engineering drawing into JSON\n"
-        "A 4B vision-language model ([Qwen3-VL-4B trained with GRPO]"
-        "(https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo)) that reads machining drawings the way a "
+        "A 4B vision-language model ([DimReader-4B, a Qwen3-VL-4B trained with GRPO]"
+        "(https://huggingface.co/deep1024/DimReader-4B)) that reads machining drawings the way a "
         "quoting engineer does: title block, hole table, stock size, callouts, dimensions and shaft profiles. "
         "When a title-block field is not on the drawing it answers `null` instead of guessing.\n\n"
         f"{SPEED}\n\n"

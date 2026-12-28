@@ -1,6 +1,6 @@
 # The 8B trained on GD&T (dRL run 8): result of the registered test
 
-28 Dec 2026. Plan: [`PREREG_GDT.md`](https://github.com/Deepesh1024/DimBench-RL/blob/main/PREREG_GDT.md), addendum of 14 Dec and its three technical notes. Model: [deep1024/dimbench-gdt-qwen3-vl-8b-lora](https://huggingface.co/deep1024/dimbench-gdt-qwen3-vl-8b-lora).
+28 Dec 2026. Plan: [`PREREG_GDT.md`](https://github.com/Deepesh1024/DimBench-RL/blob/main/PREREG_GDT.md), addendum of 14 Dec and its three technical notes. Model: [deep1024/DimReader-GDT-8B](https://huggingface.co/deep1024/DimReader-GDT-8B).
 
 **T1 holds.** On the 25 NIST test sheets with OCR and tiles, the trained 8B scores **79.1%** against **55.3%** for the untrained 8B:
 +23.8 points, paired sign-flip p = 0.0002, 22 sheets better, 1 worse, 2 equal. This is the only decisive test, and it was fixed before training.

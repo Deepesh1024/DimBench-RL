@@ -8,9 +8,10 @@
 
 <p align="center">
   <a href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb"><img src="https://img.shields.io/badge/Try%20it%20free-Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Try the model free in Google Colab"/></a>
-  <a href="https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-dimbench--rfq--qwen3--vl--4b--grpo-FF9D00?style=for-the-badge" alt="Model on Hugging Face: dimbench-rfq-qwen3-vl-4b-grpo"/></a>
+  <a href="https://huggingface.co/deep1024/DimReader-4B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-DimReader--4B-FF9D00?style=for-the-badge" alt="Model on Hugging Face: DimReader-4B"/></a>
   <a href="https://huggingface.co/datasets/deep1024/dimbench-rfq"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-dimbench--rfq-FFD21E?style=for-the-badge" alt="Dataset on Hugging Face: dimbench-rfq"/></a>
-  <a href="https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-drawing--to--cad-FF9D00?style=for-the-badge" alt="Model on Hugging Face: dimbench-drawing-to-cad-qwen3-vl-4b-lora"/></a>
+  <a href="https://huggingface.co/deep1024/DimReader-CAD-4B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-DimReader--CAD--4B-FF9D00?style=for-the-badge" alt="Model on Hugging Face: DimReader-CAD-4B"/></a>
+  <a href="https://huggingface.co/deep1024/DimReader-GDT-8B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-DimReader--GDT--8B-FF9D00?style=for-the-badge" alt="Model on Hugging Face: DimReader-GDT-8B"/></a>
   <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq"><img src="https://img.shields.io/badge/lmms--eval-dimbench__rfq-2563EB?style=for-the-badge" alt="Task in lmms-eval: dimbench_rfq"/></a>
   <a href="https://dimbench-rl.vercel.app"><img src="https://img.shields.io/badge/website-dimbench--rl.vercel.app-111827?style=for-the-badge" alt="Website: dimbench-rl.vercel.app"/></a>
   <a href="https://cadglance.vercel.app"><img src="https://img.shields.io/badge/app-CADGlance%20workspace-F47A35?style=for-the-badge" alt="App: CADGlance RFQ workspace"/></a>
@@ -35,8 +36,8 @@ examples on the [website](https://dimbench-rl.vercel.app). To use it on a whole 
 [CADGlance](https://cadglance.vercel.app) ([source](https://github.com/Deepesh1024/cad-glance)): it reads the drawing
 with this model, checks it against the customer's 3D model and maps the quote onto the part.
 
-It covers milled blocks and turned shafts on single sheets. It does not yet read GD&T feature control
-frames, section views, sheet-metal bend tables or assembly BOMs, so check its output against the drawing.
+It covers milled blocks and turned shafts on single sheets. It does not read GD&T feature control frames (a separate
+model does, see below), section views, sheet-metal bend tables or assembly BOMs, so check its output against the drawing.
 
 Machine shops get requests for quotation as PDF drawings. Someone has to read each one: the part's size, every
 hole, the tolerances, the material and the finish. This project asks whether a small open model (Qwen3-VL, 2B to
@@ -44,7 +45,7 @@ hole, the tolerances, the material and the finish. This project asks whether a s
 answers are known exactly, so every answer can be checked automatically.
 
 The best model so far, Qwen3-VL-4B after the second GRPO run, is on Hugging Face as
-[`deep1024/dimbench-rfq-qwen3-vl-4b-grpo`](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo), with
+[`deep1024/DimReader-4B`](https://huggingface.co/deep1024/DimReader-4B), with
 example code and its limitations. The drawings it was trained and tested on are a public benchmark,
 [`deep1024/dimbench-rfq`](https://huggingface.co/datasets/deep1024/dimbench-rfq): 5,000 drawings per version, with
 exact answer keys, a held-out `hard` split, and baselines. It is also a task in
@@ -52,10 +53,17 @@ exact answer keys, a held-out `hard` split, and baselines. It is also a task in
 ([merged in #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810)), so any model it supports can be
 scored with one command.
 
+**New, 29 December 2026: a model for GD&T.** [`deep1024/DimReader-GDT-8B`](https://huggingface.co/deep1024/DimReader-GDT-8B) lists the feature control
+frames on a drawing. On 25 real NIST test sheets it scores 79.1%, against 55.3% for the untrained 8B; 3 of the 25 sheets are completely
+right. All sheets share NIST's own drawing style. Results and limits: [`RESULTS_GDT8B.md`](RESULTS_GDT8B.md).
+
+The models have new names since the same day: DimReader-4B was `dimbench-rfq-qwen3-vl-4b-grpo`, and DimReader-CAD-4B was
+`dimbench-drawing-to-cad-qwen3-vl-4b-lora`. Old links still work.
+
 **New, 24 December 2026: from the drawing to the CAD part.** A second model writes the
 [CadQuery](https://github.com/CadQuery/cadquery) program that builds the part. Version 3 knows eight part types and gets 235 of 360 new synthetic drawings exactly right. On the one
 part type it was not trained on it gets none of 40 exactly right, and it is still wrong on the one real drawing that was tried. Code, tests and every answer are in [`drawing_to_cad/`](drawing_to_cad/README.md); the model is
-[`deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora`](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora).
+[`deep1024/DimReader-CAD-4B`](https://huggingface.co/deep1024/DimReader-CAD-4B).
 You can [try it on a drawing](https://deep1024-dimbench-rl-demo.hf.space/?tab=3d) in the online demo.
 
 **New, 25 December 2026: five coding tasks for AI agents.** In [`quiet_bugs/`](quiet_bugs/README.md) nothing crashes and the result is wrong. The first
@@ -237,6 +245,5 @@ model actually wrote.
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The [dataset](https://huggingface.co/datasets/deep1024/dimbench-rfq) is
-CC BY 4.0, and the [model](https://huggingface.co/deep1024/dimbench-rfq-qwen3-vl-4b-grpo) and the
-[drawing-to-CAD model](https://huggingface.co/deep1024/dimbench-drawing-to-cad-qwen3-vl-4b-lora) are Apache 2.0, like the
-Qwen3-VL model they are trained from.
+CC BY 4.0, and the models ([DimReader-4B](https://huggingface.co/deep1024/DimReader-4B), [DimReader-CAD-4B](https://huggingface.co/deep1024/DimReader-CAD-4B)
+and [DimReader-GDT-8B](https://huggingface.co/deep1024/DimReader-GDT-8B)) are Apache 2.0, like the Qwen3-VL models they are trained from.

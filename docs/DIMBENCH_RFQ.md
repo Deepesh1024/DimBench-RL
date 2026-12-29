@@ -35,7 +35,7 @@ correctly. The plan, including when the model is grown instead of replaced, is i
 ```bash
 bash run_rfq.sh data        # 4000 train / 500 test / 500 hard items in outrfq/
 bash run_rfq.sh smoke       # 20 items through vLLM and 2 GRPO steps
-bash run_rfq.sh baselines   # untrained Qwen3-VL 2B / 4B / 8B -> results_rfq/summary.md (exact and mean score)
+bash run_rfq.sh baselines   # Qwen3-VL 2B / 4B / 8B as released -> results_rfq/summary.md (exact and mean score)
 MODEL=Qwen/Qwen3-VL-4B-Instruct NAME=grpo4b_rfq bash run_rfq.sh grpo
 ```
 

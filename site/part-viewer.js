@@ -284,7 +284,7 @@ function init() {
   els.chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; pinned = focus = pinned === b.dataset.f ? null : b.dataset.f; spinning = false; paint(); });
 
   const s = data.summary;
-  els.summary.innerHTML = `These are five real shafts from the held-out test set, with the answers each model actually gave. The untrained 8B wins two of them. Across all ${s.n} shaft-profile questions in the test set, the trained 4B scores <b>${(s.grpo4b * 100).toFixed(1)}%</b> and the untrained 8B <b>${(s.base8b * 100).toFixed(1)}%</b>; the 4B is ahead on ${s.grpo4b_wins}, behind on ${s.base8b_wins}, level on ${s.ties}.`;
+  els.summary.innerHTML = `These are five real shafts from the held-out test set, with the answers each model actually gave. Qwen3-VL-8B wins two of them. Across all ${s.n} shaft-profile questions in the test set, DimReader-4B scores <b>${(s.grpo4b * 100).toFixed(1)}%</b> and Qwen3-VL-8B <b>${(s.base8b * 100).toFixed(1)}%</b>; DimReader-4B is ahead on ${s.grpo4b_wins}, behind on ${s.base8b_wins}, level on ${s.ties}.`;
 
   new ResizeObserver(fit).observe(els.stage);
   loadPart(0);

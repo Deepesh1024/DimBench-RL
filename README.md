@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=A+4B+with+GRPO+beats+an+untrained+8B%3A+90.0%25+vs+82.0%25;Unseen+real+drawings%3A+63.9%25+vs+the+8B%27s+57.5%25;Real+drawings%3A+invented+fields+cut+from+32+to+4;New%3A+drawing+to+CadQuery%2C+235+of+360+parts+exact;Every+claim+checked+with+a+paired+test" alt="A 4B with GRPO beats an untrained 8B: 90.0% vs 82.0%. Unseen real drawings: 63.9% vs the 8B's 57.5%. Real drawings: invented fields cut from 32 to 4. New: drawing to CadQuery, 74 of 120 parts exact. Every claim checked with a paired test."/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=DimReader-4B+beats+Qwen3-VL-8B%3A+90.0%25+vs+82.0%25;Unseen+real+drawings%3A+63.9%25+vs+the+8B%27s+57.5%25;Real+drawings%3A+invented+fields+cut+from+32+to+4;New%3A+drawing+to+CadQuery%2C+235+of+360+parts+exact;Every+claim+checked+with+a+paired+test" alt="DimReader-4B beats Qwen3-VL-8B: 90.0% vs 82.0%. Unseen real drawings: 63.9% vs the 8B's 57.5%. Real drawings: invented fields cut from 32 to 4. New: drawing to CadQuery, 235 of 360 parts exact. Every claim checked with a paired test."/>
 </p>
 
 <p align="center">
@@ -44,8 +44,8 @@ hole, the tolerances, the material and the finish. This project asks whether a s
 8B parameters) can learn to do that reading through reinforcement learning. It trains on generated drawings whose
 answers are known exactly, so every answer can be checked automatically.
 
-The best model so far, Qwen3-VL-4B after the second GRPO run, is on Hugging Face as
-[`deep1024/DimReader-4B`](https://huggingface.co/deep1024/DimReader-4B), with
+The best reading model so far is on Hugging Face as
+[`deep1024/DimReader-4B`](https://huggingface.co/deep1024/DimReader-4B), trained from Qwen3-VL-4B, with
 example code and its limitations. The drawings it was trained and tested on are a public benchmark,
 [`deep1024/dimbench-rfq`](https://huggingface.co/datasets/deep1024/dimbench-rfq): 5,000 drawings per version, with
 exact answer keys, a held-out `hard` split, and baselines. It is also a task in
@@ -53,15 +53,19 @@ exact answer keys, a held-out `hard` split, and baselines. It is also a task in
 ([merged in #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810)), so any model it supports can be
 scored with one command.
 
+**New, 29 December 2026: DimReader-4B v2.** On DimBench-RFQ it scores 94.8% on `test` and 82.5% on `hard`; v1 scores 89.2% and 69.7%, and
+Qwen3-VL-8B, twice the size, 81.9% and 70.6%. On 30 new real drawings it scores 82.2%, against 58.3% for v1. The rules were written before the tests
+([`PREREG_BOARD.md`](PREREG_BOARD.md)). It is in the folder [`v2/`](https://huggingface.co/deep1024/DimReader-4B/tree/main/v2). Everything else on this page shows v1.
+
 **New, 29 December 2026: a model for GD&T.** [`deep1024/DimReader-GDT-8B`](https://huggingface.co/deep1024/DimReader-GDT-8B) lists the feature control
-frames on a drawing. On 25 real NIST test sheets it scores 79.1%, against 55.3% for the untrained 8B; 3 of the 25 sheets are completely
+frames on a drawing. On 25 real NIST test sheets it scores 79.1%, against 55.3% for Qwen3-VL-8B; 3 of the 25 sheets are completely
 right. All sheets share NIST's own drawing style. Results and limits: [`RESULTS_GDT8B.md`](RESULTS_GDT8B.md).
 
 The models have new names since the same day: DimReader-4B was `dimbench-rfq-qwen3-vl-4b-grpo`, and DimReader-CAD-4B was
 `dimbench-drawing-to-cad-qwen3-vl-4b-lora`. Old links still work.
 
 **New, 24 December 2026: from the drawing to the CAD part.** A second model writes the
-[CadQuery](https://github.com/CadQuery/cadquery) program that builds the part. Version 3 knows eight part types and gets 235 of 360 new synthetic drawings exactly right. On the one
+[CadQuery](https://github.com/CadQuery/cadquery) program that builds the part. v3 knows eight part types and gets 235 of 360 new synthetic drawings exactly right. On the one
 part type it was not trained on it gets none of 40 exactly right, and it is still wrong on the one real drawing that was tried. Code, tests and every answer are in [`drawing_to_cad/`](drawing_to_cad/README.md); the model is
 [`deep1024/DimReader-CAD-4B`](https://huggingface.co/deep1024/DimReader-CAD-4B).
 You can [try it on a drawing](https://deep1024-dimbench-rl-demo.hf.space/?tab=3d) in the online demo.
@@ -109,13 +113,13 @@ written down before training ([`PREREG_3D.md`](PREREG_3D.md), [`PREREG_RFQ.md`](
 
 ## What we found
 
-<img src="docs/assets/small-beats-big.svg" alt="Grouped bar chart. 2D plates, training style: 4B untrained 70.0%, 8B untrained 71.4%, 4B with GRPO 81.6%. 2D plates, unseen style: 45.2%, 59.0%, 51.6%. Quotation drawings test: 79.6%, 82.0%, 90.0%. Quotation drawings hard: 64.7%, 71.8%, 72.3%. Real drawings: 81.7%, 80.9%, 87.7%." width="100%"/>
+<img src="docs/assets/small-beats-big.svg" alt="Grouped bar chart. 2D plates, training style: Qwen3-VL-4B 70.0%, Qwen3-VL-8B 71.4%, our earlier 4B for plates 81.6%. 2D plates, unseen style: 45.2%, 59.0%, 51.6%. Quotation drawings test: 79.6%, 82.0%, and DimReader-4B 90.0%. Quotation drawings hard: 64.7%, 71.8%, 72.3%. Real drawings: 81.7%, 80.9%, 87.7%." width="100%"/>
 
-**1. On the kind of drawing it trained on, a trained 4B beats an untrained 8B.** This held in every round: by 10
+**1. On the kind of drawing it trained on, our 4B beats Qwen3-VL-8B, twice its size.** This held in every round: by 10
 points on 2D plates, and by 8 points on quotation drawings with partial credit (90.0% vs. 82.0%, p = 1e-05). The
 trained model also writes shorter answers.
 
-**2. The gain shrinks on anything training left out.** On a new sheet style the untrained 8B catches up (quotation
+**2. The gain shrinks on anything training left out.** On a new sheet style Qwen3-VL-8B catches up (quotation
 drawings, 72.3% vs. 71.8%) or stays ahead (2D plates, by 7 points). On a part family the model never saw (turned
 flanges), it leaves the large centre bore out of the hole table, because no training part had one. Adding large
 bores to rectangular blocks did not fix this.
@@ -125,16 +129,16 @@ only, it learned a spacing rule that is right only for 3-hole plates. On a "does
 task it learned to answer "no difference", which was right half the time. For that reason the current benchmark
 scores every field separately, charges every invented field and holds out whole part families.
 
-<img src="docs/assets/invented-fields.svg" alt="Bar chart of invented title-block values on real drawings, out of 53 empty fields. Original question: 4B 33, 8B 41, GRPO run 1 32. Question asking for null: 4B 12, 8B 8, GRPO run 1 11, GRPO run 2 4." width="100%"/>
+<img src="docs/assets/invented-fields.svg" alt="Bar chart of invented title-block values on real drawings, out of 53 empty fields. Original question: Qwen3-VL-4B 33, Qwen3-VL-8B 41, our run 1 32. Question asking for null: Qwen3-VL-4B 12, Qwen3-VL-8B 8, our run 1 11, DimReader-4B 4." width="100%"/>
 
 **4. On real drawings, the first problem was not reading but inventing.** On 10 real machining drawings from
 open-hardware projects, all models filled empty title-block fields (finish, revision, tolerance) with nearby text.
 For a quotation, inventing a value is worse than leaving it blank. Training on blank fields and decoy text cut
-invented values from 32 of 53 to 4. It also put the trained 4B ahead of the untrained 4B on the real set (87.7%
+invented values from 32 of 53 to 4. It also put DimReader-4B ahead of Qwen3-VL-4B on the real set (87.7%
 vs. 81.7%, p = 0.008). Simply asking for `null` did most of the work for every model, though.
 
-**5. On 34 new real drawings, labelled and pre-registered before any model saw them, the trained 4B still beats the
-untrained 8B** (63.9% vs. 57.5%, p = 0.019) and the untrained 4B (57.9%, p = 0.0002). All of the gain is in hole
+**5. On 34 new real drawings, labelled and pre-registered before any model saw them, DimReader-4B still beats
+Qwen3-VL-8B** (63.9% vs. 57.5%, p = 0.019) and Qwen3-VL-4B (57.9%, p = 0.0002). All of the gain is in hole
 tables (68% vs. 36-41%); title, callout and envelope scores barely move, and the training on blank fields adds
 nothing measurable over the first run. These drawings are much harder than the first 12: every model lists plain
 dimensions as callouts, and on sheets with no projection symbol every model answers "first".
@@ -149,7 +153,7 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 
 ## Results at a glance
 
-| benchmark | metric | trained 4B | untrained 4B | untrained 8B | details |
+| benchmark | metric | our 4B* | Qwen3-VL-4B | Qwen3-VL-8B | details |
 |---|---|---|---|---|---|
 | 2D plates v2, training style / unseen style | exact answers | **81.6%** / 51.6% | 70.0% / 45.2% | 71.4% / **59.0%** | [round 1](docs/ROUND1.md#v2-harder-drawings-qwen3-vl-4b-and-8b-one-l40s-dec-2026) |
 | 3D CAD parts, test / unseen part family | exact answers | **36.4%** / **38.4%** | 24.2% / 23.6% | 23.4% / 16.8% | [`RESULTS_3D.md`](RESULTS_3D.md) |
@@ -157,11 +161,14 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 | real drawings, 35 questions | partial credit | **87.7%** | 81.7% | 80.9% | [`RESULTS_REAL.md`](RESULTS_REAL.md) |
 | real drawings set 2, 113 unseen questions | partial credit | **63.9%** | 57.9% | 57.5% | [`RESULTS_REAL.md`](RESULTS_REAL.md#real-set-2-34-new-drawings-labelled-before-any-model-saw-them-10-dec-2026) |
 
+\* DimReader-4B in the quotation and real-drawing rows. The plates and CAD-part rows are earlier models of ours, each trained for that
+task. All of them started from Qwen3-VL-4B. The two Qwen columns are the models as Qwen released them.
+
 <details>
 <summary><b>How to read this table</b></summary>
 <br/>
 
-- **3D row:** always giving each task's most common answer scores 22.4% / 27.6% there, so the untrained 8B is at
+- **3D row:** always giving each task's most common answer scores 22.4% / 27.6% there, so Qwen3-VL-8B is at
   chance level. Much of the trained model's lead comes from the two matching tasks, where it is itself at or below
   chance. The real reading gains are hole counting and sizes that are not printed
   ([details](RESULTS_3D.md#where-the-gain-over-the-8b-comes-from)).
@@ -188,7 +195,7 @@ Drawing to CAD is a different task with its own score, so it is not in this tabl
 - [ ] **Real drawing habits in the generator:** ordinate dimensions, one callout per hole instead of `4X`, depth
   symbols, and dimensions on jogged leaders. These caused the callout and hole-table errors on the real set.
 - [ ] **The flange gap:** round bored parts in training, or a question that asks for the centre bore outright.
-- [x] **Drawing to CAD beyond two part types:** eight part types since version 3.
+- [x] **Drawing to CAD beyond two part types:** eight part types since v3.
 - [ ] **Drawing to CAD on real drawings,** and on part types it was not trained on.
 - [ ] **Later stages of the quoting workflow,** after reading: checking a drawing against its CAD file, choosing
   the process and its risks, then sequencing operations and estimating cycle time
@@ -229,7 +236,7 @@ Qwen3-VL-4B-Instruct scores 79.2 on test and 61.2 on hard there, within a point 
 ```bash
 python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 bash run_rfq.sh data        # 4000 train / 500 test / 500 hard drawings in outrfq/ (needs CadQuery)
-bash run_rfq.sh baselines   # untrained Qwen3-VL 2B / 4B / 8B -> results_rfq/summary.md
+bash run_rfq.sh baselines   # Qwen3-VL 2B / 4B / 8B as released -> results_rfq/summary.md
 MODEL=Qwen/Qwen3-VL-4B-Instruct NAME=grpo4b_rfq bash run_rfq.sh grpo
 ```
 

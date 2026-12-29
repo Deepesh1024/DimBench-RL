@@ -2,7 +2,7 @@
 import sys
 out = sys.argv[1]
 BG, FG, MUTED, GRID = "#0d1117", "#e6edf3", "#8b949e", "#21262d"
-C = {"4B untrained": "#484f58", "8B untrained": "#8b949e", "4B + GRPO": "#7c3aed"}
+C = {"Qwen3-VL-4B": "#484f58", "Qwen3-VL-8B": "#8b949e", "DimReader-4B": "#7c3aed", "our earlier 4B": "#a78bfa"}
 FONT = 'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"'
 
 def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
@@ -18,7 +18,7 @@ def grouped(path, title, sub, groups, note, xmax=100, unit="%"):
     lx = 250
     for name, col in C.items():
         s.append(f'<rect x="{lx}" y="72" width="12" height="12" rx="2" fill="{col}"/><text x="{lx+18}" y="82" fill="{FG}" font-size="12">{name}</text>')
-        lx += 150
+        lx += 142
     ybot = top + h_groups - gpad + 6
     for t in range(0, xmax + 1, xmax // 4):
         x = x0 + (x1 - x0) * t / xmax
@@ -43,13 +43,13 @@ def grouped(path, title, sub, groups, note, xmax=100, unit="%"):
     open(path, "w").write("\n".join(s))
 
 grouped(f"{out}/small-beats-big.svg",
-        "A 4B trained with GRPO against an untrained 8B",
-        "Qwen3-VL, held-out drawings. The 8B still wins where the drawing style was never trained on.",
-        [("2D plates\ntraining style", [("4B untrained", 70.0), ("8B untrained", 71.4), ("4B + GRPO", 81.6)]),
-         ("2D plates\nunseen style", [("4B untrained", 45.2), ("8B untrained", 59.0), ("4B + GRPO", 51.6)]),
-         ("Quotation drawings\ntest", [("4B untrained", 79.6), ("8B untrained", 82.0), ("4B + GRPO", 90.0)]),
-         ("Quotation drawings\nhard (unseen style, family)", [("4B untrained", 64.7), ("8B untrained", 71.8), ("4B + GRPO", 72.3)]),
-         ("Real drawings\n35 questions", [("4B untrained", 81.7), ("8B untrained", 80.9), ("4B + GRPO", 87.7)])],
+        "DimReader-4B against Qwen3-VL-8B, twice its size",
+        "Held-out drawings. Qwen3-VL-8B still wins on plates in a style our earlier model never trained on.",
+        [("2D plates\ntraining style", [("Qwen3-VL-4B", 70.0), ("Qwen3-VL-8B", 71.4), ("our earlier 4B", 81.6)]),
+         ("2D plates\nunseen style", [("Qwen3-VL-4B", 45.2), ("Qwen3-VL-8B", 59.0), ("our earlier 4B", 51.6)]),
+         ("Quotation drawings\ntest", [("Qwen3-VL-4B", 79.6), ("Qwen3-VL-8B", 82.0), ("DimReader-4B", 90.0)]),
+         ("Quotation drawings\nhard (unseen style, family)", [("Qwen3-VL-4B", 64.7), ("Qwen3-VL-8B", 71.8), ("DimReader-4B", 72.3)]),
+         ("Real drawings\n35 questions", [("Qwen3-VL-4B", 81.7), ("Qwen3-VL-8B", 80.9), ("DimReader-4B", 87.7)])],
         "Plates: exact answers, 500 items per split. Quotation and real drawings: partial credit per field. One seed per run.")
 
 # invented title values chart
@@ -60,7 +60,7 @@ s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="820" height="{H}" viewBox=
      f'<text x="24" y="56" fill="{MUTED}" font-size="13">Real drawings: title-block fields left empty on the sheet that the model filled in anyway (of 53)</text>',
      f'<rect x="250" y="72" width="12" height="12" rx="2" fill="#484f58"/><text x="268" y="82" fill="{FG}" font-size="12">original question</text>',
      f'<rect x="400" y="72" width="12" height="12" rx="2" fill="#a78bfa"/><text x="418" y="82" fill="{FG}" font-size="12">question asks for null</text>']
-rows = [("Qwen3-VL-4B, untrained", 33, 12), ("Qwen3-VL-8B, untrained", 41, 8), ("4B + GRPO, run 1", 32, 11), ("4B + GRPO, run 2 (trains null)", None, 4)]
+rows = [("Qwen3-VL-4B", 33, 12), ("Qwen3-VL-8B", 41, 8), ("our run 1", 32, 11), ("DimReader-4B (trains null)", None, 4)]
 y = 102
 for t in (0, 10, 20, 30, 40, 50):
     x = x0 + (x1 - x0) * t / xmax

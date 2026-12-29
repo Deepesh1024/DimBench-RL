@@ -1,7 +1,7 @@
 {
  "labels": {
-  "grpo4b": "Trained 4B (GRPO)",
-  "base8b": "Untrained 8B"
+  "grpo4b": "DimReader-4B",
+  "base8b": "Qwen3-VL-8B"
  },
  "summary": {
   "n": 80,

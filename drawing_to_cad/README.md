@@ -48,7 +48,7 @@ program was run and its solid compared with the true one.
 | exactly right, shafts | **32 of 40** | 22 of 40 |
 
 On the first 60 test drawings, whose mistakes led to version 2, it went from 13 to 27 exact parts (detail 35.9% to 68.6%). The
-reading model it starts from and the untrained Qwen3-VL-4B get none of those 60 right.
+reading model it starts from and Qwen3-VL-4B get none of those 60 right.
 
 **Detail** is 1 for the right part and 0 for its plain stock, a block or cylinder with no features. It is also 0 for an empty answer.
 **Exact** means that the wrong material, extra plus missing, is less than 0.01% of the part. Plain overlap is misleading here: the stock alone already overlaps the true parts by 82%.

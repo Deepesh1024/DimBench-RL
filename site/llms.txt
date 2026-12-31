@@ -1,6 +1,6 @@
 # DimBench-RL
 
-> DimBench-RL is an open benchmark (DimBench-RFQ) and a vision-language model trained with reinforcement learning to read engineering drawings for manufacturing quotes: title blocks, dimensions, tolerances and fits, hole and thread callouts, hole tables, stock envelopes and turned-shaft profiles. DimReader-4B, a Qwen3-VL-4B trained with GRPO on generated drawings, scores 90.0% on held-out drawings against 82.0% for Qwen3-VL-8B, twice its size. Built by Deepesh Kumar Jha. A second model writes the CadQuery program of a part from its drawing. Code MIT, dataset CC BY 4.0, models Apache-2.0.
+> DimBench-RL is an open benchmark (DimBench-RFQ) and DimReader, open vision-language models that read engineering drawings for manufacturing quotes: title blocks, dimensions, tolerances and fits, hole and thread callouts, hole tables, stock envelopes and turned-shaft profiles. DimReader-4B, a Qwen3-VL-4B trained with GRPO on generated drawings, scores 90.0% on held-out drawings against 82.0% for Qwen3-VL-8B, twice its size. Built by Deepesh Kumar Jha. A second model writes the CadQuery program of a part from its drawing. Code MIT, dataset CC BY 4.0, models Apache-2.0.
 
 ## What it is
 
@@ -11,14 +11,14 @@
 
 ## Results (all paired tests; full tables in the repository)
 
-- Generated drawings, first version, test split: DimReader-4B v1 90.0%, Qwen3-VL-8B 82.0%, Qwen3-VL-4B 79.6% (vs Qwen3-VL-8B: +8.1 points, p = 1e-05). Hard split: DimReader-4B 72.3%, Qwen3-VL-8B 71.8%, level (p = 0.62).
+- DimReader-8B v2 (31 Dec 2026), first on the leaderboard, default dataset version rfq2: test 94.9%, hard 89.5% (DimReader-8B v1: 94.6% and 89.3%). On test it is level with DimReader-4B v2. It learned from 129 real drawings; on 38 new real drawings it scores 92.9% vs 79.2% for v1, and part of that gain is learning the new questions. On 58 older real drawings it is level with v1 and DimReader-4B v2 (85.2%, 86.1%, 85.5%).
+- Generated drawings, first version, test split: DimReader-4B v1 90.0%, Qwen3-VL-8B 82.0%, Qwen3-VL-4B 79.6% (vs Qwen3-VL-8B: +8.1 points, p = 1e-05). Hard split: DimReader-4B v1 72.3%, Qwen3-VL-8B 71.8%, level (p = 0.62).
 - DimReader-4B v2 (29 Dec 2026), default dataset version (rfq2, with empty title cells and decoy text): test 94.8%, hard 82.5%, ahead of v1 and Qwen3-VL-8B on both (p < 0.0001). On 30 new real drawings: 82.2% vs 58.3% for v1.
-- DimReader-8B v2 (31 Dec 2026), first on the leaderboard, same dataset version: test 94.9%, hard 89.5% (DimReader-8B v1: 94.6% and 89.3%). On test it is level with DimReader-4B v2. It learned from 129 real drawings; on 38 new real drawings it scores 92.9% vs 79.2% for v1, and part of that gain is learning the new questions. On 58 older real drawings it is level with v1 and DimReader-4B v2 (85.2%, 86.1%, 85.5%).
 - v1 of DimReader-4B on the same default dataset version: test 89.2% vs 81.9% for Qwen3-VL-8B; hard 69.7% vs 70.6%, where Qwen3-VL-8B is slightly ahead.
-- Real open-hardware drawings, set 1 (10 drawings, 35 questions): DimReader-4B 87.7%, Qwen3-VL-4B 81.7%, Qwen3-VL-8B 80.9%.
-- Real drawings, set 2 (34 new drawings from 6 projects, 113 questions, labelled and registered before any model saw them): DimReader-4B 63.9%, Qwen3-VL-8B 57.5% (p = 0.019).
+- Real open-hardware drawings, set 1 (10 drawings, 35 questions): DimReader-4B v1 87.7%, Qwen3-VL-4B 81.7%, Qwen3-VL-8B 80.9%.
+- Real drawings, set 2 (34 new drawings from 6 projects, 113 questions, labelled and registered before any model saw them): DimReader-4B v1 63.9%, Qwen3-VL-8B 57.5% (p = 0.019).
 - Invented title-block values on real set 1, out of 53 empty fields: 32 with the original question, 11 after asking for null, 4 after training on blank fields and decoys. On the unseen set 2 that extra training did not carry over.
-- Turned-shaft profiles, 80 test questions: DimReader-4B 81.3%, Qwen3-VL-8B 73.1%; DimReader-4B is ahead on 44, behind on 24, level on 12.
+- Turned-shaft profiles, 80 test questions of the default version: DimReader-8B v2 87.7%, Qwen3-VL-8B 71.3%; DimReader-8B v2 is ahead on 63, behind on 8, level on 9.
 - GD&T on 30 NIST PMI test-case sheets (219 frame lines): before training, no model read GD&T well. Best pre-registered result 48% (Qwen3-VL-8B with full-resolution tiles); with OCR text and tiles together Qwen3-VL-8B reaches 55.3% on the 25 test sheets (exploratory). Digits and tolerance values are read; GD&T symbols mostly are not.
 - An engineer's own sheet-metal enclosure (outside the training range): 11 of 14 dimensions read correctly from a low-resolution screen capture.
 
@@ -41,7 +41,7 @@
 
 ## Limits
 
-- DimReader-4B does not read GD&T. DimReader-GDT-8B does: 3 of its 25 real test sheets are completely right, and all of them share NIST's own drawing style.
+- DimReader-4B does not read GD&T. DimReader-8B v2 does: 85.7% on 25 real NIST test sheets with OCR text (Qwen3-VL-8B 55.3%), but only 4 of the 25 are completely right, and all of them share NIST's own drawing style.
 - Training covers milled blocks and turned shafts. Sheet metal and castings are outside that range.
 - It reads drawing information. It does not judge whether a part can be made, and it is not a quoting system.
 - It sometimes answers null for a part title that is present (2 of 34 filled title fields on real set 1, 4 of 104 on set 2).

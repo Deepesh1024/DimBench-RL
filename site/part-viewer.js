@@ -23,7 +23,7 @@ const els = {
   summary: root.parentElement.querySelector(".pv-summary"),
 };
 
-let data, part, mode = "grpo4b", focus = null, pinned = null;
+let data, part, mode = "dim8b", focus = null, pinned = null;
 let renderer, scene, camera, controls, partGroup, ghostGroup, raycaster, pointer, targets = [];
 
 // ---------- formatting ----------
@@ -276,15 +276,15 @@ function init() {
   el.addEventListener("click", (e) => { const hit = onPointer(e); pinned = hit ? hit.object.userData.feature : null; focus = pinned; paint(); });
 
   els.tabs.innerHTML = data.parts.map((p, i) => {
-    const g = Math.round(p.models.grpo4b.score * 100), b = Math.round(p.models.base8b.score * 100);
-    return `<button type="button" role="tab" aria-selected="false" data-i="${i}"><b>Shaft ${String.fromCharCode(65 + i)}</b><span>4B ${g}% · 8B ${b}%</span></button>`;
+    const g = Math.round(p.models.dim8b.score * 100), b = Math.round(p.models.base8b.score * 100);
+    return `<button type="button" role="tab" aria-selected="false" data-i="${i}"><b>Shaft ${String.fromCharCode(65 + i)}</b><span>DimReader ${g}% · Qwen ${b}%</span></button>`;
   }).join("");
   els.tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) loadPart(+b.dataset.i); });
   els.modes.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
   els.chips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; pinned = focus = pinned === b.dataset.f ? null : b.dataset.f; spinning = false; paint(); });
 
   const s = data.summary;
-  els.summary.innerHTML = `These are five real shafts from the held-out test set, with the answers each model actually gave. Qwen3-VL-8B wins two of them. Across all ${s.n} shaft-profile questions in the test set, DimReader-4B scores <b>${(s.grpo4b * 100).toFixed(1)}%</b> and Qwen3-VL-8B <b>${(s.base8b * 100).toFixed(1)}%</b>; DimReader-4B is ahead on ${s.grpo4b_wins}, behind on ${s.base8b_wins}, level on ${s.ties}.`;
+  els.summary.innerHTML = `These are five shafts from the held-out test set, with the answers each model actually gave. DimReader-8B v2 is ahead on three and level on two. Across all ${s.n} shaft questions in the test set it scores <b>${s.new.toFixed(1)}%</b> and Qwen3-VL-8B, the model it was trained from, <b>${s.base.toFixed(1)}%</b>; DimReader-8B v2 is ahead on ${s.better}, behind on ${s.worse}, level on ${s.level}.`;
 
   new ResizeObserver(fit).observe(els.stage);
   loadPart(0);

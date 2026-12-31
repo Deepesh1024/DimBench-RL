@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="449" viewBox="0 0 820 449" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="820" height="449" rx="12" fill="#0d1117"/>
+<text x="24" y="34" fill="#e6edf3" font-size="18" font-weight="600">DimReader against Qwen3-VL-8B, 31 December 2026</text>
+<text x="24" y="56" fill="#8b949e" font-size="13">Drawings the models were not trained on. DimReader-4B does not read tolerance frames.</text>
+<rect x="250" y="72" width="12" height="12" rx="2" fill="#8b949e"/><text x="268" y="82" fill="#e6edf3" font-size="12">Qwen3-VL-8B</text>
+<rect x="392" y="72" width="12" height="12" rx="2" fill="#a78bfa"/><text x="410" y="82" fill="#e6edf3" font-size="12">DimReader-4B v2</text>
+<rect x="534" y="72" width="12" height="12" rx="2" fill="#7c3aed"/><text x="552" y="82" fill="#e6edf3" font-size="12">DimReader-8B v2</text>
+<line x1="250.0" y1="98" x2="250.0" y2="379" stroke="#21262d"/>
+<text x="250.0" y="395" fill="#8b949e" font-size="11" text-anchor="middle">0%</text>
+<line x1="377.5" y1="98" x2="377.5" y2="379" stroke="#21262d"/>
+<text x="377.5" y="395" fill="#8b949e" font-size="11" text-anchor="middle">25%</text>
+<line x1="505.0" y1="98" x2="505.0" y2="379" stroke="#21262d"/>
+<text x="505.0" y="395" fill="#8b949e" font-size="11" text-anchor="middle">50%</text>
+<line x1="632.5" y1="98" x2="632.5" y2="379" stroke="#21262d"/>
+<text x="632.5" y="395" fill="#8b949e" font-size="11" text-anchor="middle">75%</text>
+<line x1="760.0" y1="98" x2="760.0" y2="379" stroke="#21262d"/>
+<text x="760.0" y="395" fill="#8b949e" font-size="11" text-anchor="middle">100%</text>
+<text x="238" y="128.5" fill="#e6edf3" font-size="13" text-anchor="end">Real drawings</text>
+<text x="238" y="143.5" fill="#8b949e" font-size="11.5" text-anchor="end">58 sheets, 25 projects</text>
+<rect x="250" y="104" width="304.0" height="16" rx="3" fill="#8b949e"/>
+<text x="560.0" y="116.5" fill="#e6edf3" font-size="12">59.6%</text>
+<rect x="250" y="123" width="436.1" height="16" rx="3" fill="#a78bfa"/>
+<text x="692.0" y="135.5" fill="#e6edf3" font-size="12" font-weight="700">85.5%</text>
+<rect x="250" y="142" width="434.5" height="16" rx="3" fill="#7c3aed"/>
+<text x="690.5" y="154.5" fill="#e6edf3" font-size="12">85.2%</text>
+<text x="238" y="193.0" fill="#e6edf3" font-size="13" text-anchor="end">Tolerance frames</text>
+<text x="238" y="208.0" fill="#8b949e" font-size="11.5" text-anchor="end">25 real NIST sheets, with OCR</text>
+<rect x="250" y="178" width="282.0" height="16" rx="3" fill="#8b949e"/>
+<text x="538.0" y="190.5" fill="#e6edf3" font-size="12">55.3%</text>
+<rect x="250" y="197" width="437.1" height="16" rx="3" fill="#7c3aed"/>
+<text x="693.1" y="209.5" fill="#e6edf3" font-size="12" font-weight="700">85.7%</text>
+<text x="238" y="257.5" fill="#e6edf3" font-size="13" text-anchor="end">DimBench-RFQ test</text>
+<text x="238" y="272.5" fill="#8b949e" font-size="11.5" text-anchor="end">500 generated drawings</text>
+<rect x="250" y="233" width="417.7" height="16" rx="3" fill="#8b949e"/>
+<text x="673.7" y="245.5" fill="#e6edf3" font-size="12">81.9%</text>
+<rect x="250" y="252" width="483.5" height="16" rx="3" fill="#a78bfa"/>
+<text x="739.5" y="264.5" fill="#e6edf3" font-size="12">94.8%</text>
+<rect x="250" y="271" width="484.0" height="16" rx="3" fill="#7c3aed"/>
+<text x="740.0" y="283.5" fill="#e6edf3" font-size="12" font-weight="700">94.9%</text>
+<text x="238" y="331.5" fill="#e6edf3" font-size="13" text-anchor="end">DimBench-RFQ hard</text>
+<text x="238" y="346.5" fill="#8b949e" font-size="11.5" text-anchor="end">500, unseen family and style</text>
+<rect x="250" y="307" width="360.1" height="16" rx="3" fill="#8b949e"/>
+<text x="616.1" y="319.5" fill="#e6edf3" font-size="12">70.6%</text>
+<rect x="250" y="326" width="420.8" height="16" rx="3" fill="#a78bfa"/>
+<text x="676.8" y="338.5" fill="#e6edf3" font-size="12">82.5%</text>
+<rect x="250" y="345" width="456.4" height="16" rx="3" fill="#7c3aed"/>
+<text x="712.5" y="357.5" fill="#e6edf3" font-size="12" font-weight="700">89.5%</text>
+<text x="24" y="433" fill="#8b949e" font-size="11.5">Average score with partial credit per field. One training run per model.</text></svg>

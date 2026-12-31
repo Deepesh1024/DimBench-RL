@@ -3,11 +3,12 @@
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=DimReader-4B+beats+Qwen3-VL-8B%3A+90.0%25+vs+82.0%25;Unseen+real+drawings%3A+63.9%25+vs+the+8B%27s+57.5%25;Real+drawings%3A+invented+fields+cut+from+32+to+4;New%3A+drawing+to+CadQuery%2C+235+of+360+parts+exact;Every+claim+checked+with+a+paired+test" alt="DimReader-4B beats Qwen3-VL-8B: 90.0% vs 82.0%. Unseen real drawings: 63.9% vs the 8B's 57.5%. Real drawings: invented fields cut from 32 to 4. New: drawing to CadQuery, 235 of 360 parts exact. Every claim checked with a paired test."/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=19&duration=3200&pause=900&color=A78BFA&center=true&vCenter=true&width=680&lines=38+new+real+drawings%3A+92.9%25;58+other+real+drawings%3A+85.2%25+vs+Qwen3-VL-8B%27s+59.6%25;Tolerance+frames%3A+85.7%25+vs+55.3%25;Drawing+to+CadQuery%3A+235+of+360+parts+exact;Its+mistakes+are+listed+too" alt="38 new real drawings: 92.9%. 58 other real drawings: 85.2% vs Qwen3-VL-8B's 59.6%. Tolerance frames: 85.7% vs 55.3%. Drawing to CadQuery: 235 of 360 parts exact. Its mistakes are listed too."/>
 </p>
 
 <p align="center">
   <a href="https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb"><img src="https://img.shields.io/badge/Try%20it%20free-Google%20Colab-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white" alt="Try the model free in Google Colab"/></a>
+  <a href="https://huggingface.co/deep1024/DimReader-8B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-DimReader--8B-FF9D00?style=for-the-badge" alt="Model on Hugging Face: DimReader-8B"/></a>
   <a href="https://huggingface.co/deep1024/DimReader-4B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-DimReader--4B-FF9D00?style=for-the-badge" alt="Model on Hugging Face: DimReader-4B"/></a>
   <a href="https://huggingface.co/datasets/deep1024/dimbench-rfq"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20dataset-dimbench--rfq-FFD21E?style=for-the-badge" alt="Dataset on Hugging Face: dimbench-rfq"/></a>
   <a href="https://huggingface.co/deep1024/DimReader-CAD-4B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20model-DimReader--CAD--4B-FF9D00?style=for-the-badge" alt="Model on Hugging Face: DimReader-CAD-4B"/></a>
@@ -23,56 +24,50 @@
   <a href="docs/ROUND1.md#serving-the-grpo-model-vllm-034-one-l40s-dec-2026"><img src="https://img.shields.io/badge/served%20with-vLLM-30A2FF?style=for-the-badge" alt="Served with vLLM"/></a>
   <a href="RESULTS_3D.md"><img src="https://img.shields.io/badge/CAD-CadQuery%20%C2%B7%20OpenCascade-0EA5E9?style=for-the-badge" alt="CAD with CadQuery and OpenCascade"/></a>
   <a href="PREREG_RFQ.md"><img src="https://img.shields.io/badge/hypotheses-pre--registered-16A34A?style=for-the-badge" alt="Hypotheses pre-registered"/></a>
-  <img src="https://img.shields.io/badge/NVIDIA-L40S-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="Trained on one NVIDIA L40S"/>
+  <img src="https://img.shields.io/badge/NVIDIA-L40S%20%C2%B7%20A100-76B900?style=for-the-badge&logo=nvidia&logoColor=white" alt="Trained on one NVIDIA L40S and a shared A100"/>
 </p>
 
-**An open-source model that reads engineering drawings and returns JSON.** Give it an image of a 2D machining
-drawing and it extracts the title block (part number, material, finish, revision), the printed dimensions and
-tolerances, hole and thread callouts, the hole table and the stock size, which is the data a shop needs to quote a
-part from a request for quotation (RFQ). When a field is not on the drawing it answers `null` instead of guessing.
-It is a 4B Qwen3-VL fine-tune that runs on a free Colab T4 GPU. Try it on your own drawing in
-[Colab](https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb) or see worked
-examples on the [website](https://dimbench-rl.vercel.app). To use it on a whole RFQ, open
-[CADGlance](https://cadglance.vercel.app) ([source](https://github.com/Deepesh1024/cad-glance)): it reads the drawing
-with this model, checks it against the customer's 3D model and maps the quote onto the part.
+**Open models that read engineering drawings and return JSON.** Give DimReader an image of a 2D machining drawing and it extracts the title
+block (part number, material, finish, revision), the printed sizes and tolerances, hole and thread callouts, radii, the hole table and the
+stock size, which is the data a shop needs to quote a part. When a field is not on the drawing it should answer `null` instead of guessing.
 
-It covers milled blocks and turned shafts on single sheets. It does not read GD&T feature control frames (a separate
-model does, see below), section views, sheet-metal bend tables or assembly BOMs, so check its output against the drawing.
+## Latest results (31 December 2026)
 
-Machine shops get requests for quotation as PDF drawings. Someone has to read each one: the part's size, every
-hole, the tolerances, the material and the finish. This project asks whether a small open model (Qwen3-VL, 2B to
-8B parameters) can learn to do that reading through reinforcement learning. It trains on generated drawings whose
-answers are known exactly, so every answer can be checked automatically.
+<img src="docs/assets/latest-results.svg" alt="Grouped bar chart. 58 real drawings: Qwen3-VL-8B 59.6%, DimReader-4B v2 85.5%, DimReader-8B v2 85.2%. Tolerance frames on 25 real NIST sheets: Qwen3-VL-8B 55.3%, DimReader-8B v2 85.7%. DimBench-RFQ test: 81.9%, 94.8%, 94.9%. DimBench-RFQ hard: 70.6%, 82.5%, 89.5%." width="100%"/>
 
-The best reading model so far is on Hugging Face as
-[`deep1024/DimReader-4B`](https://huggingface.co/deep1024/DimReader-4B), trained from Qwen3-VL-4B, with
-example code and its limitations. The drawings it was trained and tested on are a public benchmark,
-[`deep1024/dimbench-rfq`](https://huggingface.co/datasets/deep1024/dimbench-rfq): 5,000 drawings per version, with
-exact answer keys, a held-out `hard` split, and baselines. It is also a task in
-[lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq)
-([merged in #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810)), so any model it supports can be
-scored with one command.
+| model | 38 new real drawings | 58 other real drawings | DimBench-RFQ `test` | DimBench-RFQ `hard` | reads GD&T |
+|---|---|---|---|---|---|
+| [**DimReader-8B v2**](https://huggingface.co/deep1024/DimReader-8B) | **92.9%** | 85.2% | **94.9%** | **89.5%** | yes |
+| [DimReader-8B v1](https://huggingface.co/deep1024/DimReader-8B/tree/main/v1) | 79.2% | 86.1% | 94.6% | 89.3% | yes |
+| [DimReader-4B v2](https://huggingface.co/deep1024/DimReader-4B/tree/main/v2) | not run | 85.5% | 94.8% | 82.5% | no |
+| Qwen3-VL-8B, as released | not run | 59.6% | 81.9% | 70.6% | |
 
-**New, 29 December 2026: DimReader-4B v2.** On DimBench-RFQ it scores 94.8% on `test` and 82.5% on `hard`; v1 scores 89.2% and 69.7%, and
-Qwen3-VL-8B, twice the size, 81.9% and 70.6%. On 30 new real drawings it scores 82.2%, against 58.3% for v1. The rules were written before the tests
-([`PREREG_BOARD.md`](PREREG_BOARD.md)). It is in the folder [`v2/`](https://huggingface.co/deep1024/DimReader-4B/tree/main/v2). Everything else on this page shows v1.
+- **Scores give partial credit:** a drawing with 9 of 10 values right counts as 90%. Only 8 of the 38 new drawings came back without a mistake,
+  so check every value before you quote or make a part.
+- **DimReader-8B v2 learned from 129 real drawings** of 14 open projects, next to generated ones. The 38 drawings are from 7 other projects.
+  Part of its gain there is learning new questions, which ask for radii and stacked tolerances. On the 58 others, all three DimReader models are level.
+- **Which one to take:** DimReader-4B v2 is half the size and as good on the 58 real drawings. Take DimReader-8B for tolerance frames, radii or unusual sheets.
+- The real drawings are not public. No model was trained on them. Limits and full tables are on the [model page](https://huggingface.co/deep1024/DimReader-8B).
 
-**New, 29 December 2026: a model for GD&T.** [`deep1024/DimReader-GDT-8B`](https://huggingface.co/deep1024/DimReader-GDT-8B) lists the feature control
-frames on a drawing. On 25 real NIST test sheets it scores 79.1%, against 55.3% for Qwen3-VL-8B; 3 of the 25 sheets are completely
-right. All sheets share NIST's own drawing style. Results and limits: [`RESULTS_GDT8B.md`](RESULTS_GDT8B.md).
+Try DimReader-4B v2 on your own drawing in the [online demo](https://deep1024-dimbench-rl-demo.hf.space/?tab=places), or see the
+[website](https://dimbench-rl.vercel.app). [Colab](https://colab.research.google.com/github/Deepesh1024/DimBench-RL/blob/main/demo.ipynb) runs v1 on a free T4 GPU. For a whole
+request for quotation there is [CADGlance](https://cadglance.vercel.app) ([source](https://github.com/Deepesh1024/cad-glance)): it reads the drawing,
+checks it against the customer's 3D model and maps the quote onto the part.
 
-The models have new names since the same day: DimReader-4B was `dimbench-rfq-qwen3-vl-4b-grpo`, and DimReader-CAD-4B was
-`dimbench-drawing-to-cad-qwen3-vl-4b-lora`. Old links still work.
+## What is in here
 
-**New, 24 December 2026: from the drawing to the CAD part.** A second model writes the
-[CadQuery](https://github.com/CadQuery/cadquery) program that builds the part. v3 knows eight part types and gets 235 of 360 new synthetic drawings exactly right. On the one
-part type it was not trained on it gets none of 40 exactly right, and it is still wrong on the one real drawing that was tried. Code, tests and every answer are in [`drawing_to_cad/`](drawing_to_cad/README.md); the model is
-[`deep1024/DimReader-CAD-4B`](https://huggingface.co/deep1024/DimReader-CAD-4B).
-You can [try it on a drawing](https://deep1024-dimbench-rl-demo.hf.space/?tab=3d) in the online demo.
+Machine shops get requests for quotation as PDF drawings. Someone has to read each one: the part's size, every hole, the tolerances, the
+material and the finish. This project asks whether small open models (Qwen3-VL, 2B to 8B parameters) can learn to do that reading. Most of the
+training drawings are generated from CAD parts, so every answer is known exactly and can be checked automatically.
 
-**New, 25 December 2026: five coding tasks for AI agents.** In [`quiet_bugs/`](quiet_bugs/README.md) nothing crashes and the result is wrong. The first
-four come from real mistakes made in this project. They use the [Harbor](https://github.com/harbor-framework/harbor) format and have hidden tests, and
-54 right and wrong attempts were run to check the grading.
+| | what it does | where |
+|---|---|---|
+| **DimReader-8B** | reads drawings and tolerance frames (GD&T) | [model](https://huggingface.co/deep1024/DimReader-8B) |
+| **DimReader-4B** | reads drawings, half the size | [model](https://huggingface.co/deep1024/DimReader-4B) |
+| **DimReader-CAD-4B** | writes the [CadQuery](https://github.com/CadQuery/cadquery) program of a simple part from its drawing: 235 of 360 new synthetic drawings exactly right, not ready for real ones | [model](https://huggingface.co/deep1024/DimReader-CAD-4B), [`drawing_to_cad/`](drawing_to_cad/README.md) |
+| **DimReader-GDT-8B** | the first GD&T model, 79.1% on the NIST sheets where DimReader-8B v2 now has 85.7% | [model](https://huggingface.co/deep1024/DimReader-GDT-8B), [`RESULTS_GDT8B.md`](RESULTS_GDT8B.md) |
+| **DimBench-RFQ** | the benchmark: 5,000 drawings per version with exact answer keys and a held-out `hard` split | [dataset](https://huggingface.co/datasets/deep1024/dimbench-rfq), [lmms-eval task](https://github.com/EvolvingLMMs-Lab/lmms-eval/tree/main/lmms_eval/tasks/dimbench_rfq) |
+| **Quiet bugs** | five coding tasks for AI agents where nothing crashes and the result is wrong | [`quiet_bugs/`](quiet_bugs/README.md) |
 
 ## How it works
 
@@ -111,11 +106,13 @@ written down before training ([`PREREG_3D.md`](PREREG_3D.md), [`PREREG_RFQ.md`](
   </tr>
 </table>
 
-## What we found
+## What we found along the way
+
+These findings come from the earlier rounds, up to DimReader-4B v1 (December 2026). The newest scores are [at the top](#latest-results-31-december-2026).
 
 <img src="docs/assets/small-beats-big.svg" alt="Grouped bar chart. 2D plates, training style: Qwen3-VL-4B 70.0%, Qwen3-VL-8B 71.4%, our earlier 4B for plates 81.6%. 2D plates, unseen style: 45.2%, 59.0%, 51.6%. Quotation drawings test: 79.6%, 82.0%, and DimReader-4B 90.0%. Quotation drawings hard: 64.7%, 71.8%, 72.3%. Real drawings: 81.7%, 80.9%, 87.7%." width="100%"/>
 
-**1. On the kind of drawing it trained on, our 4B beats Qwen3-VL-8B, twice its size.** This held in every round: by 10
+**1. On the kind of drawing it trained on, our 4B v1 beats Qwen3-VL-8B, twice its size.** This held in every round: by 10
 points on 2D plates, and by 8 points on quotation drawings with partial credit (90.0% vs. 82.0%, p = 1e-05). The
 trained model also writes shorter answers.
 
@@ -134,10 +131,10 @@ scores every field separately, charges every invented field and holds out whole 
 **4. On real drawings, the first problem was not reading but inventing.** On 10 real machining drawings from
 open-hardware projects, all models filled empty title-block fields (finish, revision, tolerance) with nearby text.
 For a quotation, inventing a value is worse than leaving it blank. Training on blank fields and decoy text cut
-invented values from 32 of 53 to 4. It also put DimReader-4B ahead of Qwen3-VL-4B on the real set (87.7%
+invented values from 32 of 53 to 4. It also put DimReader-4B v1 ahead of Qwen3-VL-4B on the real set (87.7%
 vs. 81.7%, p = 0.008). Simply asking for `null` did most of the work for every model, though.
 
-**5. On 34 new real drawings, labelled and pre-registered before any model saw them, DimReader-4B still beats
+**5. On 34 new real drawings, labelled and pre-registered before any model saw them, DimReader-4B v1 still beats
 Qwen3-VL-8B** (63.9% vs. 57.5%, p = 0.019) and Qwen3-VL-4B (57.9%, p = 0.0002). All of the gain is in hole
 tables (68% vs. 36-41%); title, callout and envelope scores barely move, and the training on blank fields adds
 nothing measurable over the first run. These drawings are much harder than the first 12: every model lists plain
@@ -151,9 +148,9 @@ right, and keeps the old ones, 77 of 120 ([details](drawing_to_cad/version3/READ
 **7. It runs cheaply.** Served with vLLM on one L40S, the 2B model keeps its offline accuracy. At 16 parallel
 requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 
-## Results at a glance
+## Results of the earlier rounds
 
-| benchmark | metric | our 4B* | Qwen3-VL-4B | Qwen3-VL-8B | details |
+| benchmark | metric | our 4B, v1* | Qwen3-VL-4B | Qwen3-VL-8B | details |
 |---|---|---|---|---|---|
 | 2D plates v2, training style / unseen style | exact answers | **81.6%** / 51.6% | 70.0% / 45.2% | 71.4% / **59.0%** | [round 1](docs/ROUND1.md#v2-harder-drawings-qwen3-vl-4b-and-8b-one-l40s-dec-2026) |
 | 3D CAD parts, test / unseen part family | exact answers | **36.4%** / **38.4%** | 24.2% / 23.6% | 23.4% / 16.8% | [`RESULTS_3D.md`](RESULTS_3D.md) |
@@ -161,7 +158,7 @@ requests it handles 16 drawings a second with 95% of answers back within 1.4 s.
 | real drawings, 35 questions | partial credit | **87.7%** | 81.7% | 80.9% | [`RESULTS_REAL.md`](RESULTS_REAL.md) |
 | real drawings set 2, 113 unseen questions | partial credit | **63.9%** | 57.9% | 57.5% | [`RESULTS_REAL.md`](RESULTS_REAL.md#real-set-2-34-new-drawings-labelled-before-any-model-saw-them-10-dec-2026) |
 
-\* DimReader-4B in the quotation and real-drawing rows. The plates and CAD-part rows are earlier models of ours, each trained for that
+\* DimReader-4B v1 in the quotation and real-drawing rows. The plates and CAD-part rows are earlier models of ours, each trained for that
 task. All of them started from Qwen3-VL-4B. The two Qwen columns are the models as Qwen released them.
 
 <details>
@@ -190,8 +187,9 @@ Drawing to CAD is a different task with its own score, so it is not in this tabl
   rather than read from pixels. The first user test misread `Ø2.00` as `Ø3.00` ([`USER_TEST_1.md`](USER_TEST_1.md)).
   Checking the answers against the PDF text afterwards is built ([CADGlance](https://github.com/Deepesh1024/cad-glance)),
   but on clean CAD PDFs it moves accuracy by under a point ([`PDF_CHECK.md`](PDF_CHECK.md)).
-- [ ] **Callout vs. dimension:** on set 2 every model lists 6-8 strings per sheet where the key has 3, most of them
-  plain dimensions. This is now the largest error on real drawings.
+- [x] **Real drawings in the training:** 129 since DimReader-8B v2.
+- [ ] **Many more projects:** those 129 drawings come from only 14 projects, and new projects matter more than more sheets.
+- [ ] **Knowing when it is wrong:** the models can't yet say which value they are unsure of.
 - [ ] **Real drawing habits in the generator:** ordinate dimensions, one callout per hole instead of `4X`, depth
   symbols, and dimensions on jogged leaders. These caused the callout and hole-table errors on the real set.
 - [ ] **The flange gap:** round bored parts in training, or a question that asks for the centre bore outright.
@@ -214,6 +212,8 @@ Drawing to CAD is a different task with its own score, so it is not in this tabl
 | 🧪 | upstream | DimBench-RFQ added to lmms-eval as the `dimbench_rfq` task | [lmms-eval #1810](https://github.com/EvolvingLMMs-Lab/lmms-eval/pull/1810) |
 | 👤 | user test | a SolidWorks-certified robotics engineer runs the public demo on his own sheet-metal drawing: 11 of 14 dimensions read, no shaft invented, small digits and isometric dimensions still wrong; his advice is to take CAD files as input | [`USER_TEST_1.md`](USER_TEST_1.md) |
 | 🔍 | software | [CADGlance](https://github.com/Deepesh1024/cad-glance): a one-page app that reads a drawing with the model and checks every printed value against the PDF's text; the check measured on both real sets | [`PDF_CHECK.md`](PDF_CHECK.md) |
+| 📏 | GD&T | a model for tolerance frames, 55.3% to 79.1% on 25 real NIST sheets | [`RESULTS_GDT8B.md`](RESULTS_GDT8B.md) |
+| 🎯 | v2 models | about 8,000 harder drawings, then 129 real ones: DimReader-4B v2, DimReader-8B v1 and v2 | [DimReader-4B](https://huggingface.co/deep1024/DimReader-4B), [DimReader-8B](https://huggingface.co/deep1024/DimReader-8B) |
 | 📦 | drawing to CAD | a LoRA on the reading model that writes the CadQuery program of a part; 235 of 360 new synthetic parts of eight types exactly right | [`drawing_to_cad/`](drawing_to_cad/README.md) |
 
 ## Running it
@@ -245,12 +245,12 @@ The charts above are drawn by `python make_charts.py docs/assets`.
 
 </details>
 
-Everything except drawing to CAD (a shared A100) was run on one NVIDIA L40S (48 GB). A 4B GRPO run of 400 steps takes about 4 hours. Every model answer
-is saved next to its score in `results_*/outputs_*.jsonl`, so any number here can be checked against what the
+The earlier rounds ran on one NVIDIA L40S (48 GB). Drawing to CAD, the GD&T model, DimReader-4B v2 and both DimReader-8B versions were trained on a shared A100. A 4B GRPO run of 400 steps takes about 4 hours. For the earlier rounds every model answer
+is saved next to its score in `results_*/outputs_*.jsonl`, so those numbers can be checked against what the
 model actually wrote.
 
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The [dataset](https://huggingface.co/datasets/deep1024/dimbench-rfq) is
-CC BY 4.0, and the models ([DimReader-4B](https://huggingface.co/deep1024/DimReader-4B), [DimReader-CAD-4B](https://huggingface.co/deep1024/DimReader-CAD-4B)
+CC BY 4.0, and the models ([DimReader-8B](https://huggingface.co/deep1024/DimReader-8B), [DimReader-4B](https://huggingface.co/deep1024/DimReader-4B), [DimReader-CAD-4B](https://huggingface.co/deep1024/DimReader-CAD-4B)
 and [DimReader-GDT-8B](https://huggingface.co/deep1024/DimReader-GDT-8B)) are Apache 2.0, like the Qwen3-VL models they are trained from.

@@ -7,7 +7,7 @@ FONT = 'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"'
 
 def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
-def grouped(path, title, sub, groups, note, xmax=100, unit="%"):
+def grouped(path, title, sub, groups, note, xmax=100, unit="%", C=C):
     x0, x1 = 250, 760; bh, gap, gpad = 16, 3, 20
     h_groups = sum(len(v) * (bh + gap) + gpad for _, v in groups)
     top = 104; H = top + h_groups + 56
@@ -51,6 +51,16 @@ grouped(f"{out}/small-beats-big.svg",
          ("Quotation drawings\nhard (unseen style, family)", [("Qwen3-VL-4B", 64.7), ("Qwen3-VL-8B", 71.8), ("DimReader-4B", 72.3)]),
          ("Real drawings\n35 questions", [("Qwen3-VL-4B", 81.7), ("Qwen3-VL-8B", 80.9), ("DimReader-4B", 87.7)])],
         "Plates: exact answers, 500 items per split. Quotation and real drawings: partial credit per field. One seed per run.")
+
+grouped(f"{out}/latest-results.svg",
+        "DimReader against Qwen3-VL-8B, 31 December 2026",
+        "Drawings the models were not trained on. DimReader-4B does not read tolerance frames.",
+        [("Real drawings\n58 sheets, 25 projects", [("Qwen3-VL-8B", 59.6), ("DimReader-4B v2", 85.5), ("DimReader-8B v2", 85.2)]),
+         ("Tolerance frames\n25 real NIST sheets, with OCR", [("Qwen3-VL-8B", 55.3), ("DimReader-8B v2", 85.7)]),
+         ("DimBench-RFQ test\n500 generated drawings", [("Qwen3-VL-8B", 81.9), ("DimReader-4B v2", 94.8), ("DimReader-8B v2", 94.9)]),
+         ("DimBench-RFQ hard\n500, unseen family and style", [("Qwen3-VL-8B", 70.6), ("DimReader-4B v2", 82.5), ("DimReader-8B v2", 89.5)])],
+        "Average score with partial credit per field. One training run per model.",
+        C={"Qwen3-VL-8B": "#8b949e", "DimReader-4B v2": "#a78bfa", "DimReader-8B v2": "#7c3aed"})
 
 # invented title values chart
 H = 330; x0, x1, xmax = 250, 740, 53

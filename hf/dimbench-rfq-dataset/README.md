@@ -131,7 +131,9 @@ Mean partial-credit score, greedy decoding.
 | Qwen3-VL-8B-Instruct | 82.0% | 71.8% | 81.9% | 70.6% |
 | our first run, trained on `rfq1` | 89.8% | 71.7% | 88.2% | 68.9% |
 | [DimReader-4B v1](https://huggingface.co/deep1024/DimReader-4B), trained on `rfq2` | **90.0%** | **72.3%** | 89.2% | 69.7% |
-| [DimReader-4B v2](https://huggingface.co/deep1024/DimReader-4B/tree/main/v2), trained on more and harder drawings | | | **94.8%** | **82.5%** |
+| [DimReader-4B v2](https://huggingface.co/deep1024/DimReader-4B/tree/main/v2), trained on more and harder drawings | | | 94.8% | 82.5% |
+| [DimReader-8B v1](https://huggingface.co/deep1024/DimReader-8B/tree/main/v1), trained on the same and on GD&T sheets | | | 94.6% | 89.3% |
+| [DimReader-8B v2](https://huggingface.co/deep1024/DimReader-8B), then trained on 129 real drawings too | | | **94.9%** | **89.5%** |
 
 ## How close is this to real drawings?
 

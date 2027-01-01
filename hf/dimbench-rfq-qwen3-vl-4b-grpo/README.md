@@ -114,7 +114,7 @@ were written down before the training. Both versions got the same pictures and t
   [DimReader-GDT-8B](https://huggingface.co/deep1024/DimReader-GDT-8B).
 - On real set 1 it is about the same as v1.
 - One training run, one seed. The answer key was written, then read a second time, by one reader who is not a machinist.
-- The [demo](https://huggingface.co/spaces/deep1024/dimbench-rl-demo) and CADGlance still use v1.
+- The [demo](https://huggingface.co/spaces/deep1024/dimbench-rl-demo) opens with v2. Its second tab and CADGlance still use v1.
 
 ### How v2 was trained
 
@@ -148,8 +148,8 @@ Qwen released them; this model was trained from Qwen3-VL-4B.
 Set 2 is the fairer test. Set 1's errors were used to design this model's training data; set 2 was labelled, and its
 tests registered, before any model saw it. Its drawings are also harder, so every model scores lower there.
 
-- Against Qwen3-VL-8B on `test`: +8.1 points, paired sign-flip p = 1e-05. On `hard` the two are level
-  (p = 0.62).
+- Against Qwen3-VL-8B on `test`: +8.1 points, paired sign-flip p = 1e-05. On `hard` there is no clear
+  difference (+0.5 points, 90% range -1.3 to +2.3, p = 0.62).
 - Against Qwen3-VL-4B on real set 1: +6.0 points, p = 0.0081.
 - On real set 2: +6.4 points against Qwen3-VL-8B (p = 0.019) and +6.0 against Qwen3-VL-4B (p = 0.0002).
   Almost all of that gain is in hole tables (68% vs. 36% and 41%). Callouts stay around 50% for every model.

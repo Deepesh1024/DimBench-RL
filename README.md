@@ -45,8 +45,9 @@ stock size, which is the data a shop needs to quote a part. When a field is not 
 - **Scores give partial credit:** a drawing with 9 of 10 values right counts as 90%. Only 8 of the 38 new drawings came back without a mistake,
   so check every value before you quote or make a part.
 - **DimReader-8B v2 learned from 129 real drawings** of 14 open projects, next to generated ones. The 38 drawings are from 7 other projects.
-  Part of its gain there is learning new questions, which ask for radii and stacked tolerances. On the 58 others, all three DimReader models are level.
-- **Which one to take:** DimReader-4B v2 is half the size and as good on the 58 real drawings. Take DimReader-8B for tolerance frames, radii or unusual sheets.
+  Part of its gain there is learning new questions, which ask for radii and stacked tolerances. On the 58 others there is no clear difference
+  between the three DimReader models (8B v2 against 4B v2: -0.3 points, 90% range -4.3 to +3.7).
+- **Which one to take:** DimReader-4B v2 is half the size, with no clear difference on the 58 real drawings. Take DimReader-8B for tolerance frames, radii or unusual sheets.
 - The real drawings are not public. No model was trained on them. Limits and full tables are on the [model page](https://huggingface.co/deep1024/DimReader-8B).
 
 Try DimReader-4B v2 on your own drawing in the [online demo](https://deep1024-dimbench-rl-demo.hf.space/?tab=places), or see the

@@ -54,8 +54,8 @@ With 35 items, read these as a first signal, not a measurement.
 and about 1 point here. It did not hurt either: the only drop is one envelope item (94% to 91%). What the synthetic curriculum taught
 (our sheet layout, our callout style) is not yet what real sheets need.
 
-**2. The 4B is level with or ahead of the 8B on real drawings, trained or not** (+7.0 points untrained, +8.1
-trained; neither is significant with 35 items). The 8B got the pulley hub's envelope wrong and invented more title
+**2. The 4B scores higher than the 8B on these real drawings, trained or not, but 35 items are too few to be sure**
+(+7.0 points untrained, +8.1 trained; neither is significant). The 8B got the pulley hub's envelope wrong and invented more title
 values (41 against 32-33 for the 4Bs). Whatever lead there is was there before training.
 
 **3. The biggest real-world failure: every model fills in fields that are not on the drawing.** Most of these

@@ -37,8 +37,8 @@ part family (turned flanges). Split by family, the picture is clear:
 | shaft (seen family, new sheet style) | 184 | 64.5% | 72.8% | 73.6% | +0.8 |
 | flange (unseen family) | 224 | 59.6% | 68.9% | 64.0% | **−4.9** |
 
-On parts it has seen, the trained 4B carries over to the new sheet style and the scan noise and is level with or
-ahead of the 8B. On flanges it falls behind, and one failure explains most of it: **it leaves the centre bore out of
+On parts it has seen, the trained 4B carries over to the new sheet style and the scan noise: it is ahead of the 8B on
+blocks, and on shafts there is no clear difference. On flanges it falls behind, and one failure explains most of it: **it leaves the centre bore out of
 the hole table.** Every flange has a bolt circle and a large bored centre. The GRPO model lists only the bolt circle
 on 33 of 47 flange hole tables (the 8B lists the bore on 46 of 47, the untrained 4B on 29 of 47), so its flange
 `extract_holes` score fell from 68% to 56%. The training parts never have a single large bore in their hole tables
